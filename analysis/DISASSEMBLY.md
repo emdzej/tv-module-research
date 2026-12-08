@@ -5,7 +5,7 @@ Working document for the C165 firmware dump of the BMW TV module (board 37137.01
 ## 1. Inputs and tools
 
 - `../dump-1.bin` = `../dump-2.bin`, 262144 bytes, sha256 `55c0b0c8da18527979f88ae0cf8f2ba5e416c5c4c12a878dbeb47ff3182cfb67` (notes.md section 12). The AM29F200BB maps to logical 0x000000-0x03FFFF in normal running and is mirrored every 0x40000 (notes.md section 12). Code uses far pointers with a real segment (0-3). **Data** far pointers are different: the second word is a 14-bit DPP page, so the address is `page * 0x4000 + (offset & 0x3FFF)`: `e020 0500` is offset 0x20E0, page 5 = flash **0x160E0** (corrected by the hardware-layer review, `handlers/hardware_layer.md` section 0).
-- Disassembler: the owner's local `c166dis` (pure Python, unpublished; do not publish or link it).
+- Disassembler: [c166dis](https://github.com/emdzej/c166dis) (pure Python).
 - My scripts are in `../tools/`:
 
 | Script | What |

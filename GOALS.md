@@ -2,7 +2,7 @@
 
 1. Full analysis and disassembly of the firmware dump, everything documented (`analysis/DISASSEMBLY.md` and `analysis/handlers/`). Status: code coverage complete; open items are listed in DISASSEMBLY.md section 13.
 2. **Prevent the module from switching the audio source from the current one to TV, when that is wanted** (so the car keeps playing the current source, for example radio or the navigation audio, while the module is on or in the background). Status: not started beyond locating the code (below).
-3. Keep the repository (`emdzej/tv-module-research`, private) and the c166dis tool up to date.
+3. Keep the repository ([emdzej/tv-module-research](https://github.com/emdzej/tv-module-research)) and the [c166dis](https://github.com/emdzej/c166dis) tool up to date.
 
 Further goals (added later; each is a documented deliverable of the analysis):
 
@@ -48,7 +48,7 @@ Assessment (guess until tested): a full rewrite is possible but not needed. The 
 
 ## Flash access over the I-Bus (goal 10)
 
-Much of this already exists in the firmware (`analysis/handlers/diag_jobs.md`, `DISASSEMBLY.md` section 10): diagnostic job 0x06 reads any address 0-0x7FFFF, job 0x07 writes RAM and EEPROM, job 0x11 jumps to the RAM loader, whose commands `06 02` read flash, `07 02` write flash, `1C F2` erase, `1C F0/F1` checksum, `F7` baud are all framed as I-Bus messages (`3F LEN ED cmd ... XOR`). No authentication is needed. What is missing: a tool that drives these commands, and a decision on whether to add own commands to the application (job table at 0x12C6C, free space above) for flash read/write without entering the loader.
+Much of this already exists in the firmware (`analysis/handlers/diag_jobs.md`, `DISASSEMBLY.md` section 10): diagnostic job 0x06 reads any address 0-0x7FFFF, job 0x07 writes RAM and EEPROM, job 0x11 jumps to the RAM loader, whose commands `06 02` read flash, `07 02` write flash, `1C F2` erase, `1C F0/F1` checksum, `F7` baud are all framed as I-Bus messages (`3F LEN ED cmd ... XOR`). No authentication is needed. **Read half done (2026-12-08):** `bsl/ibusdump.mjs` read the whole flash from the bench module with job 0x06 mode 2 (20 bytes per request, at the 0x40000 alias, 18 minutes) with the stock firmware running; the result `ibus-1.bin` is byte-identical to `dump-1.bin`. No boot pad or hardware access is needed for reading. What is missing: the write half, i.e. a tool that drives the loader commands, and a decision on whether to add own commands to the application (job table at 0x12C6C, free space above) for flash read/write without entering the loader.
 
 ## Goal 12: bench experiments without flashing (added 2026-12-08)
 

@@ -249,7 +249,7 @@ for t_sperr (0.92-1.8 ms).
 Our 0x00 holds the bus low ~940 us while the C165's TxD0 stays high: that's a mismatch, so the transmitter shuts
 off. The BSL answers with its ID straight after our stop bit (~100 us later), well inside the 0.9-1.8 ms
 lock-out, so the ID never reaches the bus. Normal firmware waits for an idle bus before sending (and may force
-SEN/STA low), which is why the ping works. PROBE's MS43 path has no bit compare on its K-line, so it never hit this.
+SEN/STA low), which is why the ping works. [PROBE](https://github.com/emdzej/probe)'s MS43 path has no bit compare on its K-line, so it never hit this.
 
 Fix to try, only in BSL mode: force the transmitter on by pulling SEN/STA low ("forced transmit status"): 2.2 kOhm
 from the SEN/STA net to GND (the chip's own drive is ~250 uA, so the pin sits at ~0.6 V, below V_IL 1.25 V).
