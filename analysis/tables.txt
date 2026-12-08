@@ -17,6 +17,7 @@ far-pointer table slots whose target decodes as code (found by neighbour extensi
 37634 -> 03328E
 37638 -> 03341A
 3763C -> 033294
+37658 -> 0338A8
 3783E -> 03D95C
 37858 -> 03B04E
 37A46 -> 03F606

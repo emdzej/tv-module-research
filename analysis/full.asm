@@ -27840,7 +27840,7 @@
   02BB16  fcfe       POP     R14
   02BB18  db00       RETS
 
-; ---- function 02BB1A   (35 callers)
+; ---- function 02BB1A   (37 callers)
   02BB1A  ecfd       PUSH    R13
   02BB1C  f0d8       MOV     R13, R8
   02BB1E  f04d       MOV     R4, R13
@@ -27910,7 +27910,7 @@
   02BBD0  fcfd       POP     R13
   02BBD2  db00       RETS
 
-; ---- function 02BBD4   (75 callers)
+; ---- function 02BBD4   (78 callers)
   02BBD4  ecfd       PUSH    R13
   02BBD6  ecfe       PUSH    R14
   02BBD8  ecff       PUSH    R15
@@ -31687,8 +31687,12 @@
 02DF50:
   02DF50  db00       RETS
 
-; ---- function 02DF58   (0 callers)
-  02DF58  1abbdb00   BFLDH   SSCEIC, #0, #0xDB
+; ---- function 02DF52   (0 callers)
+  02DF52  e6f82800   MOV     R8, #0x28
+  02DF56  da021abb   CALLS   0x02:0xBB1A
+  02DF5A  db00       RETS
+
+; ---- function 02DF5C   (0 callers)
   02DF5C  c2f4e2fc   MOVBZ   R4, 0xFCE2
   02DF60  d7400300   EXTP    #0x003, #1
   02DF64  f4a40a0c   MOVB    RL5, [R4+#0x0C0A]
@@ -31701,8 +31705,12 @@
   02DF72  da021abb   CALLS   0x02:0xBB1A
   02DF76  db00       RETS
 
-; ---- function 02DF7C   (0 callers)
-  02DF7C  1abbdb00   BFLDH   SSCEIC, #0, #0xDB
+; ---- function 02DF78   (0 callers)
+  02DF78  e0a8       MOV     R8, #0xA
+  02DF7A  da021abb   CALLS   0x02:0xBB1A
+  02DF7E  db00       RETS
+
+; ---- function 02DF80   (0 callers)
   02DF80  e178       MOVB    RL4, #7
   02DF82  f7f83986   MOVB    0x8639, RL4
   02DF86  e078       MOV     R8, #7
@@ -40734,8 +40742,12 @@
   03389C  fcfd       POP     R13
   03389E  db00       RETS
 
-; ---- function 0338A4   (0 callers)
-  0338A4  d4bbdb00   MOV     R11, [R11+#0x00DB]
+; ---- function 0338A0   (0 callers)
+  0338A0  e0c8       MOV     R8, #0xC
+  0338A2  da02d4bb   CALLS   0x02:0xBBD4
+  0338A6  db00       RETS
+
+; ---- function 0338A8   (0 callers)
   0338A8  e0a8       MOV     R8, #0xA
   0338AA  da02d4bb   CALLS   0x02:0xBBD4
   0338AE  db00       RETS
@@ -41657,9 +41669,10 @@
   0342A8  da031ce1   CALLS   0x03:0xE11C
   0342AC  db00       RETS
 
-; ---- function 0342B0   (0 callers)
-  0342B0  1300da02   ADDCB   DPP0, 0x02DA
-  0342B4  d4bbdb00   MOV     R11, [R11+#0x00DB]
+; ---- function 0342AE   (0 callers)
+  0342AE  e6f81300   MOV     R8, #0x13
+  0342B2  da02d4bb   CALLS   0x02:0xBBD4
+  0342B6  db00       RETS
 
 ; ---- function 0342B8   (2 callers)
   0342B8  ecfe       PUSH    R14
@@ -49871,8 +49884,12 @@
   03AFF2  fcfd       POP     R13
   03AFF4  db00       RETS
 
-; ---- function 03AFFC   (0 callers)
-  03AFFC  c2c3db00   MOVBZ   CC7IC, 0x00DB
+; ---- function 03AFF6   (0 callers)
+  03AFF6  da0358b0   CALLS   0x03:0xB058
+  03AFFA  da03c2c3   CALLS   0x03:0xC3C2
+  03AFFE  db00       RETS
+
+; ---- function 03B000   (0 callers)
   03B000  e7f84200   MOVB    RL4, #0x42
   03B004  d7400300   EXTP    #0x003, #1
   03B008  f7f8dd17   MOVB    0x17DD, RL4
@@ -49903,7 +49920,7 @@
   03B052  da03f0b0   CALLS   0x03:0xB0F0
   03B056  db00       RETS
 
-; ---- function 03B058   (4 callers)
+; ---- function 03B058   (5 callers)
   03B058  c2fadcbc   MOVBZ   R10, 0xBCDC
   03B05C  c2f9ddbc   MOVBZ   R9, 0xBCDD
   03B060  c2f81f85   MOVBZ   R8, 0x851F
@@ -51784,7 +51801,7 @@
   03C3BC  da031ce1   CALLS   0x03:0xE11C
   03C3C0  db00       RETS
 
-; ---- function 03C3C2   (2 callers)
+; ---- function 03C3C2   (3 callers)
   03C3C2  e6fa1400   MOV     R10, #0x14
   03C3C6  e019       MOV     R9, #1
   03C3C8  e6f81700   MOV     R8, #0x17
@@ -52008,7 +52025,7 @@
 03C5D4:
   03C5D4  db00       RETS
 
-; ---- function 03C5D6   (7 callers)
+; ---- function 03C5D6   (8 callers)
   03C5D6  ecfd       PUSH    R13
   03C5D8  ecfe       PUSH    R14
   03C5DA  f0e8       MOV     R14, R8
@@ -52112,8 +52129,12 @@
   03C6FE  da0302b7   CALLS   0x03:0xB702
   03C702  db00       RETS
 
-; ---- function 03C70A   (0 callers)
-  03C70A  d6c5db00   SCXT    CC9IC, 0x00DB
+; ---- function 03C704   (0 callers)
+  03C704  c2f88f86   MOVBZ   R8, 0x868F
+  03C708  da03d6c5   CALLS   0x03:0xC5D6
+  03C70C  db00       RETS
+
+; ---- function 03C70E   (0 callers)
   03C70E  e6faf409   MOV     R10, #0x9F4
   03C712  e6fb0700   MOV     R11, #7
   03C716  e6f8ba11   MOV     R8, #0x11BA
@@ -56417,8 +56438,12 @@
   03F422  fcfd       POP     R13
   03F424  db00       RETS
 
-; ---- function 03F42C   (0 callers)
-  03F42C  d4bbdb00   MOV     R11, [R11+#0x00DB]
+; ---- function 03F426   (0 callers)
+  03F426  e6f81e00   MOV     R8, #0x1E
+  03F42A  da02d4bb   CALLS   0x02:0xBBD4
+  03F42E  db00       RETS
+
+; ---- function 03F430   (0 callers)
   03F430  2806       SUB     R0, #6
   03F432  f060       MOV     R6, R0
   03F434  e6f4bc86   MOV     R4, #0x86BC

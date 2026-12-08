@@ -126,8 +126,8 @@ addr    origin   insns evidence  (jump = another function jumps in, ptr = a data
 02D8A2 gapscan    155 ptr+after
 02DE0E gapscan     28 ptr+after
 02DE66 gapscan     71 ptr+after
-02DF58 gapscan     10 none
-02DF7C gapscan     12 none
+02DF5C gapscan      9 ptr+after
+02DF80 gapscan     11 ptr+after
 02DFA2 gapscan     11 ptr+after
 02E734 gapscan     18 ptr+after
 02E764 gapscan     47 ptr+after
@@ -228,7 +228,7 @@ addr    origin   insns evidence  (jump = another function jumps in, ptr = a data
 033294 table        1 ptr+after
 033406 gapscan      6 ptr+after
 03341A table        3 ptr+after
-0338A4 gapscan      4 none
+0338A8 table        3 ptr+after
 0339C6 gapscan      6 ptr+after
 0339DA gapscan     76 ptr+after
 033AD4 gapscan     79 ptr+after
@@ -242,7 +242,6 @@ addr    origin   insns evidence  (jump = another function jumps in, ptr = a data
 03410C gapscan      4 ptr+after
 03411A gapscan      4 ptr+after
 034128 gapscan      4 ptr+after
-0342B0 gapscan     74 none
 034498 gapscan      7 ptr+after
 0344AE gapscan      7 ptr+after
 034746 gapscan     14 ptr+after
@@ -318,7 +317,7 @@ addr    origin   insns evidence  (jump = another function jumps in, ptr = a data
 03AF62 gapscan      4 ptr+after
 03AF70 gapscan     11 ptr+after
 03AF96 gapscan     31 ptr+after
-03AFFC gapscan     12 none
+03B000 gapscan     11 ptr+after
 03B026 gapscan     11 ptr+after
 03B04E table        3 ptr+after
 03B188 gapscan     37 ptr+after
@@ -351,7 +350,7 @@ addr    origin   insns evidence  (jump = another function jumps in, ptr = a data
 03C678 gapscan      5 ptr+after
 03C68A gapscan      7 ptr+after
 03C6A4 gapscan      5 ptr+after
-03C70A gapscan      9 none
+03C70E gapscan      8 ptr+after
 03C72C gapscan     63 ptr+after
 03C7DC gapscan     88 ptr+after
 03C8C4 gapscan     31 ptr+after
@@ -378,7 +377,7 @@ addr    origin   insns evidence  (jump = another function jumps in, ptr = a data
 03F148 gapscan     70 ptr+after
 03F220 gapscan     19 ptr+after
 03F25A gapscan    148 ptr+after
-03F42C gapscan     18 none
+03F430 gapscan     17 after
 03F45E gapscan      5 ptr+after
 03F46E gapscan      6 ptr+after
 03F484 gapscan      6 ptr+after
@@ -392,11 +391,11 @@ addr    origin   insns evidence  (jump = another function jumps in, ptr = a data
 
 summary
 follow   after            4
-gapscan  after            83
+gapscan  after            84
 gapscan  jump             1
 gapscan  jump+after       1
-gapscan  none             23
+gapscan  none             16
 gapscan  ptr              2
-gapscan  ptr+after        254
+gapscan  ptr+after        258
 table    ptr              1
-table    ptr+after        20
+table    ptr+after        21

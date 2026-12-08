@@ -1,5 +1,7 @@
 # OSD data region 0x004000-0x009D49 and the OSD chip on bus B
 
+Chip: SDA5273-2P (Siemens/Infineon teletext and OSD controller; part number read from the board marking). The short-form data sheet is in `ref/datasheets/SDA5273.pdf` (notes in `sda5273_datasheet.md`): it confirms bus B is the chip's 3-wire M3L mode but contains no register map, so the register map below is still inferred from the firmware.
+
 Scope: the display-list data at flash 0x004000-0x009DFF, the code that reads it, how it reaches the OSD chip on bus B, the register and command numbers the firmware writes, and what a software model of the chip needs.
 
 Everything not marked (guess) was read from `full.asm` or from `dump-1.bin` (the data was parsed with a scratch script under /tmp). (guess) marks interpretation. Where I cannot tell, I say so.

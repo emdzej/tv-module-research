@@ -20,7 +20,7 @@ Image windows: `0x000000-0x00C4FF` = file 0, `0x00C500-0x00DFFF` = file 0x600 (t
 
 | File | Contents |
 |---|---|
-| `full.asm` | Complete listing: 48,262 instructions, 1,080 functions, 140,944 bytes decoded (54 % of the image, 63 % of the non-blank bytes). Named functions have a name on the header line. Use this one. |
+| `full.asm` | Complete listing: 48,275 instructions, 1,086 functions, 140,978 bytes decoded (54 % of the image, 63 % of the non-blank bytes). Named functions have a name on the header line. Use this one. |
 | `handlers.md` | Generated profile of every named function: callees, ports, RAM variables, constants compared, text referenced. |
 | `functions.txt` | One line per function: address, instruction count, bytes, caller count, origin (section 7), name. |
 | `tables.txt` | 261 far-pointer table slots found by neighbour extension. |
@@ -209,7 +209,7 @@ Other handlers are not read; 0x021AB8 (110 instructions, used for 0x23, 0x24 and
 
 ### Not I-Bus: the OSD bus (RAM buffer 0xC88A)
 
-0x0278D6 (147 callers) and 0x03DB78 (206 callers) are **not** I-Bus senders. They build a message `[n, 0x44, 0x30, three address bytes, characters...]` in RAM 0xC88A and call **0x01E42A**, which sends the bytes one at a time with **0x01E326** on a bit-banged bus (bus B, section 11). Bus B is **not I2C**: bits go out LSB first on P3.9 with P3.13 as the clock and P3.7 as a frame select, and P3.15 is read before each byte as a ready input (there is no acknowledge bit). 0xC4 is the read form. The device is probably the SDA5273 teletext/OSD chip (guess); this is the main OSD drawing path. 0x03D95E (450 callers, address = `0x8960 + 0x28 * index`) only computes cell addresses. The chip is modelled in `handlers/osd_format.md`: a 40x25 multi-plane cell memory (plane 0 = character code, plane 2 = colour byte with background in bits 6-4 and foreground in bits 3-1; the other planes are not understood), with address registers 0x08-0x0A, 0x0B-0x0D and 0x10-0x12 and a block-copy command 0x11 issued through the pair 0x24/0x25 (inferred from call patterns). The firmware reads single cells back with the 0xC4 form and polls status register 0x24.
+0x0278D6 (147 callers) and 0x03DB78 (206 callers) are **not** I-Bus senders. They build a message `[n, 0x44, 0x30, three address bytes, characters...]` in RAM 0xC88A and call **0x01E42A**, which sends the bytes one at a time with **0x01E326** on a bit-banged bus (bus B, section 11). Bus B is **not I2C**: bits go out LSB first on P3.9 with P3.13 as the clock and P3.7 as a frame select, and P3.15 is read before each byte as a ready input (there is no acknowledge bit). 0xC4 is the read form. The device is the SDA 5273-2P (MEGATEXT) teletext/OSD controller (part number confirmed from the board marking), and bus B is its 3-wire M3L mode (SDA, SCL, I2CEN; see `handlers/sda5273_datasheet.md`); this is the main OSD drawing path. 0x03D95E (450 callers, address = `0x8960 + 0x28 * index`) only computes cell addresses. The chip is modelled in `handlers/osd_format.md`: a 40x25 multi-plane cell memory (plane 0 = character code, plane 2 = colour byte with background in bits 6-4 and foreground in bits 3-1; the other planes are not understood), with address registers 0x08-0x0A, 0x0B-0x0D and 0x10-0x12 and a block-copy command 0x11 issued through the pair 0x24/0x25 (inferred from call patterns). The firmware reads single cells back with the 0xC4 form and polls status register 0x24.
 
 Most-called helpers: 0x03D95E (450 callers), 0x03DB78 (206), 0x02B864 (280 including aliases), 0x0278D6 (147), 0x03D9DA (110).
 
@@ -251,8 +251,10 @@ Details and evidence are in `handlers/hardware_layer.md`.
 | `handlers/osd_format.md` | The OSD data blocks (record format, run-length coding), how they reach the chip, the register and command numbers written on bus B, what the firmware reads back, and a model for a software simulator. |
 | `handlers/peripherals.md` | Chip census for buses A and C, the TDA8376/TEA6420/tuner/expander/EEPROM traffic, the country and tuner tables, the table selectors, and a verdict on every tiny function. |
 | `handlers/datasheet_decode.md` | The TDA8376 register file, source-select modes and TV-standard decoder modes, and the TEA6420 bytes, decoded with the two datasheets in `ref/datasheets/`. |
+| `handlers/sda5273_datasheet.md` | The SDA 5273-2P data sheet (`ref/datasheets/SDA5273.pdf`): bus B is its M3L mode, pin mapping, what the short-form data sheet does not give (register map). |
 | `handlers/helpers.md` | The helpers and tables earlier passes left unread: preset and picture-profile loaders, the screen-switch dispatcher, the 4F-frame sender, the bus C protocol and the video-state table at 0x12F2D. |
 | `handlers/hardware_layer.md` | Software bus A, B and C, timers and GPIO, the five-language menu tables. Section 0 lists the corrections it made to earlier notes. |
+| `handlers/gapscan_functions.md` | The 23 gapscan starts with evidence `none` (all real code, only 2 real function entries: 12 are `JMPI` stub addresses, 7 are mid-`CALLS` starts of tiny real functions, 2 are a timer callback and an unused 32-bit multiply, 2 are tails), the case tables behind five `JMPI` sites, and the variable-argument callers of 0x02BB1A. |
 | `handlers.md` | Generated profile of every named function. |
 
 ### I-Bus handler summary (CMD: what it does, from `handlers/ibus_commands.md`)
@@ -295,9 +297,9 @@ The module's own requests: ignition status request to the cluster (`ED 03 80 10`
 
 ## 13. What remains
 
-1. The OSD chip's real address decoding and auto-increment, planes 1 and 3-5 and most of its commands are not known (no datasheet). The block at 0x004884 may be a bitmap that no code references.
+1. The OSD chip (SDA 5273-2P; the short-form data sheet in the repo has no register map, the MEGATEXT software manual is needed): real address decoding and auto-increment, planes 1 and 3-5 and most of its commands are not known (no datasheet). The block at 0x004884 may be a bitmap that no code references.
 2. Bus C's slave at 0x92/0x93 is not identified. The TDA8376 register values and the six standard classes are now decoded with the datasheet. Which board signal each TEA6420 input is wired to still needs the board netlist or a bench measurement.
 3. The table selectors are resolved (`handlers/peripherals.md` section 6). Read in `handlers/helpers.md`, except the meaning of the four picture-profile sets and what the 0x12F2D cell values mean in OSD-chip terms. All 14 application `JMPI` stub tables are now decoded.
-4. The 23 gapscan functions with no support beyond a clean decode (`heuristic_review.txt`, evidence `none`) could still be data.
+4. The 23 gapscan functions with no support beyond a clean decode (`heuristic_review.txt`, evidence `none`) are **not data** (`handlers/gapscan_functions.md`): 12 are `JMPI` stub-table addresses (9 aligned stub starts, 3 two bytes inside a stub), 7 start 2 bytes inside the `CALLS` operand of a real tiny function (the real functions 0x02DF52, 0x02DF78, 0x0338A0, 0x0342AE, 0x03AFF6, 0x03C704, 0x03F426 are missing from `full.asm`, which also hides 2 of the 37 callers of 0x02BB1A), 0x020EE8 is a timer callback registered by immediates, 0x003000 is an unused 32-bit multiply, 0x000E00 is the loader's epilogue at the flash instead of the RAM address, and 0x037B00 continues 0x037A96. Still open: the case meanings of the radio and telephone text handlers (0x038EB8, 0x03A374, 0x03D3A4) and the role of 0x030B16.
 5. Check the I-Bus command meanings against real traffic (the bench logs in notes.md) rather than the usual table. Several handlers call helpers that were not read (listed at the end of `handlers/ibus_commands.md`; 0x02ADDA is now read).
 6. The loader's checksum replies are computed from the dump (`F1` = 0xAB66, `F0` = 0x3F57) but not compared with a real reply from the module.

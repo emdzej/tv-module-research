@@ -20,7 +20,7 @@ Tuner can ──IF──► TDA8376H ──► analog RGB / CVBS out
               SDA 5273 Megatext (teletext + OSD) ◄── DRAM
 Audio:  sources ──► TEA6420 (5×4 audio matrix) ──► outputs
 
-Control: C165 ──I²C──► TDA8376, TEA6420, PCF8574AT ×n, SDA5273(?), EEPROM(?)
+Control: C165 ──I²C──► TDA8376, TEA6420, PCF8574AT ×n, SDA5273-2P, EEPROM(?)
          C165 ──ASC0 UART──► ELMOS 10020B (car bus transceiver?) ──► connector
          C165 ──ext. bus──► AM29F200BB flash + LC3564 SRAM(s)
 ```

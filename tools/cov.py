@@ -21,7 +21,7 @@ def code_ok(a):
     o = img.off(a)
     return o is not None and o + 1 < len(buf) and not (buf[o] == buf[o+1] and buf[o] in (0x00, 0xFF))
 
-EXTRA = []
+EXTRA = [0x02DF52, 0x02DF78, 0x0338A0, 0x0342AE, 0x03AFF6, 0x03C704, 0x03F426]  # real functions the gapscan starts sat 2 bytes inside (gapscan_functions.md)
 
 def seeds():
     s = [0x200, 0x546, 0x366]

@@ -232,7 +232,7 @@ Display address meaning (guess): 0x8960 is a base of the character memory, 0x28 
 | 0x15 | 0x20 |
 | 0x22 | 0x88 |
 
-then `0x027718(0x11)` and a wait. The functions 0x027FC0 (24 sites), 0x028C0E (24), 0x029C8C (17), 0x02A16C, 0x0299FA, 0x028DC2, 0x028AEE, 0x02885E (12 each), 0x02989C (10) and 0x0297B2 (8) each write such a block with different values. What the registers mean is not known. Regarding groups: 0x08-0x0D are six consecutive registers, 0x10-0x15 another six. (Guess: display-area, colour and clock settings of a teletext/OSD controller; the SDA5273 guess is not confirmed by anything in the code.)
+then `0x027718(0x11)` and a wait. The functions 0x027FC0 (24 sites), 0x028C0E (24), 0x029C8C (17), 0x02A16C, 0x0299FA, 0x028DC2, 0x028AEE, 0x02885E (12 each), 0x02989C (10) and 0x0297B2 (8) each write such a block with different values. What the registers mean is not known. Regarding groups: 0x08-0x0D are six consecutive registers, 0x10-0x15 another six. (Guess: display-area, colour and clock settings of a teletext/OSD controller; the part is an SDA5273-2P, confirmed from the chip marking by the owner; the code alone does not show it.)
 
 ### 2.3 Other users of the bus B routines
 
