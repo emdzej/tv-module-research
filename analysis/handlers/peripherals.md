@@ -1,3 +1,5 @@
+> **Update:** sections 2.2 and 2.3 are superseded where `datasheet_decode.md` (decoded with the TDA8376 and TEA6420 datasheets) differs: the TEA6420 first byte selects output 2, not output 1, and the TDA8376 registers and the six standard classes are decoded.
+
 # Peripherals on the software buses, tuning flow and table selectors
 
 Scope: every chip the firmware talks to over software bus A (I2C) and software bus C (I2C), what is written to it, how a channel or video standard change flows, and the table selectors that earlier notes left open. Bus B (OSD chip 0x44) is covered in `hardware_layer.md` section 2 and only touched here where the video-mode code writes to it.

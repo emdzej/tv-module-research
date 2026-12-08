@@ -232,8 +232,8 @@ Details and evidence are in `handlers/hardware_layer.md`.
 
   | Slave byte | Chip | Notes |
   |---|---|---|
-  | 0x8A / 0x8B | TDA8376 | 23 sub-address registers, written by 0x01E592 from an 8-byte-record table at 0x1011E; brightness is register 0x10, colour 0x11, contrast 0x12, hue ("Farbton") 0x02 |
-  | 0x98 | TEA6420 audio/video matrix | 2-byte writes from 0x01EC6C |
+  | 0x8A / 0x8B | TDA8376 | 23 sub-address registers (0x00-0x16), written by 0x01E592 from an 8-byte-record table at 0x1011E. **Decoded with the datasheet** (`handlers/datasheet_decode.md`): 0x00 source select (modes: 0x03 tuner CVBS, 0x5B external CVBS with fast blanking on, 0xF3 S-VHS), 0x01 decoder mode (six standard classes `92 55 95 93 51 91`: PAL 50 Hz, PAL-M, PAL-N, SECAM, NTSC 60 Hz, NTSC 50 Hz), 0x02 hue, 0x10 brightness, 0x11 saturation, 0x12 contrast, 0x03-0x0E deflection and white point left at mid values; status bit 7 is POR, bit 4 is the sync-lock bit used while tuning |
+  | 0x98 | TEA6420 audio matrix (audio only, 5 stereo inputs, 4 outputs) | two single-byte writes from 0x01EC6C, **output 2 then output 1**: byte = output `0x20`/`0x00` + gain (0x18 = 0 dB, 0 = 6 dB) + input (0-4 = inputs 1-5, 5 = mute). Start-up: output 2 = input 4, output 1 = muted. Only outputs 1 and 2 are used |
   | 0xC6 or 0xC4 (probed at start-up), 0xC0 | tuner PLL, optional second PLL at 0xC0 | band tables at 0x10874 and 0x1090A |
   | 0x70, 0x72 (0x74, 0x76 in diagnostics only) | PCF8574A port expanders | written by 0x020000, 0x02002A |
   | 0xA0, 0xA2, 0xA4, 0xA6 | one 1 KB EEPROM, 24C08 class (guess) | read 0x02A2A6, write 0x02A3A8; 10-bit id |
@@ -250,6 +250,7 @@ Details and evidence are in `handlers/hardware_layer.md`.
 | `handlers/diag_jobs.md` | One section per diagnostic job, the reply builder, the EEPROM config accessors and the config byte index map. |
 | `handlers/osd_format.md` | The OSD data blocks (record format, run-length coding), how they reach the chip, the register and command numbers written on bus B, what the firmware reads back, and a model for a software simulator. |
 | `handlers/peripherals.md` | Chip census for buses A and C, the TDA8376/TEA6420/tuner/expander/EEPROM traffic, the country and tuner tables, the table selectors, and a verdict on every tiny function. |
+| `handlers/datasheet_decode.md` | The TDA8376 register file, source-select modes and TV-standard decoder modes, and the TEA6420 bytes, decoded with the two datasheets in `ref/datasheets/`. |
 | `handlers/helpers.md` | The helpers and tables earlier passes left unread: preset and picture-profile loaders, the screen-switch dispatcher, the 4F-frame sender, the bus C protocol and the video-state table at 0x12F2D. |
 | `handlers/hardware_layer.md` | Software bus A, B and C, timers and GPIO, the five-language menu tables. Section 0 lists the corrections it made to earlier notes. |
 | `handlers.md` | Generated profile of every named function. |
@@ -295,7 +296,7 @@ The module's own requests: ignition status request to the cluster (`ED 03 80 10`
 ## 13. What remains
 
 1. The OSD chip's real address decoding and auto-increment, planes 1 and 3-5 and most of its commands are not known (no datasheet). The block at 0x004884 may be a bitmap that no code references.
-2. Bus C's slave at 0x92/0x93 is not identified. The pins and function of the TEA6420 inputs, and the meaning of the TDA8376 register 0 and 1 values and the six standard classes, need the board netlist or a bench measurement.
+2. Bus C's slave at 0x92/0x93 is not identified. The TDA8376 register values and the six standard classes are now decoded with the datasheet. Which board signal each TEA6420 input is wired to still needs the board netlist or a bench measurement.
 3. The table selectors are resolved (`handlers/peripherals.md` section 6). Read in `handlers/helpers.md`, except the contents of the 0xC501 template, the meaning of the four picture-profile sets and what the 0x12F2D cell values mean in OSD-chip terms. All 14 application `JMPI` stub tables are now decoded.
 4. The 23 gapscan functions with no support beyond a clean decode (`heuristic_review.txt`, evidence `none`) could still be data.
 5. Check the I-Bus command meanings against real traffic (the bench logs in notes.md) rather than the usual table. Several handlers call helpers that were not read (listed at the end of `handlers/ibus_commands.md`; 0x02ADDA is now read).
