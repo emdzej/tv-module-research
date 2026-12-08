@@ -47,3 +47,24 @@ Assessment (guess until tested): a full rewrite is possible but not needed. The 
 ## Flash access over the I-Bus (goal 10)
 
 Much of this already exists in the firmware (`analysis/handlers/diag_jobs.md`, `DISASSEMBLY.md` section 10): diagnostic job 0x06 reads any address 0-0x7FFFF, job 0x07 writes RAM and EEPROM, job 0x11 jumps to the RAM loader, whose commands `06 02` read flash, `07 02` write flash, `1C F2` erase, `1C F0/F1` checksum, `F7` baud are all framed as I-Bus messages (`3F LEN ED cmd ... XOR`). No authentication is needed. What is missing: a tool that drives these commands, and a decision on whether to add own commands to the application (job table at 0x12C6C, free space above) for flash read/write without entering the loader.
+
+## Next phase: firmware patches
+
+After the analysis, the firmware is to be patched for four goals. Every patch is verified first in the TV-module emulator (new private repo, using the C16x core split out of ms43-emu into a shared package), and only then written to the bench module through the RAM loader. **No flash write without the owner's explicit go.** Related: emdzej/navx#233 (on hold).
+
+| # | Patch goal | Builds on | Starting point |
+|---|---|---|---|
+| P1 | Flash read and write over the I-Bus: a host tool that drives the loader commands (`06 02` read, `07 02` write, `1C F2` erase, `1C F0`/`F1` checksum), or our own diagnostic jobs in the application | goal 10 | `analysis/handlers/diag_jobs.md`, DISASSEMBLY.md section 5 (loader), job table 0x12C6C |
+| P2 | Reverse camera: stop the module switching to the camera, or let an I-Bus message override the switch | goal 11 | `analysis/handlers/camera_and_audio_source.md` part A: trigger PCF8574A 0x70 bit 7 at 0x035406, flag 0xFD04.3 (only BSET at 0x035436), hooks at 0x023C20/0x035410 with caves at 0x009E00/0x009E80, test NOP at 0x035414 |
+| P3 | **New:** PDC (park distance control) shown as an OSD over the reverse-camera picture | goals 5, 6, 11 | see "PDC data" below; OSD drawing path in `osd_format.md` and `megatext_registers.md` |
+| P4 | Keep the current audio source, no forced switch to TV | goal 2 | `camera_and_audio_source.md` part B: the six `0x844C = 1` sites (`18` -> `08`, bit-clear only), or 0x01EBA8 |
+
+### PDC data (P3)
+
+Source: navx's emulator model (navx `packages/emu/src/pdc.ts`), with frames taken from BlueBus; **not checked on a car**.
+
+- The PDC module is I-Bus address 0x60.
+- On/off: `60 .. BF 07 <0|1>` (broadcast to 0xBF, command 0x07, 0 = off, 1 = on).
+- Distances: command `A0` followed by 8 distances in cm, in the order FL, FCL, FCR, FR (front), then the four rear sensors; 0xFF = no reading. Sent on change, or as the answer to a `1B` request.
+- navx-firmware's carbus already draws a PDC screen from the same data; its layout may be reused.
+- To do in the TV firmware: the I-Bus receive filter must accept SRC 0x60 frames (address filter in 0x02B62E), a handler for `07` and `A0` must be added (I-Bus command table at 0x10084, or a hook in ibus_dispatch 0x01D9CC), and an overlay drawn while the camera input is active (`0xFD04.3`), in the free space at 0x09D4A-0x0FFFF.
