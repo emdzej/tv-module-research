@@ -1,5 +1,8 @@
 # OSD data region 0x004000-0x009D49 and the OSD chip on bus B
 
+> **Correction (2026-12-08), from the manual set in `ref/megatext/`:** in the colour byte (byte position 2) bits 6-4 are the **foreground** and bits 3-1 the **background** colour; bit 0 is box mode, bit 7 flash. In byte position 3, bits 7-6 select the foreground CLUT and bits 5-4 the background CLUT. Where this file says the opposite, swap them. The CLUT contents and the full cell word are in `megatext_manuals.md`.
+
+
 Chip: SDA5273-2P (Siemens/Infineon teletext and OSD controller; part number read from the board marking). The short-form data sheet is in `ref/datasheets/SDA5273.pdf` (notes in `sda5273_datasheet.md`): it confirms bus B is the chip's 3-wire M3L mode but contains no register map, so the register map below is still inferred from the firmware.
 
 Scope: the display-list data at flash 0x004000-0x009DFF, the code that reads it, how it reaches the OSD chip on bus B, the register and command numbers the firmware writes, and what a software model of the chip needs.

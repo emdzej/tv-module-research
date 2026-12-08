@@ -2,6 +2,8 @@
 
 Source: `ref/datasheets/MEGATEXT_display_register_control_routines.pdf` (Siemens "MEGATEXT Display Register Control Routines", Ed. 10.94, 87 pages; module MTXD, 8051 assembler API). Chip on the board: SDA 5273-2P, bus B = its M3L mode (`sda5273_datasheet.md`). Firmware evidence: `full.asm`, `dump-1.bin`, `osd_format.md`, `hardware_layer.md` section 2. "Fact" = read from the manual, the listing or the dump. "Guess" = my interpretation.
 
+> **Superseded in part (2026-12-08).** The full manual set is now in `ref/megatext/`. Register names, command numbers, the display-word bit tables and the CLUT map are in `megatext_manuals.md`; where that file differs from the guesses below, it is right. In particular: commands 0x29 / 0x2F / 0x36 / 0x01 / 0x20 are teletext commands (not cursor or page-number drawing), register 0x22 is FIND_CONTROL of MOVE_MEMORY_SEG, and the colour byte has foreground in bits 6-4 and background in bits 3-1.
+
 ## 0. What the manual does and does not contain (read first)
 
 Facts, checked page by page (text and rendered pages):

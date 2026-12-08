@@ -1,5 +1,8 @@
 > **See also:** `megatext_registers.md` section "Colours" (written in parallel from the MEGATEXT Display Register Control Routines manual). Both agree on the colour byte (background bits 6-4, foreground bits 3-1). That file adds that the high nibble of the next cell byte probably selects a CLUT (0, 2 or 3 used, guess). Neither source gives the CLUT RGB values, so the colour names here stay a guess.
 
+> **Correction (2026-12-08), from the manual set in `ref/megatext/`:** in the colour byte (byte position 2) bits 6-4 are the **foreground** and bits 3-1 the **background** colour; bit 0 is box mode, bit 7 flash. In byte position 3, bits 7-6 select the foreground CLUT and bits 5-4 the background CLUT. Where this file says the opposite, swap them. The CLUT contents and the full cell word are in `megatext_manuals.md`.
+
+
 # OSD colours: what the firmware writes, and what the SDA 5273-2P data sheet says
 
 Scope: the colour byte (plane 2 of the OSD cell memory), every value the code and the display-list data put there, and what `ref/datasheets/SDA5273.pdf` says about colour. Appendix A records what fills the RAM table at 0xCC0A (screen ids for `0x02BB1A`).

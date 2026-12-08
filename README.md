@@ -24,7 +24,7 @@ the flash and to turn the dump into a documented disassembly.
 | `dump-1.bin`, `dump-2.bin` | Two identical reads of the 256 KB flash (sha256 `55c0b0c8da18527979f88ae0cf8f2ba5e416c5c4c12a878dbeb47ff3182cfb67`). |
 | `bsl/` | Node scripts that read the flash through the C165 bootstrap loader (see `bsl/PLAN.md`). They use MiniMon and a local `probe` checkout by absolute path, so they need adjusting on another machine. `npm install` in `bsl/` first. |
 | `runs/` | Logs of the bench runs. |
-| `ref/` | Instruction set manual (PDF and text) and chip datasheets (`ref/datasheets/`: TDA8376, TEA6420, SDA5273, MEGATEXT display register manual). |
+| `ref/` | Instruction set manual (PDF and text) and chip datasheets (`ref/datasheets/`: TDA8376, TEA6420, SDA5273, MEGATEXT display register manual) `ref/megatext/`: the full Siemens MEGATEXT manual set for the SDA 5273 (registers, commands, display words), mapped to the firmware in `analysis/handlers/megatext_manuals.md`. |
 | `tools/` | The analysis scripts. |
 
 ## Reproduce the analysis

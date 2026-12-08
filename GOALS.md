@@ -6,9 +6,9 @@
 
 Further goals (added later; each is a documented deliverable of the analysis):
 
-4. I-Bus command handling: full list of handled commands and what each does. Status: handler table decoded, per-command meanings partly guessed from the usual BMW table (`analysis/handlers/ibus_commands.md`).
-5. OSD handling: how the firmware draws text and menus. Status: display lists, bus B writers and the cell model documented; chip registers need the MEGATEXT software manual (`osd_format.md`, `sda5273_datasheet.md`).
-6. OSD colours: Status: colour plane format known (background bits 6-4, foreground bits 3-1), palette meaning for the SDA5273 not documented in the short-form datasheet (`osd_format.md`).
+4. I-Bus command handling: full list of handled commands and what each does. Status: handler table decoded and every command tied to a documented BMW message (wilhelm-docs, NavCoder decompile, BlueBus); not checked on a car (`analysis/handlers/ibus_commands.md`, "Message names, cross-checked").
+5. OSD handling: how the firmware draws text and menus. Status: display lists, bus B writers and the cell model documented; the full MEGATEXT manual set is now in `ref/megatext/` and mapped to the firmware in `megatext_manuals.md` (registers, commands, display words).
+6. OSD colours: Status: colour byte = foreground bits 6-4, background bits 3-1, CLUT select in the next byte; the firmware loads CLUTs 2-7 from four colour schemes in the EEPROM, defaults decoded (`megatext_manuals.md` section 5). Open: fixed-RAM colours and the red/blue nibble order.
 7. OSD translations: Status: five-language (DE, EN, FR, IT, ES) label tables located, 22-byte records (`DISASSEMBLY.md` section 8, `osd_format.md`). To do: a full text export per language.
 8. Program space left for new features without a full rewrite (see "Free space" below).
 9. Is a rewrite possible (see "Rewrite feasibility" below).
@@ -22,7 +22,9 @@ The audio source is chosen by the TEA6420 matrix (I2C bus A, address 0x98), see 
 - Writer: 0x01EC6C writes the two TEA6420 bytes (output 2 first, 0x20, then output 1) from the state bytes 0x843B and 0x843F. 0x01EB4A initialises the state, 0x01EB6E is the mute/unmute path, 0x01EB9E/0x01EC46 mute (input code 5) before a change.
 - Decision inputs: the flags `0xFD02.7` (mute during tuning), `0xFD00.11` (after lock), `0xFD04.8`, `0xBD47` bits 0-3 (bus-driven mode and start-up state), and 0x844C.
 - Start-up values: 0x843B = 3 (input 4) and 0x843F = 5 (mute).
-- Open facts needed first: which board signal each TEA6420 input is wired to (not visible in the code; needs the netlist or a measurement, so which input is "TV audio" is unknown), and which I-Bus/diagnostic commands make the module ask for the audio source.
+- Open fact needed first: which board signal each TEA6420 input is wired to (not visible in the code; needs the netlist or a measurement, so which input is "TV audio" is unknown).
+- Settled: the audio source is asked of the radio with CMD 0x4E, "radio source" (`3B 05 68 4E 01 00` = TV, `00 00` = radio, value 4 = navigation announcement). In navigation mode the GT sends it and the module only overhears it; in simple mode the module sends it itself with SRC 0x3B (`0x01ED04`). So the radio switches to TV sound because of that frame, and the TEA6420 route follows the same state (`0x844C`).
+- Own options for the patches can be stored in the EEPROM: layout, save path and free ids in `analysis/handlers/diag_jobs.md` section 16a.
 - Candidate approaches (to be evaluated, not decided): (a) patch 0x01EC6C or its callers so the TV input code is never written while another source is active; (b) patch the condition that sets 0x843B to the TV input; (c) change the source-select message the module sends on the I-Bus. A flash patch also needs the loader checksums recomputed (`1C F0/F1`) and the app header kept valid.
 - Constraint: do not touch the boot sector; test on the bench module through the RAM loader only after the change is verified in an emulator or against a dump.
 
@@ -48,6 +50,30 @@ Assessment (guess until tested): a full rewrite is possible but not needed. The 
 
 Much of this already exists in the firmware (`analysis/handlers/diag_jobs.md`, `DISASSEMBLY.md` section 10): diagnostic job 0x06 reads any address 0-0x7FFFF, job 0x07 writes RAM and EEPROM, job 0x11 jumps to the RAM loader, whose commands `06 02` read flash, `07 02` write flash, `1C F2` erase, `1C F0/F1` checksum, `F7` baud are all framed as I-Bus messages (`3F LEN ED cmd ... XOR`). No authentication is needed. What is missing: a tool that drives these commands, and a decision on whether to add own commands to the application (job table at 0x12C6C, free space above) for flash read/write without entering the loader.
 
+## Goal 12: bench experiments without flashing (added 2026-12-08)
+
+Aim: try MEGATEXT commands, colours and small pieces of own code on the bench module over the I-Bus before anything is written to flash.
+
+What the stock firmware already gives (no patch needed, `analysis/handlers/diag_jobs.md`, `megatext_manuals.md` section 6):
+
+| Need | Stock job |
+|---|---|
+| Write any MEGATEXT register, run any MCI command, write display memory | job 0x1C sub 0x06 (raw bus B write: subaddress + data) |
+| Read MEGATEXT registers (status, error code, return values) | job 0x1B sub 0x03 |
+| Read and write RAM (0xC000-0xFFFF) and flags | job 0x06 mode 5 / job 0x07 mode 5 (up to 31 bytes per write) |
+| Read flash and EEPROM, write EEPROM | job 0x06 modes 2, 3 / job 0x07 mode 3 |
+| Raw I2C bus A (TDA8376, TEA6420, expanders) | job 0x1C sub 0x00, job 0x1B sub 0x00 |
+
+So "I-Bus commands for MEGATEXT commands" exist already. What is missing is a host tool that builds the sequences (parameters, CMD_RUN, command number, poll, read back); that tool is the first deliverable and shares its transport with P1.
+
+Running own code from RAM (design, nothing tested):
+
+- Code can run from RAM on this board: the stock flash loader is copied to RAM 0xC500 and executed there.
+- Upload: job 0x07 mode 5 writes the bytes; job 0x06 mode 5 reads them back for a check.
+- Start: the firmware has no "call address" job. Candidates that need only RAM writes are the far pointers the firmware calls through: the software-timer lists at RAM 0xC6CC and 0xC726 (callback far pointers, `ibus_commands.md`), and the UI handler table pointers at 0x8486 / 0x848A used by the knob and key dispatcher 0x0207DE. Writing a timer entry that points at the uploaded code would call it once from the main loop. The exact entry layout and a RAM range that the firmware never uses must be read from the listing first (the I-Bus command table pointer at 0x8400 is reloaded on every dispatch, so it cannot be redirected).
+- Risks: a wrong pointer crashes the application until the next reset; nothing persistent is touched as long as the code does not call `cfg_write` or the loader. Keep the bus B traffic of a test short, the main loop draws at the same time.
+- If a cleaner entry is wanted later, a patch can add one diagnostic job "call far address" (job table at 0x12C6C); that needs a flash write and belongs to the patch phase.
+
 ## Next phase: firmware patches
 
 After the analysis, the firmware is to be patched for four goals. Every patch is verified first in the TV-module emulator (new private repo, using the C16x core split out of ms43-emu into a shared package), and only then written to the bench module through the RAM loader. **No flash write without the owner's explicit go.** Related: emdzej/navx#233 (on hold).
@@ -67,4 +93,4 @@ Source: navx's emulator model (navx `packages/emu/src/pdc.ts`), with frames take
 - On/off: `60 .. BF 07 <0|1>` (broadcast to 0xBF, command 0x07, 0 = off, 1 = on).
 - Distances: command `A0` followed by 8 distances in cm, in the order FL, FCL, FCR, FR (front), then the four rear sensors; 0xFF = no reading. Sent on change, or as the answer to a `1B` request.
 - navx-firmware's carbus already draws a PDC screen from the same data; its layout may be reused.
-- To do in the TV firmware: the I-Bus receive filter must accept SRC 0x60 frames (address filter in 0x02B62E), a handler for `07` and `A0` must be added (I-Bus command table at 0x10084, or a hook in ibus_dispatch 0x01D9CC), and an overlay drawn while the camera input is active (`0xFD04.3`), in the free space at 0x09D4A-0x0FFFF.
+- To do in the TV firmware: the I-Bus receive filter (0x02B62E) tests DST, not SRC: the `07` on/off broadcast to 0xBF already passes, but the `A0` distance frame is the answer to a `1B` request and goes to the requester (normally 0x3F), which the filter drops. So DST 0x3F with SRC 0x60 must be added to the filter, and the module (or another device) must send the `1B` request while the camera picture is on, a handler for `07` and `A0` must be added (I-Bus command table at 0x10084, or a hook in ibus_dispatch 0x01D9CC), and an overlay drawn while the camera input is active (`0xFD04.3`), in the free space at 0x09D4A-0x0FFFF.

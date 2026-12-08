@@ -62,6 +62,58 @@ The request and reply pairs 0x01/0x02, 0x10/0x11, 0x12/0x13 and 0x41/0x24 line u
 | 0x4A | 0x024034 | Status byte switch: sets `0xFD00.1`, `0xFD00.2` and a 2-bit field in `0x8475` |
 | 0x4B | 0x0240C8 | Same targets as 0x4A, other message layouts |
 
+## Message names, cross-checked (2026-12-08)
+
+Sources: the public I-Bus notes in `~/navx-bench/ref/wilhelm-docs` (`W`), the NavCoder decompile in `~/Downloads/NavCoderDecomp` (`N`, message decoder `ibus.bas`, TV coding form `TV.frm`) and BlueBus (`B`). "Fits" means the data values tested by the handler are the values the reference lists. None of this is checked on a car.
+
+| CMD | Name in the references | What fits | Result for the firmware |
+|---|---|---|---|
+| 0x01 / 0x02 | Ping / Pong, module announce (W `common/02.md`) | The BMBT announce carries its variant in data0 bits 7-3: `0x00` = 4:3, `0x30` = 16:9 tape, `0x70` = 16:9 CD, `0xB0` = 16:9 MD. The handler tests `data0 & 0x30` and bit 0 (announce) | `0xFD08.4` = "16:9 monitor" (both bits set), `0xBD47.3` = "monitor is not the plain 4:3 one". The reboot in CMD 0x02 is the monitor-type change. W also shows the module's own announce `ED 04 FF 02 01` and pong `ED 04 3B 02 00` |
+| 0x05 / 0x06 | BMBT / Video Module service-mode request and reply (W `gt/05.md`, `vid/06.md`) | `3B 04 ED 05 00` = "ident request" for the GT's service-mode version page; the reply is `ED 13 3B 06` + ident | CMD 0x05 is the service-mode version request. Ident layout: see `diag_jobs.md` job 0x00 |
+| 0x13 | IKE sensors (W `ike/13.md`) | data0 bit 0 = handbrake engaged, data1 bit 0 = engine running, data1 high nibble = gear, `0xB` = Park, **`0x1` = Reverse**, `0x7` = Neutral, `0x8` = Drive | `0xFD04.0` ("picture allowed") = engine not running, or handbrake on, or gear in Park. Closes the reverse-gear value (OPEN_ITEMS 6) |
+| 0x15 | Language and region (W `ike/15.md`), cluster broadcast `80 07 BF 15 ..` | data0 low nibble = language 0 DE, 1 GB, 2 US, 3 IT, 4 ES, 5 JP, 6 FR, 7 CA, 8 Golf; high nibble = cluster type: `0x0` high (E38/E39/E53), `0x3` low, `0x4`/`0x6`/`0xF` E46, `0xA` E85/E83 | The table at 0x11698 maps the bus language to the module's own index 0 DE, 1 EN, 2 FR, 3 IT, 4 ES (the order of the five-language text tables); JP, CA and Golf fall back to EN. `0x8498` = OSD language. `0xBD47.4` = "E46-type cluster" (set for 4, 6, F; cleared for 0-3 and 5) |
+| 0x18 | Speed / RPM | as before | unchanged |
+| 0x2A | OBC status (W `ike/2a.md`), `80 05 E7 2A b1 b2` | byte 2 bit 5 = aux heating on, bit 3 = aux ventilation on | `0x8496` = 1 none, 2 aux heating, 3 aux ventilation (an indicator in the OSD, the BMBT lamp of the same function) |
+| 0x47 | BMBT soft buttons (W `bmbt/47.md`), also sent directly to the Video Module | data0 bits 0-1 are the over-temperature status. N decodes bit 0 as `Video_Module_Over_Temperature` and bit 1 as `LCD_Over_Temperature`. The handler reads only bit 1 | CMD 0x47 bit 1 = **monitor (LCD) over-temperature**: `0x8460 = 2` is "monitor shut down for temperature", keys are blocked (`0xFD06.5`) and the sound goes back to the radio; the frame `ED 04 3B 47 02` on bus C passes the status on to the GT. data1 (INFO / SELECT) is not read |
+| 0x48 | BMBT buttons (W `bmbt/48.md`) | 0x05 = navigation dial press, **0x07 = "Clock"** button, 0x34 = MENU | Key 7 toggles `0xFD04.5` = "clock shown in the TV picture" (N: coding option "Show TV clock"); the `41 01 01` request is the time for it |
+| 0x4A | BMBT tape / LED control, radio to BMBT (W `bmbt/4a.md`) | `00` = radio LED off (radio off), `FF` = LED on (radio on), `40` = eject, `41` = execute/play, `48` = mode change, `5D`/`5E`/`5F` = Dolby B / C / off | `0xFD00.1` = radio on, `0xFD00.2` = tape playing, `0x8475` bits 0-1 = Dolby 1 B, 2 C, 0 off. The module only listens (frames from 0x68 to 0xF0 pass the DST filter) |
+| 0x4B | BMBT tape status, BMBT to radio (W `bmbt/4b.md`) | `05` = no tape; `06 xx` = tape in, `81` Dolby off, `82` Dolby C, `84` Dolby B, `30` transport neutral | same three variables as 0x4A |
+| 0x4E | Radio source / navigation volume (W `rad/4e.md`, N "Audio source selection") | `3B 05 68 4E 01 00` = source TV, `.. 00 00` = source radio, `7F 05 68 4E x4/xC 00` = navigation announcement with volume | `0x844C` (`S`) = audio source asked of the radio: 0 radio, 1 TV, 2 navigation announcement. The module overhears the GT's frame; in simple mode it sends the same frame itself as SRC 0x3B (RAM templates from flash 0x37004 and 0x37010, and the canned `3B 05 68 4E 01 00` of diagnostic job 0x30 at 0x12CD3) |
+| 0x4F | To the Video Module: source select, `3B 05 BB 4F ss 00` (W `vid/4f.md`). To the BMBT: monitor control, `ED 05 F0 4F d0 d1` (W `bmbt/4f.md`) | source 1 = TV, 2 = GT picture, 0 = navigation GT. Monitor control d0: bits 0-1 source, bit 4 power; d1: bits 0-1 encoding (1 NTSC, 2 PAL), bits 4-5 aspect (0 = 4:3, 1 = 16:9, 3 = zoom) | see "0x023C5E" below. The templates `4F 12 01`, `12 02`, `12 11` are "monitor on, GT picture" with NTSC 4:3, PAL 4:3, NTSC 16:9 |
+| 0x5B | Cluster indicators from the light module 0xD0 (W `lcm/5b.md`) | data0 bit 0 = parking lights on | `0xFD00.13` = lights on, the night picture profile |
+
+Device addresses seen in the code (W `address.md`): 0x3B GT, 0x50 MFL, 0x60 PDC, 0x68 radio, 0x7F navigation, 0x80 IKE, 0xBB "TV / navigation (Japan)" (the address the GT uses for `4F` source select), 0xBF global broadcast, 0xC0 MID, 0xC8 telephone, 0xD0 LCM, 0xE7 displays multicast, 0xE8 RLS, 0xED video module, 0xF0 BMBT, 0xFF local broadcast. **0x1C is not in the wilhelm-docs address table or the BlueBus device list** (NavCoder's device table was not searched for it). From the code it is a device that sends `4F` monitor control to the BMBT and whose data1 (encoding and aspect) the module repeats for source 9, so it is a second picture source on the same monitor (guess: a later navigation or video unit).
+
+### Receive filter: it tests DST, not SRC
+
+`ibus_rx_byte` (0x02B62E) counts the byte index in 0x8440 (incremented first): index 1 = SRC (resets the XOR accumulator), index 2 = LEN (stored as the remaining count), **index 3 = DST, and the address list is compared with this byte**. A frame is kept when DST is 0xED, 0xFF, 0xBF, 0xE7, 0x7F, 0xBB or 0x3B; or DST 0x80 with SRC 0xC8; DST 0xC8 with SRC 0x50; DST 0x68 with SRC 0xF0; DST 0xF0 with SRC 0x68 or 0x1C; and, only when `0xBD47.0` is set, DST 0x68 from any SRC. Everything else is dropped (`0xFD04.14`).
+
+Consequences:
+
+- Any sender is accepted when the frame goes to 0xED or to a broadcast address. The 0x4A/0x4B/0x4E listening above works through the DST 0xF0 / 0x68 special cases, and the GT's `3B 05 68 4E` is only seen when `0xBD47.0` is set.
+- PDC (patch P3): the on/off frame `60 .. BF 07 x` already passes. The distance frame `60 .. 3F A0 ..` is the answer to a `3F 03 60 1B` request, so its DST is 0x3F and it is dropped. P3 needs DST 0x3F with SRC 0x60 added to the filter, and someone on the bus has to send the `1B` request.
+
+### 0x023C5E `screen_set_mode(R8 = source code, R9)` (read in full)
+
+R8 is the data0 of a `4F` source frame; the low nibble selects the case. A call with the code already in `0xFD49` returns at once unless the nibble is 1.
+
+| Nibble | Reference meaning | What the function does |
+|---|---|---|
+| 1 | TV | starts a 0x1770-tick timer (callback 0x024978), keeps or picks the TV sub-state in `0xBD48` (4 or 5 by `0xFD02.4`, 6, 7, or 8 by `0xBD47.3`), `0xBD44 = 2` (TV user interface active), `0x029396(sub-state)`, draws the TV screen, shows the clock if `0xFD04.5`, `0x01E78A(1)`, restores the volume byte `0x8481`, sends the monitor frame (0x023EE0) |
+| 4 | not in the references | `0x01E78A(3)`, `0x029396(0x0C)`, `0x01F062(5)`: an external picture without the TV user interface |
+| 2, 8, 9 | 2 = GT picture; 8 and 9 not in the references | leaves the TV: `0x028DC2`, cancels the timer. Navigation mode with `0xBD47.0` set, or with it clear and `0xFD00.8` set: `0x01E78A(3)`, `0x029396(1 or 3)`, `0xBD44 = 1`. Otherwise `0x01E78A(0)`, `0x029396(0 or 2)`, `0xBD44 = 1` |
+
+Common exit: in simple mode the monitor frame is sent (0x023EE0), then `0x01EB6E` (audio refresh), and if the module is on and the camera flag `0xFD04.3` is set, `0x035444(1)` re-enters the camera picture.
+
+0x023EE0(R8 = index 0-15) builds the monitor-control frame from the template at 0x84C5: data0 = `0x12C10[index]` with bit 4 (power) forced to the power state (`0x8447 != 0`), data1 = `0x12C00[index]`. On a 16:9 monitor (`0xFD08.4`) bit 4 (16:9) or bits 4-5 (zoom) are ORed in from the user's aspect setting (`0x84A3`, or `0x8490` in AV mode; 1 = 16:9, 2 = zoom). For source 9 data1 is replaced by `0x844B`, the value overheard from 0x1C. The tables:
+
+    0x12C00 (data1): 01 01 02 02 02 02 01 01 02 02 01 02 01 02 02 01
+    0x12C10 (data0): 12 12 12 12 11 11 11 11 11 18 18 14 14 11 11 11
+
+So indexes 0-3 are "GT picture" (NTSC for 0, 1; PAL for 2, 3) and 4-8 are "TV" (PAL for 4, 5, 8; NTSC for 6, 7), which matches the `0xBD48` values 4-8 used for nibble 1.
+
+So `0xBD44`: 1 = GT picture passed through, 2 = TV user interface. `0xFD49` = last source code received. `0x01E78A` modes: 0 = GT pass-through, 1 = TV, 3 = external picture.
+
 ## Shared helper behaviour (read once, used below)
 
 | Function | What the code does | Notes |
@@ -301,7 +353,7 @@ Then always call `0x01EB6E`.
 
 **Explanation:** a three-value monitor/input state. `0x844C` is cleared at ignition off in CMD 0x11, so it is reset state tracking.
 
-**Mapping:** (guess, low) some monitor status. The usual table is unclear here; 0x4E is commonly "monitor status" (guess).
+**Mapping:** "Radio source / navigation volume" (`rad/4e.md` in wilhelm-docs; NavCoder: "Audio source selection"). 0 = radio, 1 = TV, 4 = navigation announcement. See "Message names, cross-checked".
 
 ---
 
@@ -327,7 +379,7 @@ Then always call `0x01EB6E`.
 
 **Explanation:** the module stores a display option (bit 4 of the mode byte) and reboots when it changes. The meaning of the high nibble is unknown. `0xFD04.5` is the same persistent option the BMBT key 7 toggles (CMD 0x48).
 
-**Mapping:** unknown. (guess) a mode or format selection from the navigation computer.
+**Mapping:** "Language and region" from the cluster (`ike/15.md`). Low nibble = language (the table gives the OSD language index), high nibble = cluster type; `0xBD47.4` = E46-type cluster. See "Message names, cross-checked".
 
 ---
 
@@ -409,7 +461,7 @@ Entry point shared by CMD 0x23, 0x24 and every unknown CMD (the end-of-table ent
 
 **Explanation:** data0 bit 1 switches an overlay or "OSD active" mode on and off. `0x8460` remembers it. The module tells other devices about the change (3B and BMBT in simple mode, bus C in navigation mode). In navigation mode switch-off also sends an ignition request so the module can refresh its state.
 
-**Mapping:** unknown. (guess) a monitor or navigation display state message. The usual table has no obvious name. Do not rely on this guess.
+**Mapping:** "BMBT soft buttons" (`bmbt/47.md`), of which the handler uses only the control bits: data0 bit 1 = monitor (LCD) over-temperature (name from the NavCoder decoder). The module leaves the TV and hands the sound back while it is set.
 
 ---
 
@@ -425,7 +477,7 @@ Entry point shared by CMD 0x23, 0x24 and every unknown CMD (the end-of-table ent
 
 **Explanation:** a request for stored identification or configuration data. The reply CMD is 0x06. There is no SRC or DST test, so any device that sends CMD 0x05 with data0 = 0 gets an answer. It is the same data source as diagnostic job 0x00 (`0x024BB8` is also called there per DISASSEMBLY.md section 10).
 
-**Mapping:** unknown. (guess) a module identification request with CMD 0x06 as its reply. I could not tie it to a usual BMW name.
+**Mapping:** service-mode request (`gt/05.md`), property 0x00 = ident request; the GT sends `3B 04 ED 05 00` for its service-mode version page and the reply 0x06 is described in `vid/06.md`.
 
 ---
 
@@ -466,7 +518,7 @@ Entry point shared by CMD 0x23, 0x24 and every unknown CMD (the end-of-table ent
 
 **Explanation:** a set of mode codes that change two flags and a 3-state setting. I could not tell what they mean for the picture. The cancelled timer at 0x024164 is also cancelled in CMD 0x11, so it may be a "pending start-up check".
 
-**Mapping:** unknown. (guess) the usual 0x4A is "cassette control". Treat that as unverified; the data values (0x40, 0x41, 0x48, 0x5D-0x5F, 0xFF) do not fit what I know.
+**Mapping:** "BMBT tape / LED control" from the radio (`bmbt/4a.md`). Every value the handler tests is in that list: 00 / FF = radio LED off / on, 40 = eject, 41 = execute, 48 = mode change, 5D / 5E / 5F = Dolby B / C / off.
 
 ---
 
@@ -495,7 +547,7 @@ Entry point shared by CMD 0x23, 0x24 and every unknown CMD (the end-of-table ent
 
 **Explanation:** 0x4B updates the same flags as 0x4A but uses the two-part layout `06 xx` (and `05`). It looks like the "status" side of the same exchange. Mapping data1 0x81/0x82/0x84 to 0x4A's data 0x5F/0x5E/0x5D is consistent with a state value mirrored in two layouts: 0x5F=0, 0x5E=2, 0x5D=1 and 0x81=0, 0x82=2, 0x84=1. The pairs give the same result.
 
-**Mapping:** unknown. (guess) 0x4B is "cassette status" in the usual table; not verified.
+**Mapping:** "BMBT tape status" to the radio (`bmbt/4b.md`): 05 = no tape, 06 81 / 82 / 84 = Dolby off / C / B, 06 30 = transport neutral.
 
 ---
 
@@ -540,6 +592,6 @@ Entry point shared by CMD 0x23, 0x24 and every unknown CMD (the end-of-table ent
 ## Open items
 
 - Not followed: 0x02ADDA, 0x01EDA4, 0x01ED04, 0x01EC6C, 0x0338B0, 0x02D7A2, 0x02D676, 0x022778, 0x020CEA, 0x028DC2, 0x02BBD4, 0x02CD78 branch for DST 0xBB, 0x02A764.
-- `0x023C5E` is the central screen-mode function used by CMD 0x11, 0x47, 0x4F and others. Reading it would settle the meaning of the 4F nibble values and of `0xFD49`.
+- `0x023C5E` is now read (section "Message names, cross-checked"). Still open there: source nibbles 4, 8 and 9, which the references do not list.
 - The bus C payload in CMD 0x47 looks like I-Bus data. This needs a look at 0x02B034/0x02B3E2/0x02B0BE to see whether bus C is an I2C bus or a second serial link.
-- Meanings of CMD 0x4A/0x4B/0x15/0x47/0x05 are not tied to any BMW message name. Real bus logs are needed.
+- All command names are now tied to the references (section "Message names, cross-checked"). Not checked on a car. Address 0x1C stays unidentified.

@@ -56,7 +56,7 @@ Table contents (read from the dump): jobs 0x00, 0x01, 0x04, 0x14, 0x05, 0x06, 0x
 
 The same routine is used by the I-Bus command 0x05 handler (0x026D1E): if req[4] = 0 it answers with LEN 0x13 and status byte 6 (it uses buf[3] = 6), destination = sender, so all 16 bytes go out. That is not a diagnostic job; it is mentioned for completeness.
 
-Meaning (guess): BMW identification reply (part number, hardware, coding index, diag index, bus index, date, supplier). Which byte is which cannot be told from the code. The routine 0x03EF44 (an OSD text routine) reads ids 0x54-0x57 individually and 0x58... in a loop to display them, which supports "ident data".
+Meaning: BMW identification reply. Layout from wilhelm-docs `vid/06.md` (the same block answers the GT's service-mode request, CMD 0x05): bytes 0-3 part number (BCD), 4 hardware level, 5 coding index, 6 diagnosis index, 7 bus index, 8-9 date of manufacture (week, year), 10 supplier, 11 software level. So ids 0x54-0x57 = part number, 0x58 = hardware, 0x59 = coding index, 0x5A = diagnosis index, 0x5B = bus index, 0x5C-0x5D = date, 0x5E = supplier, and the constant 0x11 is the software level of this firmware. NavCoder's built-in sample reply for a TV module is `ED 0F 3F A0 86 92 32 68 06 02 02 13 47 02 09 16` (part number 8 692 326 8, hardware 06, coding 02, diagnosis 02, bus 13, week 47 of 2002, supplier 09, software 16). The bench module's own reply has not been recorded. The routine 0x03EF44 (an OSD text routine) reads ids 0x54-0x57 individually and 0x58... in a loop to display them, which supports "ident data".
 
 ## 4. Job 0x01, 0x024D34: write identification (persistent)
 
@@ -265,7 +265,7 @@ Meaning (guess): a read-only set of "status read" and raw bus read functions (BM
 
 Flow:
 
-1. If the mode flag byte (RAM 0xFD47, same byte as 0xBD47) has bit 1 clear: `0x02BBD4(3)` and send a canned frame from flash 0x12CD3 with `ibus_send_frame`. The frame bytes are `3B 05 68 4E 01 00` plus XOR: a fixed I-Bus message from 0x3B to 0x68 with command 0x4E (guess: it tells the radio the TV is active). If bit 0 is set instead: `0x023C5E(2, 0)` with 0xBD49 saved.
+1. If the mode flag byte (RAM 0xFD47, same byte as 0xBD47) has bit 1 clear: `0x02BBD4(3)` and send a canned frame from flash 0x12CD3 with `ibus_send_frame`. The frame bytes are `3B 05 68 4E 01 00` plus XOR: a fixed I-Bus message from 0x3B to 0x68 with command 0x4E, "set source TV": the module asks the radio for the TV sound in the GT's name. If bit 0 is set instead: `0x023C5E(2, 0)` with 0xBD49 saved.
 2. Save 0x847B, 0x843B and 0x843F, set 0x847B = 0x0C and 0x843B = 0x843F = 4, and update the expanders (`0x020000`, `0x02002A`, `0x01EC6C`, `0x026938`).
 3. If mode < 8: a computed jump runs `0x02668C(n)`: modes 0 and 4 run n = 0, 1, 2; modes 1 and 5 run n = 0; modes 2 and 6 run n = 1; modes 3 and 7 run n = 2.
 4. Restore the saved state (code from 0x0265F2 on: expander bit changes, 0x847B, 0x843B/0x843F restored, 0xBD49 restored if bit 1 was clear...) and send the reply if it was not sent yet. The restore details were only skimmed.
@@ -346,6 +346,67 @@ Confidence: high = read directly from code; medium = inferred from the access pa
 
 How the integrity check works (read from `0x02A82C`): for each of the records `{first, last, checksum_id}` at flash 0x1311C, i.e. (0x000-0x003 -> 0x118) and (0x016-0x053 -> 0x119), it adds the bytes (16-bit sum, then the low byte is compared) and compares with the stored checksum. On mismatch: counter 0x1D + 1, then if the mirror sum matches, copy mirror to main; otherwise `0x02A684(1)` (defaults) and counter 0x1E + 1.
 
+## 16a. Coding and settings storage: how it is read and saved, and where our own options can go
+
+Written for the patch work (2026-12-08). Facts are from the listing and the dump unless marked.
+
+### Storage
+
+- One I2C EEPROM on bus A, 1 KB, addressed by a 10-bit id (section 15). Ids 0x000-0x1FF are the working half, 0x200-0x3FF holds the mirror of the protected ranges.
+- Every access goes through `cfg_read` (0x02A60E, read twice and compare, 6 tries) and `cfg_write` (0x02A44C, skip if unchanged, write, read back, 6 tries). There is no cache: a read is a real bus transfer of a few milliseconds.
+
+### The settings table (flash 0x1312E-0x133FD, 60 records of 12 bytes)
+
+    +0  id (16 bit)        +2 default   +3 minimum   +4 maximum
+    +5  always 1           +6 class     +7 0         +8 far pointer to the RAM shadow (offset, page 3)
+
+Class 1 = ordinary setting (53 records), 3 = kept by "restore defaults, mode 1" (ids 0x08-0x0A, 0x0C-0x0E), 4 = ids 0x05 and 0x18 (not followed). The last record (id 0x11B) is the terminator. Defaults of the coding bytes: id 0x000 = 0x9C, id 0x001 = 0x80, id 0x003 (I-Bus mode byte `0xBD47`) = 0x00, id 0x006 = 0x05, id 0x052 (camera coding `0x845E`) = 3.
+
+### Start-up load, 0x02A9E8
+
+1. Read id 0x00F. Non-zero: restore defaults (`0x02A684(1)`) and write 0 back. Zero: run the integrity check `0x02A82C` (section 16: checksum of 0x000-0x003 in 0x118 and of 0x016-0x053 in 0x119; on mismatch copy the mirror back if its sum is good, else restore defaults).
+2. Walk the table to the terminator. For each record read the id; if the read status is OK and minimum <= value <= maximum, store it in the RAM shadow, otherwise use the default. (The out-of-range branch was skimmed, not traced instruction by instruction.)
+3. The flag bits are then derived from the shadows; the bit assignment below is read from `cfg_write`, the start-up copy of it was not traced.
+
+### Coding bytes and their flag bits (from `cfg_write`, 0x02A47C-0x02A534)
+
+| id | Shadow | bit 0 | bit 1 | bit 2 | bit 3 | bit 4 | bit 5 | bit 6 | bit 7 |
+|---|---|---|---|---|---|---|---|---|---|
+| 0x000 | 0x8476 | `0xFD06.0` | `0xFD06.1` | `0xFD00.9` | `0xFD00.7` | `0xFD00.4` | `0xFD02.0` | `0xFD02.4` | `0xFD04.5` |
+| 0x001 | 0x8474 | `0xFD06.4` | `0xFD04.8` | `0xFD02.1` | `0xFD02.14` | `0xFD02.12` | `0xFD02.9` | `0xFD00.12` | `0xFD0C.14` |
+
+Bits with a known meaning: `0xFD02.0` = picture allowed while moving (CMD 0x18 skips the "moving" flag when it is set), `0xFD04.5` = clock shown (BMBT "Clock" key, CMD 0x48), `0xFD02.12` = use the IKE sensor frame (handbrake, gear, engine) for the picture lock, `0xFD02.14` = camera standard (PAL when set), `0xFD04.8` = user AV input selected.
+
+NavCoder's "TV Coding" form (`TV.frm` in the decompile) offers six options: enable TV when moving, enable teletext when moving, disable TV with handbrake, show TV clock, USA version, backup camera PAL/NTSC. It edits a two-byte coding value; its built-in sample reply is `ED 05 3F A0 1C 80`, and it tests the masks 0x01, 0x02, 0x08, 0x10, 0x20, 0x80. `1C 80` differs from this firmware's defaults (id 0 = 0x9C, id 1 = 0x80) only in bit 7 of the first byte, so the two bytes are ids 0x000 and 0x001 read with job 0x06 mode 3 (guess, strong; the request bytes were not recovered from the decompile). Mask 0x80 = clock and 0x20 = "enable when moving" agree with the firmware bits above. Which of the masks 0x01, 0x02, 0x08, 0x10 is teletext, handbrake, USA and camera standard was not recovered.
+
+### Saving
+
+- `0x02ABAE` "save settings": packs the live flag bits back into the shadows 0x843D, 0x8474, 0x8475, 0x8476, writes them with `cfg_write`, then calls `0x02A764`, which recomputes both checksums and refreshes the mirror at id + 0x200. It runs at ignition off (CMD 0x11) and before every `SRST` that follows a mode change.
+- Diagnostic job 0x07 mode 3 writes any id 0x000-0x1FF with `cfg_write`. For ids 0, 1, 3, 6 and 0x111 the RAM shadow and the flags change at once. The checksums are **not** updated by the job. Inside the protected ranges (0x000-0x003, 0x016-0x053) the write therefore only survives if a save follows before the next start-up (ignition off, or job 0x1C sub 0x30 / 0x32, which call `0x02A764`); otherwise the start-up check finds a bad sum and copies the mirror back. Read from the code, not tested.
+- `0x02A684(mode)` restores defaults from the table (and, with mode 0, the four 30-value picture sets 0x7B-0xF2).
+
+### Where our own options can go
+
+Ids with no reference in the code: no table record, no constant id in any call of the accessors, not in a documented range:
+
+| Ids | Bytes | Note |
+|---|---|---|
+| 0x05F-0x060, 0x062-0x065, 0x06A-0x07A | 23 | between ident and the picture sets |
+| 0x0FF-0x110, 0x112 | 19 | around the 0x111 settings byte |
+| **0x11C-0x1FF** | 228 | above every id the firmware names; writable with job 0x07 mode 3 |
+| 0x204-0x215, 0x254-0x317, 0x31A-0x3FF | 444 | mirror half outside the mirrored ids; not writable with job 0x07 (limit 0x1FF) |
+
+Limits of that statement: 42 calls of the accessors use a computed id (table walks, the counter lists, the 30-value sets, the tuner routine at 0x032366 for 0x3E-0x4A, the ident loop). All of those I followed stay inside the documented ranges, but not every one was followed. Before using a range, read the whole EEPROM from the bench module (job 0x06 mode 3, 0x14 bytes per request, ids 0x000-0x3FF) and check that the range is still blank.
+
+Recommendation for patch options (camera toggle, "keep audio source", PDC overlay on/off):
+
+1. Use ids from 0x120 up. They are outside both checksum ranges, so a plain `cfg_write` is enough and the start-up check never reverts them; they are also outside the default table, so "restore defaults" leaves them alone.
+2. Read them once at start-up into free RAM (a hook after the `0x02A9E8` call), not on every use.
+3. Treat 0xFF (blank EEPROM) as "option not set" and apply the stock behaviour, so an unpatched or wiped EEPROM is safe.
+4. They can be set from a tester without new code: `3F LEN ED 07 03 00 01 20 01 vv` writes id 0x120 and replies with the read-back.
+5. Putting an option inside the protected ranges (to get the stock checksum and mirror) is not recommended: no bit there is known to be spare.
+6. Job 0x1C sub 0x96 with 0xAF (EEPROM test) overwrites every id including ours.
+
 ## 17. Id lists and tables used by jobs
 
 | Item | Flash address | Content |
@@ -360,7 +421,8 @@ How the integrity check works (read from `0x02A82C`): for each of the records `{
 ## 18. What I could not determine
 
 - The role of most of the 1C sub-jobs that call display and settings routines (marked unknown above).
-- Whether `ibus_send_frame` with the canned frame in job 0x30 is received by a real radio; the meaning of 0x4E is a guess.
-- Which ident byte is which (part number, hardware number, coding index, date); no sample reply from a real module was available in the repository.
+- Whether `ibus_send_frame` with the canned frame in job 0x30 is received by a real radio; 0x4E is the radio source select and this frame is "set source TV" (wilhelm-docs `rad/4e.md`).
+- The ident byte layout is now taken from the references (section 3); the bench module's own ident reply is still not recorded.
+- Which NavCoder coding option is which of the bits 0, 1, 3, 4 of id 0x000 (section 16a).
 - Whether the watchdog is enabled, so the exact effect of 1C sub 0x95 (and sub 0x94, 0x96) after the endless loop is not known.
 - Whether the first-record quirk in `cfg_read`'s fallback table walk is a real bug: read from the code only.

@@ -147,8 +147,8 @@ The OBC texts (consumption, range, auxiliary heating, telephone) mean the firmwa
 
 - **0x02FE20** (slot 0x010040, S0RINT): tests flags in 0xFD00, handles framing and parity errors (`S0CON.8/.9`; parity fits the 8E1 I-Bus framing) by setting bits in 0xFD02/0xFD04 and restarting T3, otherwise reads `S0RBUF` into R8 and calls **0x02B62E**, then re-arms T5 (0xFFFF) and T3 (0x14A0).
 - **0x02B62E** (`ibus_rx_byte`), one received byte per call. RAM addresses below are physical (DPP2 = 3 maps 0x8000-0xBFFF to 0xC000-0xFFFF):
-  - 0x8440 is the byte index (incremented first). Byte 1 goes through an address filter (below). Byte 2 is stored as the remaining count in 0x845D, which then counts down. This is SRC, LEN, DST, data..., XOR.
-  - **Address filter:** the fixed list `0xED 0xFF 0xBF 0xE7 0x7F 0xBB 0x3B 0x80 0xC8 0x68 0xF0 0x1C`. It looks like the usual BMW device addresses (0xBB TV, 0xED video module, 0xFF broadcast, 0x68 radio, 0xF0 BMBT, 0xC8 telephone, 0x80 IKE, 0x3B GT/nav) (guess, from the usual table). For 0x80, 0xC8, 0x68 and 0xF0 it also checks the previous byte, read through the far pointer 0x842E/0x8430.
+  - 0x8440 is the byte index (incremented first). Index 1 is SRC, index 2 (LEN) is stored as the remaining count in 0x845D, which then counts down, and **index 3 (DST) goes through the address filter** (below). This is SRC, LEN, DST, data..., XOR.
+  - **Address filter:** the fixed list `0xED 0xFF 0xBF 0xE7 0x7F 0xBB 0x3B 0x80 0xC8 0x68 0xF0 0x1C`. These are destination addresses: 0xED video module, 0xFF and 0xBF broadcasts, 0xE7 displays multicast, 0x7F navigation, 0xBB TV, 0x3B GT are accepted from any sender. DST 0x80, 0xC8, 0x68 and 0xF0 are accepted only from one or two senders (SRC read through the far pointer 0x842E/0x8430): 0x80 from 0xC8, 0xC8 from 0x50, 0x68 from 0xF0 (or from anyone when `0xBD47.0` is set), 0xF0 from 0x68 or 0x1C. Details and consequences in `handlers/ibus_commands.md`, "Receive filter".
   - **Accept** (0x02B762): unless `0xFD04.14` is set, the byte goes to the ring buffer through the write pointer 0x8428/0x842A, and is XORed into a checksum accumulator at 0x8483.
   - **Ring buffer:** RAM 0xC78A-0xC88A (256 bytes), write pointer wrapping from 0x088A to 0x078A. The frame-start (read) pointer is 0x8422/0x8424, the last good frame end is 0x842E/0x8430.
   - **Frame end** (0x02B802): when the remaining count reaches zero the XOR accumulator must be zero. A good frame increments the **frame counter at 0xC438** and moves the frame-end pointer. A bad one clears `0xFD00.5`, sets `0xFD04.6` and rolls the write pointer back.
@@ -172,7 +172,7 @@ The OBC texts (consumption, range, auxiliary heating, telephone) mean the firmwa
 
 ### Command table (flash 0x10084, records `cmd, 0, off16, seg16`)
 
-| CMD | Handler | Meaning (usual I-Bus table, guess) |
+| CMD | Handler | Meaning (names checked against wilhelm-docs and NavCoder, see `handlers/ibus_commands.md`) |
 |---|---|---|
 | 0x18 | 0x0241F6 | speed / RPM |
 | 0x01 | 0x0246B0 | device status request |
@@ -180,18 +180,18 @@ The OBC texts (consumption, range, auxiliary heating, telephone) mean the firmwa
 | 0x11 | 0x0242A0 | ignition status |
 | 0x48 | 0x0219C0 | BMBT button |
 | 0x49 | 0x021946 | BMBT knob |
-| 0x4F | 0x023B4A | RGB / video control |
-| 0x4E | 0x023C10 | (unknown; TV or video control, guess) |
-| 0x15 | 0x021BFA | (unknown) |
+| 0x4F | 0x023B4A | video source select (1 TV, 2 GT picture) |
+| 0x4E | 0x023C10 | radio source select (0 radio, 1 TV, 4 navigation); overheard |
+| 0x15 | 0x021BFA | language and region (language, cluster type) |
 | 0x23 | 0x021AB8 | text update (display text) |
 | 0x24 | 0x021AB8 | text update (same handler as 0x23 and the default entry) |
 | 0x2A | 0x021CC6 | OBC boolean status |
 | 0x13 | 0x024266 | IKE sensor status |
-| 0x47 | 0x0355C8 | (unknown) |
-| 0x05 | 0x026D1E | (unknown) |
+| 0x47 | 0x0355C8 | BMBT soft buttons; only the monitor over-temperature bit is used |
+| 0x05 | 0x026D1E | service-mode ident request (reply 0x06) |
 | 0x5B | 0x024890 | LCM indicator status |
-| 0x4A | 0x024034 | (unknown; cassette-style status, guess) |
-| 0x4B | 0x0240C8 | (unknown) |
+| 0x4A | 0x024034 | BMBT tape / radio LED control (radio on/off, tape, Dolby); overheard |
+| 0x4B | 0x0240C8 | BMBT tape status; overheard |
 | 0x00 | 0x021AB8 | default / end of table |
 
 The function names `ibus_cmd_XX` in `full.asm` use these ids. Two handlers are read so far:
@@ -308,6 +308,6 @@ The consolidated list of everything that cannot be settled from the dump, with w
 2. Bus C's slave at 0x92/0x93 is not identified. The TDA8376 register values and the six standard classes are now decoded with the datasheet. Which board signal each TEA6420 input is wired to still needs the board netlist or a bench measurement.
 3. The table selectors are resolved (`handlers/peripherals.md` section 6). Read in `handlers/helpers.md`, except the meaning of the four picture-profile sets and what the 0x12F2D cell values mean in OSD-chip terms. All 14 application `JMPI` stub tables are now decoded.
 4. The 23 gapscan functions with no support beyond a clean decode (`heuristic_review.txt`, evidence `none`) are **not data** (`handlers/gapscan_functions.md`): 12 are `JMPI` stub-table addresses (9 aligned stub starts, 3 two bytes inside a stub), 7 start 2 bytes inside the `CALLS` operand of a real tiny function (the real functions 0x02DF52, 0x02DF78, 0x0338A0, 0x0342AE, 0x03AFF6, 0x03C704, 0x03F426 are missing from `full.asm`, which also hides 2 of the 37 callers of 0x02BB1A), 0x020EE8 is a timer callback registered by immediates, 0x003000 is an unused 32-bit multiply, 0x000E00 is the loader's epilogue at the flash instead of the RAM address, and 0x037B00 continues 0x037A96. The case meanings of the radio and telephone text handlers (0x038EB8, 0x03A374, 0x03D3A4) are now decoded (`texts/other_strings.md` section 8). Still open: the role of 0x030B16.
-5. Check the I-Bus command meanings against real traffic (the bench logs in notes.md) rather than the usual table. Several handlers call helpers that were not read (listed at the end of `handlers/ibus_commands.md`; 0x02ADDA is now read).
+5. The I-Bus command names are now checked against wilhelm-docs, the NavCoder decompile and BlueBus (`handlers/ibus_commands.md`, "Message names, cross-checked"); the receive filter was found to test DST, and 0x023C5E is read. Not yet compared with traffic from a car. Still unnamed: address 0x1C and source nibbles 4, 8, 9 of CMD 0x4F. Several handlers call helpers that were not read (listed at the end of that file).
 6. The loader's checksum replies are computed from the dump (`F1` = 0xAB66, `F0` = 0x3F57) but not compared with a real reply from the module.
 7. Text and colours (this pass): all five-language labels are exported (`texts/translations.csv`), the chip character codes are mapped (`texts/other_strings.md` section 1) and the colour byte values are tabulated (`handlers/osd_colours.md`). The RAM 0xCC0A table of `0x02BB1A` is the screen-id row table of screen 0x0D, filled by the menu drawer 0x02E670 (`handlers/osd_colours.md` appendix A). Still open: the 0x02C328 mapping table for incoming text codes 0xA0-0xFF (RAM 0xCAEA-0xCBA9, built at run time), the colour look-up table behind the 3-bit colour numbers (not loaded by any table I found), plane bits 7 and 0 of the colour byte, and the meaning of codes 0x10 versus 0x11.
