@@ -1,0 +1,3 @@
+   169 ms  open /dev/cu.usbserial-0001 9600 8N1 (log /Users/mjaskols/navx-bench/tv-module/runs/2026-12-07T20-23-56-933Z-listen.log)
+   171 ms  rx 00
+  8171 ms  heard 1 bytes

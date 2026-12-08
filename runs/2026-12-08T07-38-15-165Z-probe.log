@@ -1,0 +1,14 @@
+   163 ms  open /dev/cu.usbserial-0001 4800 8N1 (log /Users/mjaskols/navx-bench/tv-module/runs/2026-12-08T07-38-15-165Z-probe.log)
+   467 ms  rx 00
+   470 ms  tx 00
+   682 ms  rx e9
+   684 ms  rx 08
+   692 ms  rx ff c0
+   700 ms  rx 02 64
+   705 ms  rx 01 c2
+   714 ms  rx c0 12 d0
+   720 ms  rx 64
+   729 ms  rx 34
+   980 ms  echo 00 seen (single-wire bus)
+   984 ms  ID e9: unknown (+12 more: 08 ff c0 02 64 01 c2 c0 12 d0 64 34)
+   986 ms  The BSL now waits for 32 bytes. Nothing more is sent; power-cycle with the boot pad open to boot normally.

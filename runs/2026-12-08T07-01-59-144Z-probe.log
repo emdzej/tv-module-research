@@ -1,0 +1,9 @@
+   164 ms  open /dev/cu.usbserial-0001 9600 8N1 (log /Users/mjaskols/navx-bench/tv-module/runs/2026-12-08T07-01-59-144Z-probe.log)
+   468 ms  rx 00
+   469 ms  tx 00 (wake), waiting 1500 ms
+  1972 ms  silence after the wake byte; sending the BSL probe now
+  1982 ms  line not quiet before the probe (1 bytes): is the module alone on the bus, and in BSL mode?
+  1993 ms  rx 00
+  1999 ms  tx 00
+  2509 ms  echo 00 seen (single-wire bus)
+  2517 ms  no ID byte. Check: boot pad shorted before reset release, 12 V + bus pull-up, the module alone on the bus, the baud.

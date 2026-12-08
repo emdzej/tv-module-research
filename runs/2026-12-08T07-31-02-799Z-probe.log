@@ -1,0 +1,15 @@
+   164 ms  open /dev/cu.usbserial-0001 19200 8N1 (log /Users/mjaskols/navx-bench/tv-module/runs/2026-12-08T07-31-02-799Z-probe.log)
+   467 ms  tx 00 (wake), waiting 1500 ms
+   468 ms  rx 00
+  1144 ms  rx e6
+  1151 ms  rx 7e 00 00 00 98 1e 00
+  1164 ms  rx 00 e0
+  1814 ms  rx e6
+  1820 ms  rx 7e 00 fe 86 00 00
+  1831 ms  rx 66 e0 e6 7e 00 00 00 98 00 00 86 86
+  1835 ms  rx e6 7e
+  1844 ms  rx 00 00 18 80 e0 fe e6 7e 00
+  1848 ms  rx 00 00 18 00 00
+  1851 ms  rx 98 86
+  1860 ms  rx e6 7e 00 00 00 fe e0
+  1968 ms  after the wake byte the module sent 54 bytes (e6 7e 00 00 00 98 1e 00 00 e0 e6 7e 00 fe 86 00…): the firmware booted, so the boot pad did not take. Nothing more is sent.

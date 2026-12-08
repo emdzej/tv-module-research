@@ -1,0 +1,1493 @@
+000539  [ H0Y
+0008E5  _hPpE-
+000925  _(@8Q
+004033  RGB-Test
+004042  RGB-Test
+004051   LOEWE  
+004060   LOEWE. 
+0043B3  1.1.IHGFEDCBAm
+0065C3  "$ "$ "$
+0065CE  @1D@2D@3D
+0065DA  `bd`bd`bd
+0065E6  "$ "$ "$
+0065F1  @4D@5D@6D
+0065FD  `bd`bd`bd
+006609  "$ "$ "$
+006614  @7D@8D@9D
+006620  `bd`bd`bd
+00662C  "$ "$ "$ "$
+00663A  @CD@0D@#D@>D
+006649  `bd`bd`bd`bd
+0066A6  fnnfnnf
+0066B0  fnnfnnf
+0066BA  fnnfnnf
+0066C4  fnnfnnfnnf
+00699B  "$ "$ "$
+0069A6  @1D@2D@3D
+0069B2  `bd`bd`bd
+0069BE  "$ "$ "$
+0069C9  @4D@5D@6D
+0069D5  `bd`bd`bd
+0069E1  "$ "$ "$
+0069EC  @7D@8D@9D
+0069F8  `bd`bd`bd
+006A04  "$ "$ "$ "$ "$
+006A17  D@CD@*D@0D@#D
+006A27  `bd`bd`bd`bd`bd
+006AD2  fnnfnnf
+006ADC  fnnfnnf
+006AE6  fnnfnnf
+006AF0  fnnfnnfnnfnnf
+006DF7  .--.18
+006E0E  .--.18
+0076D6   INFO 
+0076E9     12.11.95 Donnerstag 
+007701    12:12 AM
+00770E  12.11.95 Donnerstag 
+007723    12:12 AM
+007F96     12.11.95 Donnerstag 
+007FAE    12:12 AM
+007FBB  12.11.95 Donnerstag 
+007FD0    12:12 AM
+00811D     12.11.95 Donnerstag 
+008135    12:12 AM
+008142  12.11.95 Donnerstag 
+008157    12:12 AM
+0086CC  .--.18
+0086E3  .--.18
+0089BC  &( &( &( &( &( &( &(
+0089D3  &( &( &( &( &( &( &(
+0089EA  &( &( &( &( &( &( &(
+008A01  &( &( &( &( &( &( &(
+008A18  &( &(
+008A20  &( &( &( &( &( &( &(
+008A37  &( &(
+008A56  &( &(
+008A5E  &( &( &( &( &( &( &(
+008A75  &( &(
+008A7D  &( &( &( &( &( &( &(
+008A94  &( &(
+008A9C  &( &( &( &( &( &( &(
+008AB3  &( &(
+008ABB  &( &( &( &( &( &( &(
+008AD2  &( &(
+008ADA  &( &( &( &( &( &( &(
+008AF1  &( &(
+008AF9  80 NP nP 1k 2k 5k 12k  Ra Ha
+008B18  80 NP nP 1k 2k 5k 12k  Ra Ha
+008BA8  nFFnFFnFFnFFnFFnFF
+008BC7  .nn.nn.nn.nn.nn.
+008BEC  ~nn~nn~nn~nn~nn~
+008DEF  @ D  GB  F  I  E  US D
+008E17  miles
+008E2B  @ l/100km  MPG  km/l D
+0093D6  &( &( &( &( &(@
+0093EC  &( &( &( &( &(@
+009402  &( &( &( &( &(@
+009418  &( &( &( &( &(@
+00942E  &( &( &( &( &(@
+00945A  &( &( &( &( &(@
+009470  &( &( &( &( &(@
+009486  &( &( &( &( &(@
+00949C  &( &( &( &( &(@
+0094B2  &( &( &( &( &(@
+0094C8  80 NP nP 1k 2k@
+0094DE  80 NP nP 1k 2k@
+0095B1  nFFnFFnFFnFFn
+0095D7  .nn.nn.nn.
+009614  ~nn~nn~nn~
+0101E6  p`P@@@@0
+0109B8  NTSC  
+0109BF  SECAM 
+0109C6  PAL   
+0109CD  NTSC-N 17   
+0109DA  PAL-N 16    
+0109E7  PAL-M 15    
+0109F4  NTSC-MJAP 14
+010A01  NTSC-MEUR 13
+010A0E  NTSC-MAME 12
+010A1B  SECAMEAST 11
+010A28  SECFRA-U 10 
+010A35  SECAMFRA 9  
+010A42  SECAMBG 8   
+010A4F  PALITA 7    
+010A5C  PALDK 6     
+010A69  PALCHI 5    
+010A76  PALMAR 4    
+010A83  PALAUS 3    
+010A90  PALI 2      
+010A9D  PALBG 1     
+010AAA  Zimbabwe    
+010AB7  Zambia      
+010AC4  Re.Dem.Congo
+010AD1  Yemen       
+010ADE  Virgin Isl. 
+010AEB  Vietnam     
+010AF8  Venezuela   
+010B05  Uruguay     
+010B12  UpperVolta  
+010B1F  U.A.Emirates
+010B2C  Ungarn      
+010B39  Ukraine     
+010B46  Uganda      
+010B53  USA         
+010B60  Turkey      
+010B6D  Tunisia     
+010B7A  Trnidad     
+010B87  Tonga       
+010B94  Togo        
+010BA1  Thailand    
+010BAE  Tanzania    
+010BBB  Taiwan      
+010BC8  Tahiti      
+010BD5  Syria       
+010BE2  Switzerland 
+010BEF  Sweden      
+010BFC  Swaziland   
+010C09  Svizzera    
+010C16  Surinam     
+010C23  Suisse      
+010C30  Sudan       
+010C3D  St.Vincent  
+010C4A  St.Lucia    
+010C57  SriLanka    
+010C64  Spanien     
+010C71  Spain       
+010C7E  South Afrika
+010C8B  Somalia     
+010C98  Sloven. Rep.
+010CA5  Singapore   
+010CB2  Sierra Leone
+010CBF  Seychelles  
+010CCC  Senegal     
+010CD9  Schweiz     
+010CE6  Saudi Arabia
+010CF3  SECAM West  
+010D00  SECAM Ost   
+010D0D  Rwanda      
+010D1A  Russia      
+010D27  Romania     
+010D34  Reunion     
+010D41  Quatar      
+010D4E  PuertoRico  
+010D5B  Portugal    
+010D68  Poland      
+010D75  Philippines 
+010D82  Peru        
+010D8F  Paraguay    
+010D9C  Papua N.Gui.
+010DA9  Panama      
+010DB6  Pakistan    
+010DC3  PAL Europa  
+010DD0  Oman        
+010DDE  sterreich  
+010DEA  Norway      
+010DF7  Nigeria     
+010E04  Niger       
+010E11  Nicaragua   
+010E1E  Netherlands 
+010E2B  N. Antilles 
+010E38  Nepal       
+010E45  Nederland   
+010E52  Namibia     
+010E5F  NTSC Europa 
+010E6C  Mozambique  
+010E79  Morocco     
+010E86  Montserrat  
+010E93  Mongolia    
+010EA0  Monaco SECAM
+010EAD  Monaco PAL  
+010EBA  Mikronesia  
+010EC7  Mexiko      
+010ED4  Mauritius   
+010EE1  Mauritania  
+010EEE  Malta       
+010EFB  Mali        
+010F08  Maldive Isl.
+010F15  Malaysia    
+010F22  Malawi      
+010F2F  Madeira     
+010F3C  Macau       
+010F49  Lux. SECAM  
+010F56  Luxemb. PAL 
+010F63  Lituava     
+010F70  Libya       
+010F7D  Liberia     
+010F8A  Lesotho     
+010F97  Leeward Isl.
+010FA4  Lebanon     
+010FB1  Lativa      
+010FBE  Laos        
+010FCB  Kuwait      
+010FD8  Kroatien    
+010FE5  Korea,South 
+010FF2  Korea,North 
+010FFF  Kenya       
+01100C  Kazakhstan  
+011019  Jordan      
+011026  Japan       
+011033  Jamaica     
+011040  Ivory Coast 
+01104D  Italien     
+01105A  Italia      
+011067  Israel      
+011074  Ireland     
+011081  Iraq        
+01108E  Iran        
+01109B  India       
+0110A8  Idonesia    
+0110B5  Iceland     
+0110C2  Hungary     
+0110CF  Hong Kong   
+0110DC  Honduras    
+0110E9  Holland     
+0110F6  Herzegovina 
+011103  Hawaii      
+011110  Haiti       
+01111D  Guinea      
+01112A  Guayana     
+011137  Guatemala   
+011144  Guadeloupe  
+011151  Grenada     
+01115E  Greenland   
+01116B  Greece      
+011178  Great Brit. 
+011185  Gibraltar   
+011192  Ghana       
+01119F  Germany     
+0111AC  Georgia     
+0111B9  Gambia      
+0111C6  Gabon       
+0111D3  Frankreich  
+0111E0  France      
+0111ED  Finland     
+0111FA  Fiji        
+011207  Faroe Isl.  
+011214  Falkland    
+011221  Europe NTSC 
+01122E  Ethiopia    
+01123B  Estonia     
+011248  Espana      
+011255  Equ. Guinea 
+011262  England     
+01126F  El Salvador 
+01127C  Ecuador     
+011289  Dom. Rep.   
+011296  Dominica    
+0112A3  Djibouti    
+0112B0  Deutschland 
+0112BD  Denmark     
+0112CA  Ceska Rep.  
+0112D7  Cyprus      
+0112E4  Cuba        
+0112F1  Croatia     
+0112FE  Costa Rica  
+01130B  Congo       
+011318  Colombia    
+011325  China       
+011332  Chile       
+01133F  Chad        
+01134C  Cen. African
+011359  Cayman Isl. 
+011366  Cape Verde  
+011373  Canary Isl. 
+011380  Canada      
+01138D  Cameroon    
+01139A  Cambodia    
+0113A7  Burundi     
+0113B4  Burma       
+0113C1  Burkina Faso
+0113CE  Bulgaria    
+0113DB  Brunei      
+0113E8  Brazil      
+0113F5  Botswana    
+011402  Bolivia     
+01140F  Bermuda     
+01141C  Benin       
+011429  Belorussia  
+011436  Belize      
+011443  Belgium     
+011450  Belgien     
+01145D  Barbados    
+01146A  Bangladesh  
+011477  Bahrain     
+011484  Bahamas     
+011491  Azores      
+01149E  Azerbaijan  
+0114AB  Austria     
+0114B8  Australia   
+0114C5  Armenia     
+0114D2  Argentina   
+0114DF  Antigua     
+0114EC  Angola      
+0114F9  Andorra     
+011506  Algeria     
+011513  Albania     
+011520  Afghanistan 
+011700                                   
+011732  Desconectar ventil. indep.?
+01174E  Standl
+011755  ftung ausschalten?
+011768  Spegnere riscaldamento?
+011780  Coupure chauffage aux.?
+011798  Switch off auxiliary heating?
+0117B6  Standheizung ausschalten?
+0117D0  Mantener presionado tecla
+0117EA  Tenere 
+0117F2  Orologio
+0117FB   premuto
+011804  Uhrtaste lang dr
+01181A                  
+011839                                
+011860             :    
+011871  Spegnere ventilazione?
+011888  Coupure ventilation aux.
+0118A1  Switch off aux. ventilation?
+0118BE  Desconectar calef. indep.?
+0118D9  Tenir touche horloge appuyee
+0118F6  Hold clock key to switch off
+012122  21-30
+012130  T V              
+012142  F e r n s e h e n
+012154  H o l d
+01215C  P a g i n a        
+012170  P a g e            
+012184  S e i t e n w a h l
+012198  Programma
+0121A2  Programme
+0121AC  Program
+0121B4  Programma ?
+0121C0  Programme ?
+0121CC  Program ?
+0121D6  Appuyer longtemps pour m
+0121F2  Hold key to store channel
+01220C  Ricerca auto.
+01221A  Rech.autom.
+012226  Autostore
+012230  Display
+012238  Regolazioni
+012244  Configuration
+012256  Einstellungen
+0123AE  H o l d 
+0123B7  Z o o m 
+0123C0  Programa
+0123C9  Programm
+0123D2  Programa ?
+0123DD  Programm Nr.
+012420  Mantener presionado para mem
+01243D  Tenere premuto per memo 
+012456  Prg. speichern: lang dr
+012475  squeda
+01247C  Search
+012483  Suchlauf
+01249B  Ajuste
+0124A2  Ricercaauto.
+0124AF  Rech. autom.
+0124C2  Teletexto 
+0124CD  Televideo 
+0124DC  otexte
+0124E3  Teletext  
+0124EE  Videotext 
+0124F9  Teletexto                     
+012518  Televideo                     
+01253B  otexte                    
+012556  Teletext                      
+012575  Videotext                     
+012A98  TV-Format
+012AA2  TV Norm
+012AAA  Matiz
+012AB0  Sfumatura
+012ABA  Farbton
+012AC2  Color
+012AC8  Couleur
+012AD0  Farbe
+012AD6  Contraste
+012AE0  Contrasto
+012AEA  retorno
+012AF2  ritorno
+012B62  Norma TV
+012B6B  Norme TV
+012B74  Nuance
+012B80  Colore
+012B87  Colour
+012BA4  Claridad
+012BAD  Luminosit
+012BB8  Luminosit
+012BC3  Brightness
+012BCE  Helligkeit
+012BD9  Contrast
+012BE2  Kontrast
+012BEB  retour
+012BF2  return
+012D40  tH''gH
+012DD6  ]?Q&`
+012EEA                                       
+012F10               
+0130D5                              
+0130F2                                          
+0135C6  HadHA""
+0135E4  UkdUKD{
+013A35                    
+013A48  Domingo   
+013A55  bado    
+013A5E  Viernes   
+013A69  Jueves    
+013A77  rcoles 
+013A7F  Martes    
+013A8A  Lunes     
+013A95            
+013AA0  Domenica  
+013AAB  Sabato    
+013AB6  Venerd
+013AC1  Gioved
+013ACC  Mercoled
+013AD7  Marted
+013AE2  Luned
+013AED  Dimanche  
+013AF8  Samedi    
+013B03  Vendredi  
+013B0E  Jeudi     
+013B19  Mercredi  
+013B24  Mardi     
+013B2F  Lundi     
+013B3A  Sunday    
+013B45  Saturday  
+013B50  Friday    
+013B5B  Thursday  
+013B66  Wednesday 
+013B71  Tuesday   
+013B7C  Monday    
+013B87  Sonntag   
+013B92  Samstag   
+013B9D  Freitag   
+013BA8  Donnerstag
+013BB3  Mittwoch  
+013BBE  Dienstag  
+013BC9  Montag    
+013DD5            
+013E13  desact
+013E1A  spento
+013E22  teint
+013E28  off   
+013E2F  aus   
+013E36  activ.
+013E3D  acceso
+013E44  allum
+013E4B  on    
+013E52  ein   
+013E59  TRAP: undefined Trap-Number
+013E75  Protection Fault 
+013E87  Illegal  Instruction Acc 
+013EA1  TRAP: STACK UNDERFLOW
+013EB7  TRAP: NMI
+013EC1  Illegal Opcode
+013ED0  Illegal  Word Acc 
+013EE3  Illegal Bus Acc.
+013EF4  HW-TRAP 
+013EFD  TRAP: STACK OVERFLOW
+01545A  NAVEGACI
+015466  NAVIGAZIONE
+015472  NAVIGATION 
+015480  DULO DE VIDEO
+01548E  MODULO VIDEO   
+01549E  MODULE VID
+0154AE  VIDEO MODULE   
+0154BE  VIDEOMODUL     
+0154DA  SMS    
+0154E2  Info       
+0154EE  Disco      
+0154FA  Tastiera   
+015506  Clavier    
+015512  Keys       
+01551E  Tastatur   
+01552A  Agenda     
+015536  Rubrica    
+015542  Registre   
+01554E  Directory  
+01555A  Register   
+015566  Top-8      
+015575   PIN CODE 
+015592      PIN CODE                   
+0155B5   CALL FROM 
+0155D5   ANRUF VON 
+0155F2      CALL FROM                  
+015612      ANRUF VON                  
+015632  Intensidad:
+01563E   Intensit
+01564A   Puissance:
+015656       Level:
+015662       Pegel:
+015671   DISCO 
+015691   TASTIERA 
+0156B1   CLAVIER 
+0156D1   KEY 
+0156F1   TASTATUR 
+01570E      DISCO                    
+01572C      TASTIERA                 
+01574A      CLAVIER                  
+015768      KEY                      
+015786      TASTATUR                 
+0157A7   TELEFONO 
+0157C7   TELEPHONE 
+0157E7   TELEFON 
+015804      TELEFONO                   
+015824      TELEPHONE                  
+015844      TELEFON                    
+015864  memorizar  
+015870  memorizzare
+01587E  moriser  
+015888  memorise   
+015894  speichern  
+0158A0  alles l
+0158A8  schen
+0158CA   Memoria 
+0158D7  moire 
+0158DE     Memo  
+0158E8   Speicher
+0158F2  activar    
+0158FE  acceso     
+01590A  enclencher 
+015916  switch off 
+015922  ausschalten
+015932  retorno
+01593A  ritorno
+015942  retour 
+01594A  return 
+01595A  ->Noche
+015962  - Notte
+01596A  -> Nuit
+015972  ->Night
+01597A  ->Nacht
+015982  ->  D
+01598A  -Giorno
+015992  -> Jour
+01599A  ->  Day
+0159A2  ->  Tag
+0159AA  Color: 
+0159B2  Couleur
+0159BA  Colour:
+0159C2  Farben:
+0159CA  on     off         
+0159DE  ein    aus         
+0159F2  Aud.+CB
+0159FA  Aud.+Co
+015A02  Aud.+BC
+015A0A  Aud+OBC
+015A15   CONFIGURACION 
+015A37   REGOLAZIONI 
+015A59   CONFIGURATION 
+015A7B   SET 
+015A9D   EINSTELLUNGEN 
+015ABC      CONFIGURACION
+015ACE      REGOLAZIONI  
+015AE0      CONFIGURATION
+015AF2      SET          
+015B04      EINSTELLUNGEN
+015B18  dd.mm  mm/dd anotar
+015B2C  gg.mm  mm/gg   set 
+015B40  jj.mm  mm/jj r
+015B54  dd.mm  mm/dd   set 
+015B68  tt.mm  mm/tt   neu 
+015B7C    >>>  
+015B84  Fecha  
+015B8C  Data   
+015B94  Date   
+015B9C  Datum  
+015BA4  Memo   
+015BAE  mo   
+015BB4  Reloj  
+015BBC  Orolog.
+015BC4  Horloge
+015BCC  Clock  
+015BD4  Uhr    
+015BDC  Temp.  
+015BE4  Consumo
+015BEC  Conso. 
+015BF4  Consum.
+015BFC  Verbr. 
+015C04  Dist.  
+015C0C  Distanz
+015C14  Idioma 
+015C1C  Lingua 
+015C24  Langue 
+015C2C  Nation 
+015C34  Sprache
+015C3C  24 h  12 h   anotar
+015C50  24 h  12 h     set 
+015C64  24 h  12 h   r
+015C78  24 h  12 h  stellen
+015C8C  Vent. aux.   
+015C9A  Ventil. auto.
+015CA8  Ventilation  
+015CB6  Aux venti    
+015CC4  Standl
+015CCB  ftung 
+015CD4   FUNCIONA. DIRECTO 
+015CF6   FUNZ. IMMEDIATO 
+015D18   FONCTION DIRECTE 
+015D3A   DIRECT MODE 
+015D5C   DIREKTBETRIEB 
+015D7C     FUNCIONA. DIRECTO             
+015D9E     FUNZ. IMMEDIATO               
+015DC0     FONCTION DIRECTE              
+015DE2     DIRECT MODE                   
+015E04     DIREKTBETRIEB                 
+015E28   ESTABLECER HORA 
+015E4E   PRESELEZ. TEMPO 
+015E74   PROG. CHAUF./VENT.
+015E9A   TIMER PRESET    
+015EC0   EINSCHALTZEITEN 
+015EE4     ESTABLECER HORA                   
+015F0A     PRESELEZ. TEMPO                   
+015F30     PROG. CHAUF./VENT.                
+015F56     TIMER PRESET                      
+015F7C     EINSCHALTZEITEN                   
+015FA2  Vent. indep. 
+015FB0  Ventil. aux. 
+015FBE  Aux. vent.   
+015FCC  Calef. indep.
+015FDA  Risc. auto.  
+015FE8  Chauf. aux.  
+015FF6  Aux. heating 
+016004  Standheizung 
+016014   MODO DIRECTO 
+016034     MODO DIRECTO                  
+01606C  cambiar  
+016076  cambiare 
+016080  changer  
+01608A  change   
+016095  ndern   
+0160EE  Televisi
+0160FC  Televisore   
+01610E  vision   
+016118  Television   
+016126  TV           
+016134  Configuraci
+016142  Regolazioni  
+016150  Configuration
+01615E  Set          
+01616C  Einstellungen
+0161B3                                      
+0161D8  MONITOR DE A BORDO
+0161EB  MONITOR DI BORDO  
+0161FE  MONITEUR DE BORD  
+016211  ON BOARD MONITOR  
+016224  BORDMONITOR       
+01623A   SERVICE MODE 
+01625F   MODO SERVICE 
+016284   MODE SERVICE 
+0162A6      SERVICE MODE                    
+0162CB      MODO SERVICE                    
+0162F0      MODE SERVICE                    
+016315  S.O.S.
+01631C  Allarm
+016323   SOS  
+01632A  Notruf
+016334   FUNCIONES 
+016355   FUNZIONI 
+016376   FONCTIONS 
+016397   FUNCTION 
+0163B8   FUNKTIONEN 
+0163D6      FUNCIONES                   
+0163F7      FUNZIONI                    
+016418      FONCTIONS                   
+016439      FUNCTION                    
+01645A      FUNKTIONEN                  
+01647B      PIN CODE                  
+01649A  < retorno   
+0164A7  < ritorno   
+0164B4  < retour    
+0164C1  < return    
+0164CE  < zur
+0164D4  ck    
+0164DB  Funciones 
+0164E6  Funzioni  
+0164F1  Fonctions 
+0164FC  Function  
+016507  Funktionen
+016515   AGENDA 
+016536   RUBRICA 
+016557   REGISTRE 
+016578   DIRECTORY 
+016599   REGISTER 
+0165B7      AGENDA                      
+0165D8      RUBRICA                     
+0165F9      REGISTRE                    
+01661A      DIRECTORY                   
+01663B      REGISTER                    
+01665F   TOP-8 
+01667D      TOP-8                       
+0166B7   INFO 
+0166D5      INFO                      
+01670D  Memoria 
+016718  moire 
+01671F  Memory  
+016728  Speicher
+016731  Disco   
+01673A  Tastiera
+016743  Clavier 
+01674C  Keys    
+016755  Tastatur
+016764  borrar todo   
+016773  cancellare    
+016782  tout effacer  
+016791  delete all    
+0167A2   MANDO A DISTANCIA 
+0167C3   TELECOMANDO 
+0167E4   COMM. A DISTANCE 
+016805   REMOTE CONTROL 
+016826   FERNBEDIENUNG 
+016845     MANDO A DISTANCIA            
+016866     TELECOMANDO                  
+016887     COMM. A DISTANCE             
+0168A8     REMOTE CONTROL               
+0168C9     FERNBEDIENUNG                
+0168FF  Memoria 3 
+01690C  moire 3 
+016915  Memo 3    
+016920  Speicher 3
+01692B  Memoria 2 
+016938  moire 2 
+016941  Memo 2    
+01694C  Speicher 2
+016957  Memoria 1 
+016964  moire 1 
+01696D  Memo 1    
+016978  Speicher 1
+016983  Catedral  
+01698E  Cattedrale
+01699E  drale
+0169A4  Cathedral 
+0169AF  Kathedrale
+0169BA  Club de Jazz
+0169C7  Jazz Club   
+0169D4  Jazzclub    
+0169E1  Auditorio   
+0169EE  Concerto    
+0169FB  Concert     
+016A08  Concert Hall
+016A15  Konzertsaal 
+016A62  Llegada   Temp. 
+016A73  Arrivo    Temp. 
+016A84  Arriv
+016A8A  e   Temp. 
+016A95  Arrival   Temp. 
+016AA6  Ankunft   Temp. 
+016ACB  1    2    3    4  
+016ADE                    
+016AF1  on     off
+016AFC  ein    aus
+016B07  Calef. aux. 
+016B14  Risc. auto. 
+016B21  Chauffage   
+016B2E  Aux heating 
+016B3B  Standheizung
+016B48  Please let recooling  
+016B5F  laisser refroidier SVP
+016B76  Bitte abk
+016B80  hlen lassen 
+016B8D  Heater overheated !         
+016BAA  Chaufage surchaufee !       
+016BC7  Heizung momentan 
+016BD9  berhitzt !
+016BE4  Message : 
+016BEF  Hinweis : 
+016C05  Tiempo 2
+016C0E  Timer 2 
+016C17  Heure 2 
+016C20  Zeit 2  
+016C29  Tiempo 1
+016C32  Timer 1 
+016C3B  Heure 1 
+016C44  Zeit 1  
+016C4D  activ.  anotar
+016C5C  acceso     set
+016C6B  allum
+016C7A  on         set
+016C89  ein    stellen
+016C9A   ESTABLECER HORA 
+016CBF   PRESELEZ. TEMPO. 
+016CE4   PROG. CHAUF./VENT.
+016D09   TIMER PRESET 
+016D2E   EINSCHALTZEITEN 
+016D51     ESTABLECER HORA                  
+016D76     PRESELEZ. TEMPO.                 
+016D9B     PROG. CHAUF./VENT.               
+016DC0     TIMER PRESET                     
+016DE5     EINSCHALTZEITEN                  
+016E0C   CODIGO 
+016E29   CODICE 
+016E46   CODE 
+016E61     CODIGO                   
+016E7E     CODICE                   
+016E9B     CODE                     
+016EB8  Monitor desac 
+016EC7  Schermo spento
+016ED6  Ecran 
+016EDD  teint  
+016EE5  Monitor off   
+016EF4  Display aus   
+0172B8  'Calef./Vent.  
+0172C8  Risc./ventil. 
+0172D7  Chauf./Ventil.
+0172E6  Aux heat/vent.
+0172F5  Standheiz/lft.
+017304  Vent. indep.  
+017313  Ventil. auto. 
+017322  Ventil. aux.  
+017331  Aux. vent.    
+017340  Standl
+017347  ftung  
+01734F  Calef. indep. 
+01735E  Risc. auto.   
+01736D  Chauffage aux.
+01737C  Aux. heating  
+01738B  Standheizung  
+01739A                
+0173AB  digo        
+0173B8  Codice        
+0173C7  Code          
+0173D6  Chauf./Ventil 
+0173E5  DSP           
+0173F8  fono      
+017403  Telefono      
+017416  phone     
+017421  Telephone     
+017430  Telefon       
+01743F  Navegaci
+017448  n    
+01744E  Navigazione   
+01745D  Navigation    
+01746C  Ordenador     
+01747B  Computer      
+01748A  Ordi. de bord 
+017499  On-board comp 
+0174A8  Bordcomputer  
+01763C                 
+017652               
+017660  - - - -
+0176C8  desactivar 
+0176D4  disattivare
+0176E2  sactiver 
+0176EC  deactivate 
+0176F8  entsch
+017704  Girar llave a "0" para       
+017722  Per attivare-chiave accens.  
+017740  Pour activer mettre cl
+017757   sur  
+01775E  To activate, turn ignition   
+01777C                                
+0177CF         espere:        min 
+0177EA      attendere:        min 
+017805       attendez:        min 
+017820           wait:        min 
+01783B      Wartezeit:        min 
+017856      Desactiv. emergencia, 
+017871      Disattiv. emergenza,  
+01788C        D
+017894  sactiv. urgence,  
+0178A7     Emergency deactivation,
+0178C2        Notentsch
+0178D2  rfung,    
+0178DD  conectar!                 
+0178F8  su Pos. "0"!              
+017913  position 0!               
+01792E  key to "0"!               
+017949  auf Stellung 0!           
+017964  Zum Sch
+01796C  rfen Z
+017973  ndschl
+017E9A                   
+017F39                    
+017F52                      
+017F67          
+017F70        
+017F77  anotar
+017F7E    set 
+017F8C    neu 
+017F93  FECHA   
+017F9C  HORA    
+017FA5  DATA    
+017FAE  OROLOGIO
+017FB7  DATE    
+017FC0  HEURE   
+017FC9  TIME    
+017FD2  DATUM   
+017FDB  UHR     
+018880               
+018894                             
+0188B4  Temp.  
+0188BC  Temp   
+0188C4  T0 ext.
+0188CC  A-Temp 
+0188D4  Velocid
+0188DC  Velocit
+0188E4  Vitesse
+0188EC  Speed  
+0188F4  Geschw 
+0188FC  Alcance
+018904  Autonom
+01890C  Range  
+018914  Reichw 
+01891C  Cons 2 
+018924  Conso 2
+01892C  Verb 2 
+018934  Cons 1 
+01893C  Conso 1
+018944  Verb 1 
+01894E  mite 
+018954  Limite 
+01895C  Limit  
+0189A2  Distanc
+0189AA  Distanz
+0189B2  Distan.
+0189C2  Timer  
+0189CA  Chrono.
+0189EC   km/l
+0189F6   km/h
+0189FE  Llegada
+018A06  Arrivo 
+018A0E  Arriv
+018A16  Arrival
+018A1E  Ankunft
+018A26  CONSUMO                      
+018A44  CONSOMMATION                 
+018A62  CONSUMPTION                  
+018A80  VERBRAUCH                    
+018AD6  retorno              arranc
+018AF2  ritorno             avviare
+018B0E  retour                d
+018B2A  return                start
+018B4A  ck                Start
+018B62  retorno  Tiempo-par.  parar
+018B7E  ritorno  Tempo-parz.   stop
+018B9A  retour  Temps-interm   stop
+018BB6  return  Interim-time   stop
+018BD6  ck  Zwischenzeit   Stop
+018C0A  on       Veloc       anotar
+018C26  on       Tachi          set
+018C42  on       Compt.      r
+018C5E  on       Speed          set
+018C7A  ein      Tacho      stellen
+018CB2  ?Nuevo Calculo?      si  no
+018CCE  Ricalcolare?         si  no
+018CEA  Recalculer?        oui  non
+018D06  Recalculate?        yes  no
+018D22  Neu berechnen?     ja  nein
+018D3E  off    
+018D46  aus    
+018D4E  PARCIAL                      
+018D6C  CRONO.                       
+018D8A  CONSUMO 1                    
+018DA8  CONSUMO 2                    
+018DC6  VELOCIDAD MEDIA              
+018DE4  TEMPERATURA EXT.             
+018E02  ALCANCE                      
+018E20  DISTANCIA             LLEGADA
+018E3E  LIMITE                       
+018E5C  TEMPO PARZIALE               
+018E7A  TIMER                        
+018E98  VELOCITA MEDIA               
+018EB6  TEMPERATURA EST.             
+018ED4  AUTONOMIA                    
+018EF2  DISTANZA              ARRIVO 
+018F10  TEMPS INTERM.                
+018F2E  CHRONO.                      
+018F4C  CONSOMMATION 1               
+018F6A  CONSOMMATION 2               
+018F88  VITESSE MOYENNE              
+018FA6  TEMPERATURE EXT.             
+018FC4  AUTONOMIE                    
+018FE2  DISTANCE              ARRIVEE
+019000  INTERIM TIME                 
+01901E  CONSUMPTION 1                
+01903C  CONSUMPTION 2                
+01905A  AVERAGE SPEED                
+019078  OUT. TEMPERATURE             
+019096  RANGE                        
+0190B4  DISTANCE              ARRIVAL
+0190D2  LIMIT                        
+0190F0  ZWISCHENZEIT                 
+01910E  VERBRAUCH 1                  
+01912C  VERBRAUCH 2                  
+01914A  D-GESCHWINDIGKEIT            
+019168  AUSSENTEMPERATUR             
+019186  REICHWEITE                   
+0191A4  DISTANZ               ANKUNFT
+0191C2                              
+0191DF   --:--
+0191E6   -.-  
+019202   l/100km
+01922A  Cons  
+019231  Conso 
+019238  Verbr 
+01974A             
+019756                         
+019772                               
+019790  RT pT
+019796  NP nP
+0197A8   5 KHZ 
+0197B0   ECO 
+0197B6   MEMORIA 3 
+0197C2   MEMORIA 2 
+0197CE   MEMORIA 1 
+0197DA   AUDITORIO 
+0197E6   DIMEN. SALA 
+0197F4   JAZZ CLUB 
+019800   SALA CONCERTO 
+019810   DIMENS. PIECE 
+019820   MEMOIRE 3 
+01982C   MEMOIRE 2 
+019838   MEMOIRE 1 
+019844   SALLE CONCERT 
+019854   ROOM SIZE 
+019860   CATHEDRAL 
+01986C   HALLPEGEL 
+019878   DEMO
+01987E   KONZERTSAAL 
+01988C   "$&(*(&$" 2468:8642 
+0198BA  !#%'%#!
+0198F3                      
+019930   200 HZ 
+019939   AMPLITUD 
+019944  desactivar  
+019951  activar     
+01995E   DEMO 
+019965   CATEDRAL 
+019970   CLUB DE JAZZ 
+01997F  spento      
+01998C  acceso      
+019999   DIMO 
+0199A0   CATTEDRALE 
+0199AD   INTENS. ECHO 
+0199BE  connecter 
+0199C9  connecter   
+0199D6   CATHEDRALE 
+0199E3   ECHO 
+0199EA  switch off  
+0199F7  switch on   
+019A04   MEMO 3 
+019A0D   MEMO 2 
+019A16   MEMO 1 
+019A1F   CONCERT HALL 
+019A2E   RAUMGR
+019A3B  ausschalten 
+019A48  einschalten 
+019A55   SPEICHER 3 
+019A62   SPEICHER 2 
+019A6F   SPEICHER 1 
+019A7C   KATHEDRALE 
+019A89   JAZZCLUB 
+01A53E  T R A F F I C
+01A54C  TP-VOLUME
+01A55E  SERIAL NUMBER
+01A56C  SERVICE >>>                  
+01A58A                               
+01A5A8                             
+01A5C4                       
+01A64E  SCAN  Explor. de canciones 
+01A692  Balance      
+01A6A0  Fader        
+01A6AE  Fading       
+01A6BC  Agudos       
+01A6CA  Alti         
+01A6D8  Aigus        
+01A6E6  Treble       
+01A6F6  hen        
+01A702  Graves       
+01A710  Bassi        
+01A71E  Bass         
+01A72C  Tiefen       
+01A77C   a    Exploraci
+01A78C  n insensible 
+01A79A   a    Ricerca auto. normale  
+01A7B8   a    Rech. aut. insensible  
+01A7D6    a     Search non sensitive 
+01A7F4    a     Suchlauf             
+01A812  SCAN  Selecci
+01A820  n emisora      
+01A830  SCAN  Selezione emittenti    
+01A84E  SCAN  S
+01A856  lection poste        
+01A86C   SCAN   Station sample       
+01A88A   SCAN   Sender anspielen     
+01A8A8   m    Selecci
+01A8B6  n manual       
+01A8C6   m    Ricerca man. emittenti 
+01A8E4   m    S
+01A8EC  lec. manuelle poste  
+01A902    m     Manual station choice
+01A920    m     manuelle Senderwahl  
+01A93E   I    Exploraci
+01A94E  n insensible 
+01A95C   I    Ricerca auto. normale  
+01A97A   I    Rech. auto. peu sensibl
+01A998    I     Search non sensitive 
+01A9B6    I     Suchlauf             
+01A9D4   II   Exploraci
+01A9E4  n sensible   
+01A9F2   II   Ricerca auto. sensibile
+01AA10   II   Rech. auto. sensible   
+01AA2E    II    Search sensitive     
+01AA4C    II    Suchlauf empfindlich 
+01AA6A  SCAN  Audioci
+01AA78  n breve emisora
+01AABE  <<>>             
+01AAD0  <<>> 
+01AAD6  T A P E   B        
+01AAEA  T A P E   A        
+01AAFE  T A P E   E R R O R
+01AB12  T A P E   C L E A N
+01AB26  N O   T A P E      
+01AB3A  T A P E   2        
+01AB4E  T A P E   1        
+01AB62           
+01AB6C  CHANNEL 2
+01AB76  CHANNEL 1
+01AB80  NO STAT. 
+01ABAA         
+01ABD3  SEEK LEVEL
+01ABDE          
+01ABE7  SW-VERSION
+01ABF2                        
+01AC09                            
+01AC24                
+01AC5D  <  >  Exploraci
+01AC6D  n musical   
+01AC7A  <  >  Ricerca brano         
+01AC97  <  >  Recherche musique     
+01ACB4   <  >   Music search        
+01ACD1   <  >   Musiksuchlauf       
+01ACEE  RAND  Exploraci
+01ACFE  n aleatoria 
+01AD0B  RAND  Selezione brani casu  
+01AD28  RAND  G
+01AD32  rateur al
+01AD3C  atoire  
+01AD45   RAND   Random generator    
+01AD62   RAND   Zufallsgenerator    
+01AD7F  SCAN  Ascolto inizio brani  
+01AD9C  SCAN  S
+01ADA4  lection musique     
+01ADB9   SCAN   Track sample        
+01ADD6   SCAN   Track anspielen     
+01ADF3  << >> Avance/retroceso      
+01AE10  << >> Avvolgi./riavvolgime  
+01AE2D  << >> Avance/retour rapide  
+01AE4A   << >>  Fast forward/reverse
+01AE67   << >>  schneller Vor-/R
+01AE84  <   > Exploraci
+01AE94  n musical   
+01AEA1  <   > Ricerca brano         
+01AEBE  <   > Recherche musique     
+01AEDB   <   > Music search         
+01AEF8   <   > Musiksuchlauf        
+01AF15  << >> Avance/retour rapides 
+01AF32   << >> Fast forward/reverse 
+01AF4F   << >> schneller Vor-/R
+01AF6D             DUMMY
+01AF7E              RND 
+01AF8F              SCAN
+01AFA0  <<R             
+01AFB1   >>             
+01AFC2                  
+01AFD3  H I G H   T E M P       
+01AFEC  N O   D I S C S         
+01B005  C D   E R R O R         
+01B01E  C D   C H E C K         
+01B037  N O   M A G A Z I N E   
+01B050  N O   D I S C           
+01B069  C D       T r a c k     
+01B0D2  RDS           
+01B0E1  PTY           
+01B0F0  TP            
+01B446                 
+01B4A2  Tiempo 2    
+01B4AF  Timer 2     
+01B4BC  Heure 2     
+01B4C9  Zeit 2      
+01B4D6  Tiempo 1    
+01B4E3  Timer 1     
+01B4F0  Heure 1     
+01B4FD  Zeit 1      
+01B50F  .      
+01B517  Timer       
+01B524  Chrono.     
+01B531  Velocidad   
+01B53E  Velocit
+01B54B  Vitesse     
+01B558  Speed       
+01B565  Geschw      
+01B574  mite      
+01B57F  Limite      
+01B58C  Limit       
+01B599  Llegada     
+01B5A6  Arrivo      
+01B5B3  Arriv
+01B5B9  e     
+01B5C0  Arrival     
+01B5CD  Ankunft     
+01B5DA  Distancia   
+01B5E7  Distanza    
+01B5F4  Distance    
+01B601  Distanz     
+01B60E  Alcance     
+01B61B  Autonomia   
+01B628  Autonomie   
+01B635  Range       
+01B642  Reichweite  
+01B64F  Consumo 2   
+01B65C  Conso. 2    
+01B669  Consump 2   
+01B676  Verbrauch 2 
+01B683  Consumo 1   
+01B690  Conso. 1    
+01B69D  Consump 1   
+01B6AA  Verbrauch 1 
+01B6B7  Fecha       
+01B6C4  Data        
+01B6D1  Date        
+01B6DE  Datum       
+01B6EB  Reloj       
+01B6F8  ORO         
+01B705  Heure       
+01B712  Time        
+01B71F  Uhr         
+01B868  C O N   E L   V E H I C U L O          
+01B890  S O L O   A   V E T T U R A            
+01B8B8  S E U L E M E N T   A   L ' A R R E T  
+01B8E0  I N   S T A T I O N A R Y              
+01B908            S T A N D                    
+01B930  L A   T T   S O L O   F U N C I O N A  
+01B958  S I C U R E Z Z A   T E L E V I D E O  
+01B980  U T I L I S E R   V T                  
+01B9A8  T T   P E R M I S S I B L E   O N L Y  
+01B9D0  V I D E O T E X T   N U R   I M        
+01B9F8      CON EL VEHICULO PARADO   
+01BA16         A VETTURA FERMA       
+01BA34           A L'ARRET           
+01BA52       STATIONARY  VEHICLE     
+01BA70                               
+01BA8E       LA TV SOLO FUNCIONA     
+01BAAC        SICUREZZA TV SOLO      
+01BACA      UTILISER TV SEULEMENT    
+01BAE8     TV PERMISSIBLE ONLY IN    
+01BB06         TV NUR IM STAND       
+01BB24        PARA SU SEGURIDAD      
+01BB42          PER LA VOSTRA        
+01BB60       POUR VOTRE SECURITE     
+01BB7E       FOR YOUR OWN SAFETY     
+01BB9C       ZU IHRER SICHERHEIT     
+01BBBA          ABGESCHALTET!
+01BBD0       SURRISCALDAMENTO
+01BBE6          TEMPERATURE
+01BBFA           VORBEUGEND
+01BC0E          DUE TO HIGH
+01BC22           TEMPERATUR
+01BC36          POUR CAUSE DE
+01BC4C           SWITCHED OFF
+01BC62         DESCONEXION AUT.
+01BC7A          SCHERMO SPENTO     
+01BC96       MONITEUR DECONNECTE 
+01BCB0         THE MONITOR HAS   
+01BCCA  P A R A D O       
+01BCDD  F E R M A         
+01BCF0                    
+01BD03  V E H I C L E     
+01BD16  P A R A   S U   S E G U R I D A D     
+01BD3D  P E R   L A   V O S T R A             
+01BD64  P O U R   V O T R E   S E C U R I T E 
+01BD8B  F O R   Y O U R   O W N   S A F E T Y 
+01BDB2  Z U   I H R E R   S I C H E R H E I T 
+01BDDA            ELEVEE
+01BDEB        ALTA TEMPERATURA
+01BE02           POSSIBILE
+01BE15         DEL MONITOR POR
+01BE2C           PER EVITARE
+01BE41           WEGEN HOHER
+01BE56         DER MONITOR WIRD   
+01C60A  ''''''
+01C9CE                                 
+01CA0C  units
+01CA12  Einheiten
+01CA1F   TELEFONO 
+01CA3F   TELEPHONE 
+01CA5F   TELEFON 
+01CA7C      TELEFONO                   
+01CA9C      TELEPHONE                  
+01CABC      TELEFON                    
+01CADF   CALL FROM 
+01CAFF   ANRUF VON 
+01CB1C      CALL FROM                  
+01CB3C      ANRUF VON                  
+01CB5C     Duraci
+01CB66  n llma:
+01CB6E   Durata chiamata:
+01CB80       Dur
+01CB89  e appel:
+01CB92         Call Time:
+01CBA4    Gespr
+01CBAC  chsdauer:
+01CBB6             Total:
+01CBC8            Totale:
+01CBDA            gesamt:
+01CBF1  hren aktuell: 
+01CC4A                            
+01CC6A                                  
+01CC8B                                
+01CCAA                  
+01CCC3                
+01CCD5  Agenda
+01CCDC  Rubric
+01CCE3  Regist
+01CCEA  Dir   
+01CCF1  TOP-8 
+01CCF8  Disco 
+01CCFF  Tastie
+01CD06  Clavie
+01CD0D  Keys  
+01CD14   Wahl 
+01CD5F       Coste actual:
+01CD72      Costo attuale:
+01CD85     Montant actuel:
+01CD98  Call cost current:
+01D2E2                                 
+01D30E                 
+01D31E  Tag/Nacht      JA      NEIN
+01D33A   Regulad.
+01D344   Regolat.
+01D34E   Regulat.
+01D358     Slider
+01D362     Regler
+01D36C             Mando radio:
+01D384    Tasto/manopola radio:
+01D39C            Bouton radio:
+01D3B4  Radio-increment sensor:
+01D3CC    Radio-Inkrementgeber:
+01D3E4         Mando monitor:
+01D3FA  Tasto/manop. monitor:
+01D410       Bouton moniteur:
+01D426  OBM-increment sensor:
+01D43C     BM-Inkrementgeber:
+01D452   Tecla:
+01D45A   Tasto:
+01D462  Touche:
+01D46A     Key:
+01D472   Taste:
+01D47A  Funcion teclas 
+01D48A  Funzione tasti 
+01D49A  Fonction touche
+01D4AA  Key function   
+01D4BA  Tastenfunktion 
+01D4CD  DULO DE VIDEO 
+01D4DC   VERSI
+01D4E3  N MONITOR 
+01D4EE   ADATT. LUMINOSIT
+01D500   MONITOR 
+01D50A   VERSIONE MONITOR DI BORDO 
+01D526   ADJUSTAGE LUMINOSIT
+01D53B   MONI 
+01D542   MONITOR BRIGHTNESS CONT 
+01D560   BORDMONITOR VERSION 
+01D576  Indice codif:
+01D584  Index codage:
+01D592  Coding index:
+01D5A0   Codierindex:
+01D5AE  Indice BUS:
+01D5BA   BUS index:
+01D5C6   BUS-Index:
+01D5D2   Indice DIAG:
+01D5E0  Indice DIAGN:
+01D5EE    DIAG index:
+01D5FC    DIAG-Index:
+01D60A            BEI:                
+01D629         FEHLER:                
+01D648  TESTDURCHLAUF:                
+01D667          EEPROM TEST           
+01D686            M3LTEST           
+01D6A3                                  
+01D6C4  Farbset        1    2    3
+01D6DF  Version 
+01D6E8  Versione
+01D6F1  << retorno
+01D6FC  << ritorno
+01D707  << retour 
+01D712  << return 
+01D71D  << zur
+01D728  Claridad  
+01D733  Luminosita
+01D73E  Luminosite
+01D749  Brightness
+01D754  Helligkeit
+01D764   CONTROL CLARIDAD MONITOR 
+01D77F   FUNCI
+01D786  N TECLAS MONITOR 
+01D798   FUNZIONE TASTI MONITOR 
+01D7B1   MODULO VIDEO 
+01D7C0   FONCTION TOUCHE MONI 
+01D7D7   MODULE VID
+01D7E6   VERSION MONITEUR DE BORD 
+01D801   MONITOR KEY FUNCTION 
+01D818   VIDEO MODULE 
+01D827   ON-BOARD MONITOR VERSION 
+01D842   BORDMONITOR HELLIGKEIT 
+01D85B   BORDMONITOR TASTEN 
+01D870   VIDEOMODUL 
+01D87D  Funciones 
+01D888  Funzioni  
+01D893  Fonctions 
+01D89E  Function  
+01D8A9  Funktionen
+01D8B4    Proveedor:
+01D8C1    Fornitore:
+01D8CE  Fournisseur:
+01D8DB     Supplier:
+01D8E8    Lieferant:
+01D8F5    Estado HW:
+01D902  Agg. hardw.:
+01D90F   Vers. mat.:
+01D91C     HW level:
+01D929     HW-Stand:
+01D936    Estado SW:
+01D943  Agg. softw.:
+01D950   Vers. Log.:
+01D95D     SW level:
+01D96A     SW-Stand:
+01D977  Numero de pieza:
+01D988  Numero articulo:
+01D999  No de reference:
+01D9AA  BMW-Part number:
+01D9BB  BMW-Teilenummer:
+01E774   h0y=
+01E78B  (IE-K
+01E810   h0y=
+025289  _ H0Y
+0252B9  _ H0Y
+0252C9  _ H0Y
+0267A1  _(@8Q
+0267BD  _(@8Q
+027403  [ N0_
+027533  _ F0W
+0277E5  E(QH@=
+028ABB  P(S@]
+02A2BE  hC(A-
+02A3B8  hC(A-
+02A45D  N(A-<(B
+02B155  E(QH@=
+02B2F3  E(QH@
+02B3B9  E(QH@=
+02B3D7  E(QH@=
+02B893  u xHp
+02B967  u xHp
+02B997  E(QH@=
+02DD5B  npg-0
+02DD7A   h0y=
+02DD9E   h0y=
+02EC08   N0_=>
+02EC92   N0_=
+02ECD2   N0_=
+02FCAE  )!I =
+031500  -5I =
+031634  -1I =
+037464                                 
+03A28E  )!I =

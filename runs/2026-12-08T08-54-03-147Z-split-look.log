@@ -1,0 +1,28 @@
+    63 ms  LOAD.HEX 32 bytes, MINIMON.HEX 392 bytes (sha256 5893a9624a7b9ea4…)
+   249 ms  send /dev/cu.usbserial-0001, receive /dev/cu.usbserial-A703XTEP (pin 20), 9600 8N1, BSL id expected 0xb5 (log /Users/mjaskols/navx-bench/tv-module/runs/2026-12-08T08-54-03-147Z-split-look.log)
+   254 ms  tx 00 (wake), waiting 1500 ms
+  1900 ms  primary loader sent (32 bytes)
+  2828 ms  secondary loader sent (392 bytes)
+  2831 ms  MiniMon started (ID, 0x01, 0x03 all seen on pin 20)
+  2847 ms  MiniMon answers test-comm
+  2879 ms  SYSCON   @00ff12 = 0e00
+  2911 ms  BUSCON0  @00ff0c = 0680
+  2943 ms  BUSCON1  @00ff14 = 0000
+  2975 ms  BUSCON2  @00ff16 = 0000
+  3007 ms  BUSCON3  @00ff18 = 0000
+  3039 ms  BUSCON4  @00ff1a = 0000
+  3071 ms  ADDRSEL1 @00fe18 = 0000
+  3103 ms  ADDRSEL2 @00fe1a = 0000
+  3135 ms  ADDRSEL3 @00fe1c = 0000
+  3167 ms  ADDRSEL4 @00fe1e = 0000
+  3198 ms  RP0H     @00f108 = 007f
+  3263 ms  @000000: 5c 15 db 14 04 14 06 14 4e f5 fb 88 ef f5 db 14 00 14 02 14 cc 00 cc 00 7f b0 db 14 0c 14 0e 14
+  3326 ms  @008000: 93 0c 94 08 01 18 93 08 05 00 10 96 40 98 0c 47 00 11 10 00 d0 6e d0 1e b7 6e 8f 66 99 6e 8f 66
+  3390 ms  @010000: 88 fe 02 00 8a fe 02 00 8c fe 02 00 8e fe 02 00 90 fe 02 00 92 fe 02 00 82 fe 02 00 94 fe 02 00
+  3454 ms  @020000: ec fd e0 0d 0d 0c f3 f8 5c 84 73 f8 7e 84 c0 89 e6 f8 70 00 da 02 b2 00 49 80 2d 05 08 d1 f0 4d
+  3518 ms  @030000: e1 18 d7 40 03 00 f7 f8 c0 0b e1 18 f7 f8 b1 85 e1 48 f7 f8 43 fd da 02 7c 8e e6 fa 14 00 e0 f9
+  3582 ms  @040000: fa 00 00 02 ff ff ff ff fa 00 00 17 ff ff ff ff fa 00 64 17 ff ff ff ff fa 00 c8 17 ff ff ff ff
+  3646 ms  @080000: fa 00 00 02 ff ff ff ff fa 00 00 17 ff ff ff ff fa 00 64 17 ff ff ff ff fa 00 c8 17 ff ff ff ff
+  3710 ms  @0c0000: fa 00 00 02 ff ff ff ff fa 00 00 17 ff ff ff ff fa 00 64 17 ff ff ff ff fa 00 c8 17 ff ff ff ff
+  3774 ms  @100000: fa 00 00 02 ff ff ff ff fa 00 00 17 ff ff ff ff fa 00 64 17 ff ff ff ff fa 00 c8 17 ff ff ff ff
+  3775 ms  look done: nothing was written. A copy of the flash shows the same bytes at two aliases.

@@ -1,0 +1,4 @@
+     2 ms  LOAD.HEX 32 bytes, MINIMON.HEX 392 bytes (sha256 5893a9624a7b9ea4…)
+   188 ms  send /dev/cu.usbserial-0001, receive /dev/cu.usbserial-A703XTEP (pin 20), 9600 8N1, BSL id expected 0xb5 (log /Users/mjaskols/navx-bench/tv-module/runs/2026-12-08T08-40-45-247Z-split-look.log)
+   191 ms  tx 00 (wake), waiting 1500 ms
+  1694 ms  FAILED: pin 20 answered the wake byte (0xed): the BSL took it, or the firmware booted. Power-cycle and try again.

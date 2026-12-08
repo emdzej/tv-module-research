@@ -1,0 +1,8 @@
+   164 ms  open /dev/cu.usbserial-0001 9600 8N1 (log /Users/mjaskols/navx-bench/tv-module/runs/2026-12-08T07-31-54-876Z-probe.log)
+   467 ms  rx 00
+   468 ms  tx 00 (wake), waiting 1500 ms
+  1971 ms  silence after the wake byte; sending the BSL probe now
+  1974 ms  rx c0
+  1988 ms  tx 00
+  2495 ms  ID c0: unknown
+  2510 ms  The BSL now waits for 32 bytes. Nothing more is sent; power-cycle with the boot pad open to boot normally.

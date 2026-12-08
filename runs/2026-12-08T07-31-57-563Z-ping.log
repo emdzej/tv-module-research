@@ -1,0 +1,5 @@
+   165 ms  open /dev/cu.usbserial-0001 9600 8E1, ping = 80 03 ed 01 6f (log /Users/mjaskols/navx-bench/tv-module/runs/2026-12-08T07-31-57-563Z-ping.log)
+   674 ms  tx 80 03 ed 01 6f (ping 1/2)
+  2179 ms  skip f0 (not a frame start)
+  2184 ms  tx 80 03 ed 01 6f (ping 2/2)
+  3699 ms  no status reply from 0xED. Check: 12 V, bus pull-up, the pad OPEN, the adapter's bus wire on the module's bus pin.

@@ -1,0 +1,5 @@
+    26 ms  open /dev/cu.usbserial-A6000001 9600 8N1 (log /Users/mjaskols/navx-bench/tv-module/runs/2026-12-07T22-59-59-511Z-probe.log)
+   330 ms  tx 00
+   340 ms  rx 00
+   832 ms  echo 00 seen (single-wire bus)
+   834 ms  no ID byte. Check: boot pad shorted before reset release, 12 V + bus pull-up, the module alone on the bus, the baud.

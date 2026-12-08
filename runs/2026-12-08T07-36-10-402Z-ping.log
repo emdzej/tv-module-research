@@ -1,0 +1,5 @@
+   164 ms  open /dev/cu.usbserial-0001 9600 8E1, ping = 80 03 ed 01 6f (log /Users/mjaskols/navx-bench/tv-module/runs/2026-12-08T07-36-10-402Z-ping.log)
+   672 ms  rx 80 03 ed 01 6f (our ping, echoed)
+   675 ms  tx 80 03 ed 01 6f (ping 1/2)
+   681 ms  rx ed 04 80 02 00 6b <- DEVICE STATUS READY from TV
+  2181 ms  PONG: the TV module answers on the I-Bus through this adapter.

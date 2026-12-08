@@ -1,0 +1,7 @@
+   189 ms  direct /dev/cu.usbserial-A703XTEP (C165 pin 20, listen only) + bus /dev/cu.usbserial-0001, 9600 8N1 (log /Users/mjaskols/navx-bench/tv-module/runs/2026-12-08T08-13-26-418Z-dual.log)
+   495 ms  bus   rx 00
+   498 ms  bus   tx 00 (wake)
+  2011 ms  bus   rx 00
+  2019 ms  bus   tx 00 (BSL probe)
+  2028 ms  PIN20 rx b5
+  5029 ms  pin 20 answered the probe: b5

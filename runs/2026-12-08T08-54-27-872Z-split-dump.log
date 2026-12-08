@@ -1,0 +1,21 @@
+     1 ms  LOAD.HEX 32 bytes, MINIMON.HEX 392 bytes (sha256 5893a9624a7b9ea4…)
+   188 ms  send /dev/cu.usbserial-0001, receive /dev/cu.usbserial-A703XTEP (pin 20), 9600 8N1, BSL id expected 0xb5 (log /Users/mjaskols/navx-bench/tv-module/runs/2026-12-08T08-54-27-872Z-split-dump.log)
+   195 ms  --attached: MiniMon should already be running; skipping the wake byte and handshake
+   208 ms  MiniMon answers test-comm
+  2412 ms  read 040000 (0%)
+ 37679 ms  read 044000 (6%)
+ 72944 ms  read 048000 (13%)
+108209 ms  read 04c000 (19%)
+143474 ms  read 050000 (25%)
+178740 ms  read 054000 (31%)
+214006 ms  read 058000 (38%)
+249271 ms  read 05c000 (44%)
+284537 ms  read 060000 (50%)
+319803 ms  read 064000 (56%)
+355071 ms  read 068000 (63%)
+390337 ms  read 06c000 (69%)
+425619 ms  read 070000 (75%)
+460885 ms  read 074000 (81%)
+496152 ms  read 078000 (88%)
+531418 ms  read 07c000 (94%)
+564515 ms  wrote dump-2.bin: 262144 bytes, sha256 55c0b0c8da18527979f88ae0cf8f2ba5e416c5c4c12a878dbeb47ff3182cfb67

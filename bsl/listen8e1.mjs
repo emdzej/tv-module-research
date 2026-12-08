@@ -1,0 +1,10 @@
+import { SerialPort } from "serialport";
+const p = new SerialPort({ path: process.argv[2], baudRate: 9600, parity: "even", autoOpen: false });
+await new Promise((o, n) => p.open((e) => (e ? n(e) : o())));
+let buf = []; const t0 = Date.now();
+p.on("data", (d) => { buf.push(...d);
+  while (buf.length >= 2) { const len = buf[1]; if (buf.length < len + 2) break;
+    const f = buf.slice(0, len + 2); const x = f.reduce((a, b) => a ^ b, 0);
+    console.log(String(Date.now() - t0).padStart(5), f.map((b) => b.toString(16).padStart(2, "0")).join(" "), x === 0 ? "" : "(bad xor)");
+    buf = x === 0 ? buf.slice(len + 2) : buf.slice(1); } });
+setTimeout(() => p.close(), Number(process.argv[3] ?? 6) * 1000);

@@ -1,0 +1,6 @@
+    1 rx 00
+  305 dtr=true rts=true: tx 00
+ 1116 dtr=false rts=true: tx 00
+ 1927 dtr=true rts=false: tx 00
+ 2738 dtr=false rts=false: tx 00
+ 3244 modem {"cts":false,"dsr":false,"dcd":true,"lowLatency":false}

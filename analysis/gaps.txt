@@ -1,0 +1,30 @@
+undecoded non-blank runs of 32+ bytes: start end bytes class
+00600 00669    106  unclassified data
+010A6 010F3     78  unclassified data
+04000 09D49  23882  unclassified data
+10000 13F17  16152  unclassified data
+14000 17FE3  16356  unclassified data
+18000 1BE71  15986  unclassified data
+1C000 1D9CB   6604  unclassified data
+1F8B4 1F8FB     72  unclassified data
+1F988 1F9BF     56  unclassified data
+21E8C 21ED3     72  unclassified data
+265B8 265F1     58  bitmap or pattern
+28EF2 28F21     48  bitmap or pattern
+29420 2943F     32  bitmap or pattern
+303E4 3047B    152  unclassified data
+305B4 30603     80  display-list / mixed text
+3099A 30AA9    272  unclassified data
+30BE0 30C01     34  display-list / mixed text
+30D1A 30D6D     84  unclassified data
+3134A 313A1     88  unclassified data
+316D4 31735     98  unclassified data
+31B10 31BAB    156  unclassified data
+36000 36117    280  unclassified data
+37000 37A79   2682  unclassified data
+385E6 38613     46  unclassified data
+391B8 391F9     66  unclassified data
+3927A 392D3     90  unclassified data
+3A400 3A423     36  bitmap or pattern
+3C43C 3C4B7    124  unclassified data
+total 83790 bytes in 28 runs
