@@ -321,3 +321,69 @@ with open(os.path.join(out, "gaps.txt"), "w") as f:
         f.write("%05X %05X %6d  %s%s\n" % (a, b - 1, b - a, classify(buf[a:b]), why))
     f.write("total %d bytes in %d runs\n" % (tot, len(runs)))
 print("gaps:", len(runs), "runs", tot, "bytes")
+
+# --- review of heuristic function starts: what supports each one besides a clean decode?
+ptr_words = set()
+for p in range(0, len(buf) - 3, 2):
+    if p in w.owner:
+        continue
+    off, seg = struct.unpack_from("<HH", buf, p)
+    if seg <= 3:
+        ptr_words.add(seg << 16 | off)
+with open(os.path.join(out, "heuristic_review.txt"), "w") as f:
+    f.write("function starts found by a heuristic pass (origin gapscan, follow, table) and the evidence for each\n")
+    f.write("addr    origin   insns evidence  (jump = another function jumps in, ptr = a data far pointer names it, after = follows a function end, none = clean decode only)\n")
+    cnt = Counter()
+    for a in sorted(set(gapfound) | follow | set(tables.values())):
+        if a not in w.insns or w.callers.get(a):
+            continue
+        org = "gapscan" if a in gapfound else ("follow" if a in follow else "table")
+        ev = []
+        if any(j not in range(a, a + 1) for j in w.jumps_from.get(a, ())): ev.append("jump")
+        if a in ptr_words: ev.append("ptr")
+        prev = [q for q in (a - 2, a - 4) if q in w.insns and q + w.insns[q].size == a]
+        if prev and w.insns[prev[0]].flow in ("ret", "jmp", "stop"): ev.append("after")
+        n = len(extent(a))
+        cnt[(org, "+".join(ev) or "none")] += 1
+        f.write("%06X %-8s %5d %s\n" % (a, org, n, "+".join(ev) or "none"))
+    f.write("\nsummary\n")
+    for k, v in sorted(cnt.items()):
+        f.write("%-8s %-16s %d\n" % (k[0], k[1], v))
+print("heuristic review:", dict(cnt))
+
+# --- code-likeness scan of the data areas (candidates only, nothing is merged)
+def run_score(start):
+    pc = start; n = 0; br = 0; ok = 0; bounds = set(); tg = []
+    while n < 400:
+        try:
+            i = w.img.decode(pc, True)
+        except Exception:
+            return None
+        if not cov.code_ok(pc):
+            return None
+        bounds.add(pc); n += 1
+        if i.flow in ("jmp", "cjmp", "call"):
+            for t in i.targets: tg.append(t)
+        if i.flow in ("ret", "jmp", "stop", "ijmp"):
+            break
+        pc += i.size
+    else:
+        return None
+    if n < 24 or len(tg) < 3:
+        return None
+    good = sum(1 for t in tg if t in bounds or t in w.insns or t in w.funcs)
+    return n, len(tg), good / len(tg)
+cands = []
+for lo, hi in BULK:
+    p = lo
+    while p < hi:
+        if p not in w.owner and buf[p:p + 2] != b"\xff\xff":
+            r = run_score(p)
+            if r and r[2] >= 0.95:
+                cands.append((p, r)); p += 2 * r[0]; continue
+        p += 2
+with open(os.path.join(out, "data_area_code_candidates.txt"), "w") as f:
+    f.write("runs in the data areas that look like code: 24+ clean instructions, 3+ branch/call targets, 95 %+ of them landing on instruction boundaries or known functions (not merged)\n")
+    for p, r in cands:
+        f.write("%06X insns %d targets %d landing %.2f\n" % (p, r[0], r[1], r[2]))
+print("data-area candidates:", len(cands))

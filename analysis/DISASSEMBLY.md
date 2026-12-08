@@ -25,6 +25,8 @@ Image windows: `0x000000-0x00C4FF` = file 0, `0x00C500-0x00DFFF` = file 0x600 (t
 | `functions.txt` | One line per function: address, instruction count, bytes, caller count, origin (section 7), name. |
 | `tables.txt` | 261 far-pointer table slots found by neighbour extension. |
 | `regions.txt` | 256-byte-block classification: code / data / text / blank. |
+| `heuristic_review.txt` | The evidence behind every function start found by a heuristic pass (gapscan, follow, table). |
+| `data_area_code_candidates.txt` | Result of scanning the data areas for code-like runs. |
 | `gaps.txt` | Every undecoded non-blank run of 32+ bytes (7 runs, 81.9 KB), with a rough class. |
 | `strings.txt` | All printable runs of 5+ characters, with file offsets. |
 | `sfr_usage.txt` | Instruction counts per special-function register. |
@@ -121,9 +123,9 @@ A new function start is accepted only if the whole walk from it decodes cleanly,
 | table | 21 | Medium: only a data pointer neighbour supports it. |
 | follow | 4 | Lower: only the position after another function supports it. |
 
-The earlier review of tiny functions (before the pass order changed) judged 31 of 38 real, 2 probably real, 1 uncertain and 3 data or doubtful; 0x02120E is real code but only the epilogue of 0x0210B2 (`handlers/peripherals.md` section 7). The function names in `full.asm` come from the tables and the findings below, not from symbols.
+**Evidence behind the heuristic function starts** (`heuristic_review.txt`; these are the 389 starts with no direct caller): 277 are named by a data far pointer somewhere (254 gapscan with a function end before them, 20 table, 3 others), which is strong support; 87 follow a function end and nothing else (83 gapscan, 4 follow); 2 have a jump into them; **23 have no support beyond a clean decode** (all gapscan) and are the weakest. The earlier review of tiny functions (before the pass order changed) judged 31 of 38 real, 2 probably real, 1 uncertain and 3 data or doubtful; 0x02120E is real code but only the epilogue of 0x0210B2 (`handlers/peripherals.md` section 7). The function names in `full.asm` come from the tables and the findings below, not from symbols.
 
-**Not covered (`gaps.txt` lists every undecoded non-blank run of 32+ bytes):** 7 runs, 81.9 KB, **all of it data and none of it inside the code areas**: the OSD display lists at 0x004000-0x009D49 (23.9 KB), the tables, lists and text at 0x010000-0x01D9CB (about 59 KB, including the country list, the five-language label tables, the I-Bus command table and the tuner tables), and the application init tables at 0x036000 and 0x037000 (3 KB). Code that no pointer, call or table reaches would have to be in these data areas or in runs shorter than 32 bytes; the data areas were not scanned for code.
+**Not covered (`gaps.txt` lists every undecoded non-blank run of 32+ bytes):** 7 runs, 81.9 KB, **all of it data and none of it inside the code areas**: the OSD display lists at 0x004000-0x009D49 (23.9 KB), the tables, lists and text at 0x010000-0x01D9CB (about 59 KB, including the country list, the five-language label tables, the I-Bus command table and the tuner tables), and the application init tables at 0x036000 and 0x037000 (3 KB). **The data areas were scanned for code** (a run of 24+ clean instructions with 3+ branch targets, 95 % of them landing on instruction boundaries or known functions): the only hit is 0x01D9C8, 4 bytes before the real function 0x01D9CC, which is a misaligned decode, so there is no hidden code there (`data_area_code_candidates.txt`).
 
 ## 8. Data regions
 
@@ -287,6 +289,6 @@ The module's own requests: ignition status request to the cluster (`ED 03 80 10`
 1. The OSD chip's real address decoding and auto-increment, planes 1 and 3-5 and most of its commands are not known (no datasheet). The block at 0x004884 may be a bitmap that no code references.
 2. Bus C's slave at 0x92/0x93 is not identified. The pins and function of the TEA6420 inputs, and the meaning of the TDA8376 register 0 and 1 values and the six standard classes, need the board netlist or a bench measurement.
 3. The table selectors are resolved (`handlers/peripherals.md` section 6). Not read: 0x02AEB0, 0x02BB1A (37 callers), 0x01EE04, and the second 6-byte table at 0x12F2D. All 14 application `JMPI` stub tables are now decoded.
-4. The data areas (OSD, 0x010000-0x01D9CB, init tables) were not scanned for code. The gapscan functions (364, mostly short) have not been reviewed one by one.
+4. The 23 gapscan functions with no support beyond a clean decode (`heuristic_review.txt`, evidence `none`) could still be data.
 5. Check the I-Bus command meanings against real traffic (the bench logs in notes.md) rather than the usual table. Several handlers call helpers that were not read (0x02ADDA, 0x0338B0, 0x02D7A2 and others, listed at the end of `handlers/ibus_commands.md`).
 6. The loader's checksum routine (what `1C F0` and `1C F1` return) is read but not tested.
