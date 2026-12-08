@@ -48,7 +48,3 @@ Every undecoded non-blank run of 32 bytes or more is data (none is inside the co
 The undecoded part of the image is data: OSD display lists, label tables in five languages,
 the I-Bus command table and the tuner tables. Section 13 of `analysis/DISASSEMBLY.md` lists what is
 still open. Interpretations are marked as guesses in the documents.
-
----
-
-**Designed and built in Poland by [Michał Jaskólski](https://emdzej.pl)**
