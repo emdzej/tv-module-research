@@ -1,3 +1,5 @@
+> **Owner confirmation:** the reverse camera is triggered by shorting a pin on the module connector to ground; no I-Bus message is involved. This matches the active-low PCF8574A 0x70 bit 7 below. Goal P2 is to add an I-Bus toggle (ORed with the pin), so users can skip wiring the trigger.
+
 # Backup-camera input and audio-source lock (goals 11 and 2)
 
 Source: `full.asm`, `dump-1.bin` (read only), the other files in `analysis/handlers/`. Addresses are logical flash addresses (equal to the dump file offsets for everything cited here). RAM is written as the operand in the listing (`0x844C` = physical 0xC44C, `0xFDxx.n` = bit n of that word). **Fact** = read from the listing or the dump. **(guess)** = interpretation. Nothing in the dump or in any existing file was changed; the patches below are a design. The encodings of every hook and cave were round-tripped through the local disassembler (decoded back to the intended instruction), and every "original bytes" value was compared with the dump.

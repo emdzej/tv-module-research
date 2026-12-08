@@ -55,7 +55,7 @@ After the analysis, the firmware is to be patched for four goals. Every patch is
 | # | Patch goal | Builds on | Starting point |
 |---|---|---|---|
 | P1 | Flash read and write over the I-Bus: a host tool that drives the loader commands (`06 02` read, `07 02` write, `1C F2` erase, `1C F0`/`F1` checksum), or our own diagnostic jobs in the application | goal 10 | `analysis/handlers/diag_jobs.md`, DISASSEMBLY.md section 5 (loader), job table 0x12C6C |
-| P2 | Reverse camera: stop the module switching to the camera, or let an I-Bus message override the switch | goal 11 | `analysis/handlers/camera_and_audio_source.md` part A: trigger PCF8574A 0x70 bit 7 at 0x035406, flag 0xFD04.3 (only BSET at 0x035436), hooks at 0x023C20/0x035410 with caves at 0x009E00/0x009E80, test NOP at 0x035414 |
+| P2 | Reverse camera: add an I-Bus toggle for the camera input, so users need not wire the trigger. The stock trigger is a connector pin shorted to ground (confirmed by the owner; PCF8574A 0x70 bit 7, active low), no I-Bus message involved. The toggle is ORed with the pin, so the wire keeps working; optionally a setting to ignore the pin | goal 11 | `analysis/handlers/camera_and_audio_source.md` part A: trigger PCF8574A 0x70 bit 7 at 0x035406, flag 0xFD04.3 (only BSET at 0x035436), hooks at 0x023C20/0x035410 with caves at 0x009E00/0x009E80, test NOP at 0x035414 |
 | P3 | **New:** PDC (park distance control) shown as an OSD over the reverse-camera picture | goals 5, 6, 11 | see "PDC data" below; OSD drawing path in `osd_format.md` and `megatext_registers.md` |
 | P4 | Keep the current audio source, no forced switch to TV | goal 2 | `camera_and_audio_source.md` part B: the six `0x844C = 1` sites (`18` -> `08`, bit-clear only), or 0x01EBA8 |
 

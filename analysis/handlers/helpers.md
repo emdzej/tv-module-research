@@ -41,7 +41,7 @@ Why 0x01F82E calls it first: 0x01F82E(n) is "go to preset n". The channel comes 
 | State touched | RAM 0xCA78-0xCABF, 0xCA82, 0x851A, 0x8519. Reads the EEPROM through bus A. No writes to the EEPROM. |
 | Callers (7) | 0x02ABA2 (end of 0x02A9E8, the start-up settings load/integrity routine: after it unpacks the shadow bytes into flags and copies `0xBD47` to 0x8443), 0x0248AC (CMD 0x5B, after setting 0xFD00.13 from data0 bit 0 of a frame from SRC 0xD0), 0x025A46 (diag job 0x1C sub 0x26, right after `save_settings`), 0x033206, 0x033220, 0x03F47A, 0x03F490 (four small pieces that copy 0xFCDF or 0xBCDF into 0x843E or 0x8462, then call this and 0x027EA4). |
 | Records | 30 records of 12 bytes at flash 0x135EE: `id16, default, min(0), max(0xFF), flags 0x0004, RAM-dest off16, page16 (3)`. Destinations are scattered through RAM 0xCA78-0xCABF (ids 0x7B-0x80 -> 0xCABA-0xCABF, 0x81-0x86 -> 0xCAAE-0xCAB3, 0x87-0x8C -> 0xCAA2-0xCAA7, 0x8D-0x91 -> 0xCA9C-0xCAA0, 0x93 -> 0xCA83, 0x94 -> 0xCA7B, 0x95 -> 0xCA7C and 0xCA78, 0x96-0x98 -> 0xCAA8-0xCAAA). Defaults in groups of six look like per-block register sets (e.g. 0x81-0x86 = FF 0F 0F 9C F5 FF). |
-| Meaning | (guess) per-mode or per-day/night picture alignment sets. Reason: CMD 0x5B comes from SRC 0xD0 (listed as LCM in the earlier notes) and switches the index source (0x8462 instead of 0x843E). I cannot tell what the four sets are. |
+| Meaning | **Resolved (structure fact, purpose strong guess).** The RAM destinations are the source buffers of the 12 records at flash 0x12E82 (`field 0, row 3, column 0x14-0x1F`, data pointer page 3 offset 0x0A78-0x0ABF, 6 bytes each). 0x027EA4 walks that table and calls 0x027018, which writes six bytes (one per byte position) into one MEGATEXT cell: block 0 row 3, columns 20-31. Block 0 rows 3 and 6 hold the chip's display-register words as memory cells (`megatext_registers.md`), so **each profile set is a set of MEGATEXT display-register words** (screen position, colours, attributes of the OSD), 30 of the 72 bytes coming from the EEPROM and the rest fixed. The bytes 0xCAB1/0xCAB2 (column 0x15, positions 3 and 4) are also copied to 0x851A/0x8519 and split into nibbles by 0x027F1C (two 4-bit fields each). The earlier search missed all users because the code addresses this RAM as `EXTP #3` + offset 0x0Axx. Selection: 0x843E (diag job 0x1C sub 0x26) or 0x8462 when `0xFD00.13` is set by CMD 0x5B from SRC 0xD0 (light control module). In BMW I-Bus usage 0x5B from the LCM is the lamp status, so (guess) the four sets are day/night OSD display settings per mode, switched when the lights come on. |
 
 ### 1.3 0x0338B0 `apply_cmd15_params`
 
@@ -249,7 +249,7 @@ Judgement:
 ## 5. What I could not determine
 
 - RESOLVED: RAM 0xC501-0xC507 (the 7-byte template in 0x02CD78) is initialised from flash 0x3731C to `00 00 00 4F 00 00 00`, so the frame is `R8 05 R9 4F R10 data1`.
-- What the four profile sets of 0x02ADDA mean, and why the record ids 0x93-0x95 in its table do not match the sequential ids.
+- RESOLVED (see 1.2): the four profile sets of 0x02ADDA are MEGATEXT display-register word sets (block 0 row 3 columns 20-31), switched by the LCM lamp status (guess for the purpose). Still open: why the ids 0x92 is skipped and 0x95 appears twice in its table (likely a table bug: 0xCA78 and 0xCA7C both get id 0x95).
 - The frame format of CMD 0x15 and CMD 0x24 beyond the bytes used.
 - The meaning of the 0x12F2D cell values in OSD chip terms.
 - The nine callers of 0x02BB1A with variable arguments (0x8514, 0x863D, 0x8639, 0x8691, 0x869B, RL5) were not followed.
