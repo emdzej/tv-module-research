@@ -281,7 +281,7 @@ The module's own requests: ignition status request to the cluster (`ED 03 80 10`
 
 - **0x12F2D is not a 6-byte record table.** It has 4 entries of 69 bytes: a 3-byte OSD cell address plus 11 six-byte records, one per video state, each giving the byte for OSD planes 0-5. The walker is 0x029554, which calls 0x027018 once per entry.
 - **Bus C frame format.** The slave at 0x92/0x93 exchanges I-Bus frames without the final XOR byte (the read returns LEN+1 bytes). The module polls it only when `0xBD47.1` is set, `0xBD47.0` is clear and P2.13 is low, and re-sends whatever it reads onto the I-Bus. Writes to the slave need `0xFD04.2` set, which only the init routine 0x013F18 clears. Most plausible role (guess): a companion microcontroller standing in for the navigation computer (0x3B).
-- 0x02AEB0 loads preset slot n (EEPROM id 0x119 + 2n) into the current channel 0x8454. 0x02ADDA loads one of four 30-byte picture-profile sets, chosen by 0x843E or 0x8462. 0x02BB1A is a screen-switch dispatcher. 0x02CD78 is a de-duplicating sender of CMD 0x4F frames to the BMBT and the TV address.
+- 0x02AEB0 loads preset slot n (EEPROM id 0x119 + 2n) into the current channel 0x8454. 0x02ADDA loads one of four 30-byte picture-profile sets, chosen by 0x843E or 0x8462. 0x02BB1A is a screen-switch dispatcher. 0x02CD78 is a de-duplicating sender of CMD 0x4F frames (template RAM 0xC501 = `00 00 00 4F 00 00 00`, set by the init record at flash 0x3731C) to the BMBT and the TV address.
 - **0x02ABAE (save settings) has 12 call sites, not 3, and 6 of them are followed by `SRST`.**
 
 ### Diagnostic jobs: what matters (from `handlers/diag_jobs.md`)
@@ -297,7 +297,7 @@ The module's own requests: ignition status request to the cluster (`ED 03 80 10`
 
 1. The OSD chip's real address decoding and auto-increment, planes 1 and 3-5 and most of its commands are not known (no datasheet). The block at 0x004884 may be a bitmap that no code references.
 2. Bus C's slave at 0x92/0x93 is not identified. The TDA8376 register values and the six standard classes are now decoded with the datasheet. Which board signal each TEA6420 input is wired to still needs the board netlist or a bench measurement.
-3. The table selectors are resolved (`handlers/peripherals.md` section 6). Read in `handlers/helpers.md`, except the contents of the 0xC501 template, the meaning of the four picture-profile sets and what the 0x12F2D cell values mean in OSD-chip terms. All 14 application `JMPI` stub tables are now decoded.
+3. The table selectors are resolved (`handlers/peripherals.md` section 6). Read in `handlers/helpers.md`, except the meaning of the four picture-profile sets and what the 0x12F2D cell values mean in OSD-chip terms. All 14 application `JMPI` stub tables are now decoded.
 4. The 23 gapscan functions with no support beyond a clean decode (`heuristic_review.txt`, evidence `none`) could still be data.
 5. Check the I-Bus command meanings against real traffic (the bench logs in notes.md) rather than the usual table. Several handlers call helpers that were not read (listed at the end of `handlers/ibus_commands.md`; 0x02ADDA is now read).
 6. The loader's checksum replies are computed from the dump (`F1` = 0xAB66, `F0` = 0x3F57) but not compared with a real reply from the module.

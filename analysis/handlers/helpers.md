@@ -40,6 +40,7 @@ Why 0x01F82E calls it first: 0x01F82E(n) is "go to preset n". The channel comes 
 | Destinations | RAM 0xCA78-0xCABF (scattered bytes, for example 0xCABA-0xCABF, 0xCAAE-0xCAB3, 0xCAA2-0xCAA7, 0xCA9C-0xCAA0). After the loop it copies 0xCAA0 to 0xCA82, 0xCAB1 to 0x851A and 0xCAB2 to 0x8519. |
 | State touched | RAM 0xCA78-0xCABF, 0xCA82, 0x851A, 0x8519. Reads the EEPROM through bus A. No writes to the EEPROM. |
 | Callers (7) | 0x02ABA2 (end of 0x02A9E8, the start-up settings load/integrity routine: after it unpacks the shadow bytes into flags and copies `0xBD47` to 0x8443), 0x0248AC (CMD 0x5B, after setting 0xFD00.13 from data0 bit 0 of a frame from SRC 0xD0), 0x025A46 (diag job 0x1C sub 0x26, right after `save_settings`), 0x033206, 0x033220, 0x03F47A, 0x03F490 (four small pieces that copy 0xFCDF or 0xBCDF into 0x843E or 0x8462, then call this and 0x027EA4). |
+| Records | 30 records of 12 bytes at flash 0x135EE: `id16, default, min(0), max(0xFF), flags 0x0004, RAM-dest off16, page16 (3)`. Destinations are scattered through RAM 0xCA78-0xCABF (ids 0x7B-0x80 -> 0xCABA-0xCABF, 0x81-0x86 -> 0xCAAE-0xCAB3, 0x87-0x8C -> 0xCAA2-0xCAA7, 0x8D-0x91 -> 0xCA9C-0xCAA0, 0x93 -> 0xCA83, 0x94 -> 0xCA7B, 0x95 -> 0xCA7C and 0xCA78, 0x96-0x98 -> 0xCAA8-0xCAAA). Defaults in groups of six look like per-block register sets (e.g. 0x81-0x86 = FF 0F 0F 9C F5 FF). |
 | Meaning | (guess) per-mode or per-day/night picture alignment sets. Reason: CMD 0x5B comes from SRC 0xD0 (listed as LCM in the earlier notes) and switches the index source (0x8462 instead of 0x843E). I cannot tell what the four sets are. |
 
 ### 1.3 0x0338B0 `apply_cmd15_params`
@@ -85,7 +86,7 @@ Why 0x01F82E calls it first: 0x01F82E(n) is "go to preset n". The channel comes 
 |---|---|
 | Role | Fact: sends a short video-control frame to the BMBT (DST 0xF0) or to the TV address (DST 0xBB), and drops repeats. |
 | Arguments | R8 = SRC, R9 = DST, R10 = data0, R11 = data1. |
-| Frame | A 7-byte template is copied from RAM 0xC501 onto the stack. Byte 0 = R8, byte 1 = 5 (4 if SRC is not 0xED), byte 2 = R9, byte 3 comes from the template (I did not find what initialises 0xC501; the sent frames match `x 05 F0 4F ..` of the templates at 0x12C46-0x12C54, so byte 3 is probably 0x4F, guess), byte 4 = R10, byte 5 = data1 (length 5 only). |
+| Frame | A 7-byte template is copied from RAM 0xC501 onto the stack. Byte 0 = R8, byte 1 = 5 (4 if SRC is not 0xED), byte 2 = R9, byte 3 comes from the template (RAM 0xC501-0xC507 is initialised by the C start-up record at flash 0x3731C, `07 40 01 85 | 00 00 00 4F 00 00 00`, so byte 3 = 0x4F, confirmed), byte 4 = R10, byte 5 = data1 (length 5 only). |
 | Gates | Returns without sending when `0xBD47.1` is set, or `0xFD06.5` is set, or DST is neither 0xF0 nor 0xBB. |
 | DST 0xF0 | Length 4 (SRC not 0xED): sends only when data0 differs from the cache 0x8472. Length 5: sends only when data0 or data1 differs from 0x8472 / 0x846F. Sending needs `0xFD04.3` clear and power state 0x8447 non-zero. When 0x8447 is 0 on the length-4 path the cache 0x8472 is set to 0xFF. When `0xBD49 & 0xF` = 9 the SRC becomes 0xED, data1 comes from 0x844B, and (unless 0x8472 is 0xFF) only the cache is updated. |
 | DST 0xBB | Sends a length-4 frame when data0 differs from 0x8527; blocked by `0xFD0A.3` or power state 0. |
@@ -247,7 +248,7 @@ Judgement:
 
 ## 5. What I could not determine
 
-- The initial contents of RAM 0xC501-0xC507 (the 7-byte template in 0x02CD78): no init-table record or code write was found. The sent frames suggest `x 05 F0 4F ..`.
+- RESOLVED: RAM 0xC501-0xC507 (the 7-byte template in 0x02CD78) is initialised from flash 0x3731C to `00 00 00 4F 00 00 00`, so the frame is `R8 05 R9 4F R10 data1`.
 - What the four profile sets of 0x02ADDA mean, and why the record ids 0x93-0x95 in its table do not match the sequential ids.
 - The frame format of CMD 0x15 and CMD 0x24 beyond the bytes used.
 - The meaning of the 0x12F2D cell values in OSD chip terms.
