@@ -299,7 +299,7 @@ For each named function: size, direct callees, port/SFR use, RAM variables, cons
 - compares with: 3B ED FF BF E7 7F BB 3B 3B 80 C8 C8 50 68 F0 F0 68 1C 68
 
 ## 02B864 rx_peek
-- 37 insns, 94 bytes, 290 callers
+- 37 insns, 94 bytes, 293 callers
 - calls: 003108 x2
 - RAM/flags: 0x8424 x2, 0x8422 x2
 - compares with: 0
@@ -323,11 +323,11 @@ For each named function: size, direct callees, port/SFR use, RAM variables, cons
 - RAM/flags: 0x8460 x4, 0xBD47 x4, FD06.5 x3, 0xAFC0 x3, 0xBD48 x2, 0x8448 x2, 0xBBD4 x2, 0xB864 x1, 0xBD44 x1, FD00.8 x1, 0x8DC2 x1, 0xBD49 x1, 0x844C x1
 
 ## 03D95E osd_cell_addr
-- 48 insns, 124 bytes, 511 callers
+- 48 insns, 124 bytes, 517 callers
 - RAM/flags: 0xBD45 x1, 0x8960 x1, 0x8484 x1, 0x8457 x1, 0x845A x1, 0x8451 x1, 0x8453 x1
 
 ## 03DB78 i2cB_write_long
-- 102 insns, 328 bytes, 229 callers
+- 102 insns, 328 bytes, 230 callers
 - calls: i2cB_send_msg x4, 017FE4 x1
 - RAM/flags: 0x845A x3, 0x8453 x3, 0x8457 x2, 0x8451 x2, 0x8484 x1, 0xBD45 x1, 0x851F x1
 - compares with: 0 0

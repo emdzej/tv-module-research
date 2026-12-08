@@ -76,21 +76,59 @@ def pass_follow():
                     n += 1
     return n
 def pass_jmpi():
-    # JMPI cc,[Rx] jumps into a table of 4-byte JMPA stubs that starts right after it
+    # JMPI cc,[Rx] jumps into a table of stubs that starts right after it: 4-byte JMPA (ea 00 lo hi)
+    # or 2-byte JMPR cc_UC (0d disp). Each stub is its own entry; the run ends at the first other byte pair.
     n = 0
     for pc in sorted(w.insns):
         i = w.insns[pc]
-        if i.mnem == "JMPI":
-            t = pc + i.size
-            if t not in w.insns and buf[t] == 0xEA and buf[t + 1] == 0x00:
-                if w.try_entry(t, limit=3000):
-                    jtab.add(t); n += 1
+        if i.mnem != "JMPI":
+            continue
+        p = pc + i.size
+        seg = pc & 0xFF0000
+        cnt = 0
+        while p < len(buf) - 3 and cnt < 128:
+            if buf[p] == 0xEA and buf[p + 1] == 0x00:
+                sz = 4
+            elif buf[p] == 0x0D:
+                sz = 2
+            else:
+                break
+            if p not in w.insns:
+                if not w.try_entry(p, limit=3000):
+                    break
+                n += 1
+            jtab.add(p)
+            p += sz; cnt += 1
+    return n
+BULK = [(0x4000, 0x9E00), (0x10000, 0x1DA00), (0x36000, 0x37B00)]   # known data areas: not scanned
+gapfound = set()
+def pass_gaps():
+    # undecoded runs inside the code areas: try every even offset, first accepted walk wins
+    n = 0
+    o = 0
+    while o < len(buf):
+        if o in w.owner or buf[o] == 0xFF or any(a <= o < b for a, b in BULK):
+            o += 1; continue
+        s0 = o
+        while o < len(buf) and o not in w.owner and not any(a <= o < b for a, b in BULK) \
+              and not (buf[o:o + 8] == b"\xff" * 8):
+            o += 1
+        if o - s0 < 8:
+            continue
+        p = s0 + (s0 & 1)
+        while p < o - 2:
+            if p not in w.owner and cov.code_ok(p) and w.try_entry(p, limit=3000, accept=lambda sub: len(sub.insns) >= 4):
+                gapfound.add(p); n += 1
+                while p < o and p in w.owner:
+                    p += 2
+                continue
+            p += 2
     return n
 jtab = set()
 rounds = 0
 while rounds < 80:
     rounds += 1
-    a = pass_tables(); b = pass_jmpi(); c = pass_follow()   # pass_imm disabled: MOV Rn,#off ; MOV Rn+1,#x is a DPP page (page*0x4000) for data pointers, so it cannot be told from a code segment
+    b = pass_jmpi(); g = pass_gaps(); a = pass_tables(); c = pass_follow() + g   # pass_imm disabled: MOV Rn,#off ; MOV Rn+1,#x is a DPP page (page*0x4000) for data pointers, so it cannot be told from a code segment
     print("round", rounds, "tables", a, "jmpi", b, "follow", c, "insns", len(w.insns))
     if a + b + c == 0:
         break
@@ -144,7 +182,7 @@ with open(os.path.join(out, "functions.txt"), "w") as f:
             if i.flow in ("ret", "stop") or (i.flow == "jmp" and False):
                 break
             pc += i.size
-        org = "table" if (a in set(tables.values()) and not w.callers.get(a)) else ("imm" if a in set(imm.values()) and not w.callers.get(a) else ("follow" if a in follow and not w.callers.get(a) else "call/seed"))
+        org = "table" if (a in set(tables.values()) and not w.callers.get(a)) else ("imm" if a in set(imm.values()) and not w.callers.get(a) else ("follow" if a in follow and not w.callers.get(a) else ("gapscan" if a in gapfound and not w.callers.get(a) else "call/seed")))
         f.write("%06X %5d %5d %7d %-9s %s\n" % (a, n, size, len(w.callers.get(a, ())), org, names.get(a, "")))
 with open(os.path.join(out, "tables.txt"), "w") as f:
     f.write("far-pointer table slots whose target decodes as code (found by neighbour extension)\n")
@@ -190,7 +228,7 @@ with open(os.path.join(out, "sfr_usage.txt"), "w") as f:
         f.write("%-10s %d\n" % (k, v))
 
 print("insns", len(w.insns), "funcs", len(w.funcs), "(from %d)" % base_funcs, "decoded bytes", len(w.owner),
-      "table", len(tables), "jmpi", len(jtab), "follow", len(follow), "rounds", rounds)
+      "table", len(tables), "jmpi", len(jtab), "follow", len(follow), "gapscan", len(gapfound), "rounds", rounds)
 print("regions bytes:", dict(tot))
 
 
@@ -275,6 +313,11 @@ with open(os.path.join(out, "gaps.txt"), "w") as f:
     f.write("undecoded non-blank runs of 32+ bytes: start end bytes class\n")
     for a, b in runs:
         tot += b - a
-        f.write("%05X %05X %6d  %s\n" % (a, b - 1, b - a, classify(buf[a:b])))
+        why = ""
+        if not any(x <= a < y for x, y in BULK):
+            sub = Walker(w.img, w.code_ok, w.strict); sub.base = w; sub.limit = 3000
+            sub.run([a])
+            why = "  walk from start: %d insns, %s" % (len(sub.insns), "; ".join("%06X %s" % kv for kv in list(sub.invalid.items())[:2]) or "clean")
+        f.write("%05X %05X %6d  %s%s\n" % (a, b - 1, b - a, classify(buf[a:b]), why))
     f.write("total %d bytes in %d runs\n" % (tot, len(runs)))
 print("gaps:", len(runs), "runs", tot, "bytes")

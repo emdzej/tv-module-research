@@ -358,8 +358,51 @@
   0005C6  da009218   CALLS   0x00:0x1892
   0005CA  db00       RETS
 
-; ---- function 00066A   (0 callers)
-  00066A  cb00       RET
+; ---- function 000E00   (0 callers)
+  000E00  06f00a01   ADD     R0, #0x10A
+  000E04  fcff       POP     R15
+  000E06  fcfe       POP     R14
+  000E08  fcfd       POP     R13
+  000E0A  cb00       RET
+
+; ---- function 0010A6   (0 callers)
+  0010A6  f048       MOV     R4, R8
+  0010A8  f059       MOV     R5, R9
+  0010AA  0044       ADD     R4, R4
+  0010AC  1055       ADDC    R5, R5
+  0010AE  0044       ADD     R4, R4
+  0010B0  1055       ADDC    R5, R5
+  0010B2  7c24       SHR     R4, #2
+  0010B4  dc45       EXTP    R5, #1
+  0010B6  a844       MOV     R4, [R4]
+  0010B8  f6f42afc   MOV     0xFC2A, R4
+  0010BC  a758a7a7   SRVWDT
+  0010C0  f04a       MOV     R4, R10
+  0010C2  52f42afc   XOR     R4, 0xFC2A
+  0010C6  66f48000   AND     R4, #0x80
+  0010CA  2d05       JMPR    cc_Z, 0x0010D6
+0010CC:
+  0010CC  e6f42000   MOV     R4, #0x20
+  0010D0  62f42afc   AND     R4, 0xFC2A
+  0010D4  3de8       JMPR    cc_NZ, 0x0010A6
+0010D6:
+  0010D6  f048       MOV     R4, R8
+  0010D8  f059       MOV     R5, R9
+  0010DA  0044       ADD     R4, R4
+  0010DC  1055       ADDC    R5, R5
+  0010DE  0044       ADD     R4, R4
+  0010E0  1055       ADDC    R5, R5
+  0010E2  7c24       SHR     R4, #2
+  0010E4  dc45       EXTP    R5, #1
+  0010E6  a854       MOV     R5, [R4]
+  0010E8  40a5       CMP     R10, R5
+  0010EA  3d02       JMPR    cc_NZ, 0x0010F0
+0010EC:
+  0010EC  e118       MOVB    RL4, #1
+  0010EE  cb00       RET
+0010F0:
+  0010F0  e108       MOVB    RL4, #0
+  0010F2  cb00       RET
 001700:
   001700  ec00       PUSH    DPP0
   001702  6e88       BCLR    PSW.6
@@ -1926,6 +1969,16 @@
   0023C4  fc00       POP     DPP0
   0023C6  fb88       RETI
 
+; ---- function 003000   (0 callers)
+  003000  1b56       MULU    R5, R6
+  003002  f2f50efe   MOV     R5, MDL
+  003006  1b74       MULU    R7, R4
+  003008  02f50efe   ADD     R5, MDL
+  00300C  1b46       MULU    R4, R6
+  00300E  02f50cfe   ADD     R5, MDH
+  003012  f2f40efe   MOV     R4, MDL
+  003016  db00       RETS
+
 ; ---- function 003018   (1 callers)
   003018  4870       CMP     R7, #0
   00301A  3d20       JMPR    cc_NZ, 0x00305C
@@ -2261,6 +2314,40 @@
 003296:
   003296  b872       MOV     [R2], R7
   003298  db00       RETS
+
+; ---- function 00C50A   (0 callers)
+  00C50A  2802       SUB     R0, #2
+  00C50C  f2f4c4ff   MOV     R4, P3
+  00C510  66f47d58   AND     R4, #0x587D
+  00C514  76f482a7   OR      R4, #0xA782
+  00C518  f6f4c4ff   MOV     P3, R4
+  00C51C  f2f4c6ff   MOV     R4, DP3
+  00C520  66f40040   AND     R4, #0x4000
+  00C524  76f48226   OR      R4, #0x2682
+  00C528  f6f4c6ff   MOV     DP3, R4
+  00C52C  f2f4c6f1   MOV     R4, 0xF1C6
+  00C530  66f41f5c   AND     R4, #0x5C1F
+  00C534  76f4e0a3   OR      R4, #0xA3E0
+  00C538  f6f4c6f1   MOV     0xF1C6, R4
+  00C53C  e65a3b00   MOV     S0BG, #0x3B
+  00C540  eed8       BCLR    S0CON.14
+  00C542  ded8       BCLR    S0CON.13
+  00C544  aed8       BCLR    S0CON.10
+  00C546  9ed8       BCLR    S0CON.9
+  00C548  8ed8       BCLR    S0CON.8
+  00C54A  7fd8       BSET    S0CON.7
+  00C54C  6fd8       BSET    S0CON.6
+  00C54E  5fd8       BSET    S0CON.5
+  00C550  4fd8       BSET    S0CON.4
+  00C552  3ed8       BCLR    S0CON.3
+  00C554  f2f4b0ff   MOV     R4, S0CON
+  00C558  66f4f8ff   AND     R4, #0xFFF8
+  00C55C  7847       OR      R4, #7
+  00C55E  f6f4b0ff   MOV     S0CON, R4
+  00C562  ffd8       BSET    S0CON.15
+  00C564  ca006a01   CALLA   cc_UC, 0x00016A
+  00C568  0802       ADD     R0, #2
+  00C56A  cb00       RET
 00C600:
   00C600  ecfd       PUSH    R13
   00C602  ecfe       PUSH    R14
@@ -3758,11 +3845,11 @@
 01BFB6:
   01BFB6  db00       RETS
 
-; ---- function 01BFBE   (19 callers)
+; ---- function 01BFBE   (21 callers)
   01BFBE  f3f83284   MOVB    RL4, 0x8432
   01BFC2  db00       RETS
 
-; ---- function 01BFC4   (9 callers)
+; ---- function 01BFC4   (11 callers)
   01BFC4  f048       MOV     R4, R8
   01BFC6  c085       MOVBZ   R5, RL4
   01BFC8  f2f43284   MOV     R4, 0x8432
@@ -6495,7 +6582,7 @@
   01EF94  e108       MOVB    RL4, #0
   01EF96  db00       RETS
 
-; ---- function 01EF98   (21 callers)
+; ---- function 01EF98   (22 callers)
   01EF98  f0a8       MOV     R10, R8
   01EF9A  f0b9       MOV     R11, R9
   01EF9C  f78ec2fc   MOVB    0xFCC2, ZEROS
@@ -7489,6 +7576,72 @@
   01F8AC  5c14       SHL     R4, #1
   01F8AE  06f4b4f8   ADD     R4, #0xF8B4
   01F8B2  9c04       JMPI    cc_UC, [R4]
+
+; ---- function 01F8B4   (0 callers)
+  01F8B4  0d0e       JMPR    cc_UC, 0x01F8D2
+
+; ---- function 01F8B6   (0 callers)
+  01F8B6  0d0d       JMPR    cc_UC, 0x01F8D2
+
+; ---- function 01F8B8   (0 callers)
+  01F8B8  0d0c       JMPR    cc_UC, 0x01F8D2
+
+; ---- function 01F8BA   (0 callers)
+  01F8BA  0d19       JMPR    cc_UC, 0x01F8EE
+
+; ---- function 01F8BC   (0 callers)
+  01F8BC  0d18       JMPR    cc_UC, 0x01F8EE
+
+; ---- function 01F8BE   (0 callers)
+  01F8BE  0d17       JMPR    cc_UC, 0x01F8EE
+
+; ---- function 01F8C0   (0 callers)
+  01F8C0  0d08       JMPR    cc_UC, 0x01F8D2
+
+; ---- function 01F8C2   (0 callers)
+  01F8C2  0d07       JMPR    cc_UC, 0x01F8D2
+
+; ---- function 01F8C4   (0 callers)
+  01F8C4  0d06       JMPR    cc_UC, 0x01F8D2
+
+; ---- function 01F8C6   (0 callers)
+  01F8C6  0d05       JMPR    cc_UC, 0x01F8D2
+
+; ---- function 01F8C8   (0 callers)
+  01F8C8  0d04       JMPR    cc_UC, 0x01F8D2
+
+; ---- function 01F8CA   (0 callers)
+  01F8CA  0d03       JMPR    cc_UC, 0x01F8D2
+
+; ---- function 01F8CC   (0 callers)
+  01F8CC  0d02       JMPR    cc_UC, 0x01F8D2
+
+; ---- function 01F8CE   (0 callers)
+  01F8CE  0d01       JMPR    cc_UC, 0x01F8D2
+
+; ---- function 01F8D0   (0 callers)
+  01F8D0  0d00       JMPR    cc_UC, 0x01F8D2
+01F8D2:
+  01F8D2  e168       MOVB    RL4, #6
+  01F8D4  43f848bd   CMPB    RL4, 0xBD48
+  01F8D8  3d11       JMPR    cc_NZ, 0x01F8FC
+01F8DA:
+  01F8DA  9a010440   JNB     0xFD02.4, 0x01F8E6
+01F8DE:
+  01F8DE  e158       MOVB    RL4, #5
+  01F8E0  f7f848bd   MOVB    0xBD48, RL4
+  01F8E4  0d0b       JMPR    cc_UC, 0x01F8FC
+01F8E6:
+  01F8E6  e148       MOVB    RL4, #4
+  01F8E8  f7f848bd   MOVB    0xBD48, RL4
+  01F8EC  0d07       JMPR    cc_UC, 0x01F8FC
+01F8EE:
+  01F8EE  e168       MOVB    RL4, #6
+  01F8F0  43f848bd   CMPB    RL4, 0xBD48
+  01F8F4  2d03       JMPR    cc_Z, 0x01F8FC
+01F8F6:
+  01F8F6  e168       MOVB    RL4, #6
+  01F8F8  f7f848bd   MOVB    0xBD48, RL4
 01F8FC:
   01F8FC  f04d       MOV     R4, R13
   01F8FE  43f848bd   CMPB    RL4, 0xBD48
@@ -7547,6 +7700,64 @@
   01F980  5c14       SHL     R4, #1
   01F982  06f488f9   ADD     R4, #0xF988
   01F986  9c04       JMPI    cc_UC, [R4]
+
+; ---- function 01F988   (0 callers)
+  01F988  0d0e       JMPR    cc_UC, 0x01F9A6
+
+; ---- function 01F98A   (0 callers)
+  01F98A  0d0d       JMPR    cc_UC, 0x01F9A6
+
+; ---- function 01F98C   (0 callers)
+  01F98C  0d0c       JMPR    cc_UC, 0x01F9A6
+
+; ---- function 01F98E   (0 callers)
+  01F98E  0d15       JMPR    cc_UC, 0x01F9BA
+
+; ---- function 01F990   (0 callers)
+  01F990  0d14       JMPR    cc_UC, 0x01F9BA
+
+; ---- function 01F992   (0 callers)
+  01F992  0d13       JMPR    cc_UC, 0x01F9BA
+
+; ---- function 01F994   (0 callers)
+  01F994  0d08       JMPR    cc_UC, 0x01F9A6
+
+; ---- function 01F996   (0 callers)
+  01F996  0d07       JMPR    cc_UC, 0x01F9A6
+
+; ---- function 01F998   (0 callers)
+  01F998  0d06       JMPR    cc_UC, 0x01F9A6
+
+; ---- function 01F99A   (0 callers)
+  01F99A  0d05       JMPR    cc_UC, 0x01F9A6
+
+; ---- function 01F99C   (0 callers)
+  01F99C  0d04       JMPR    cc_UC, 0x01F9A6
+
+; ---- function 01F99E   (0 callers)
+  01F99E  0d03       JMPR    cc_UC, 0x01F9A6
+
+; ---- function 01F9A0   (0 callers)
+  01F9A0  0d02       JMPR    cc_UC, 0x01F9A6
+
+; ---- function 01F9A2   (0 callers)
+  01F9A2  0d01       JMPR    cc_UC, 0x01F9A6
+
+; ---- function 01F9A4   (0 callers)
+  01F9A4  0d00       JMPR    cc_UC, 0x01F9A6
+01F9A6:
+  01F9A6  9a010440   JNB     0xFD02.4, 0x01F9B2
+01F9AA:
+  01F9AA  e158       MOVB    RL4, #5
+  01F9AC  f7f848bd   MOVB    0xBD48, RL4
+  01F9B0  db00       RETS
+01F9B2:
+  01F9B2  e148       MOVB    RL4, #4
+  01F9B4  f7f848bd   MOVB    0xBD48, RL4
+  01F9B8  db00       RETS
+01F9BA:
+  01F9BA  e168       MOVB    RL4, #6
+  01F9BC  f7f848bd   MOVB    0xBD48, RL4
 01F9C0:
   01F9C0  db00       RETS
 
@@ -9562,7 +9773,7 @@
   020C8A  fcfd       POP     R13
   020C8C  db00       RETS
 
-; ---- function 020C8E   (5 callers)
+; ---- function 020C8E   (6 callers)
   020C8E  e048       MOV     R8, #4
   020C90  da023208   CALLS   0x02:0x0832
   020C94  c2f5cafc   MOVBZ   R5, 0xFCCA
@@ -9794,6 +10005,18 @@
   020EE0  fcfe       POP     R14
   020EE2  fcfd       POP     R13
   020EE4  db00       RETS
+
+; ---- function 020EE8   (0 callers)
+  020EE8  e128       MOVB    RL4, #2
+  020EEA  43f844bd   CMPB    RL4, 0xBD44
+  020EEE  2d08       JMPR    cc_Z, 0x020F00
+020EF0:
+  020EF0  da028e0c   CALLS   0x02:0x0C8E
+  020EF4  e6f8e80e   MOV     R8, #0xEE8
+  020EF8  e6f90200   MOV     R9, #2
+  020EFC  da0198ef   CALLS   0x01:0xEF98
+020F00:
+  020F00  db00       RETS
 
 ; ---- function 020F02   (1 callers)
   020F02  da021c7f   CALLS   0x02:0x7F1C
@@ -10075,8 +10298,6 @@
   021206  e6f111fd   MOV     R1, #0xFD11
   02120A  a981       MOVB    RL4, [R1]
   02120C  0981       ADDB    RL4, #1
-
-; ---- function 02120E   (0 callers)
   02120E  b981       MOVB    [R1], RL4
 021210:
   021210  0804       ADD     R0, #4
@@ -11343,6 +11564,72 @@
   021E84  5c14       SHL     R4, #1
   021E86  06f48c1e   ADD     R4, #0x1E8C
   021E8A  9c04       JMPI    cc_UC, [R4]
+
+; ---- function 021E8C   (0 callers)
+  021E8C  0d0e       JMPR    cc_UC, 0x021EAA
+
+; ---- function 021E8E   (0 callers)
+  021E8E  0d0d       JMPR    cc_UC, 0x021EAA
+
+; ---- function 021E90   (0 callers)
+  021E90  0d0c       JMPR    cc_UC, 0x021EAA
+
+; ---- function 021E92   (0 callers)
+  021E92  0d19       JMPR    cc_UC, 0x021EC6
+
+; ---- function 021E94   (0 callers)
+  021E94  0d18       JMPR    cc_UC, 0x021EC6
+
+; ---- function 021E96   (0 callers)
+  021E96  0d17       JMPR    cc_UC, 0x021EC6
+
+; ---- function 021E98   (0 callers)
+  021E98  0d08       JMPR    cc_UC, 0x021EAA
+
+; ---- function 021E9A   (0 callers)
+  021E9A  0d07       JMPR    cc_UC, 0x021EAA
+
+; ---- function 021E9C   (0 callers)
+  021E9C  0d06       JMPR    cc_UC, 0x021EAA
+
+; ---- function 021E9E   (0 callers)
+  021E9E  0d05       JMPR    cc_UC, 0x021EAA
+
+; ---- function 021EA0   (0 callers)
+  021EA0  0d04       JMPR    cc_UC, 0x021EAA
+
+; ---- function 021EA2   (0 callers)
+  021EA2  0d03       JMPR    cc_UC, 0x021EAA
+
+; ---- function 021EA4   (0 callers)
+  021EA4  0d02       JMPR    cc_UC, 0x021EAA
+
+; ---- function 021EA6   (0 callers)
+  021EA6  0d01       JMPR    cc_UC, 0x021EAA
+
+; ---- function 021EA8   (0 callers)
+  021EA8  0d00       JMPR    cc_UC, 0x021EAA
+021EAA:
+  021EAA  e168       MOVB    RL4, #6
+  021EAC  43f848bd   CMPB    RL4, 0xBD48
+  021EB0  3d11       JMPR    cc_NZ, 0x021ED4
+021EB2:
+  021EB2  9a010440   JNB     0xFD02.4, 0x021EBE
+021EB6:
+  021EB6  e158       MOVB    RL4, #5
+  021EB8  f7f848bd   MOVB    0xBD48, RL4
+  021EBC  0d0b       JMPR    cc_UC, 0x021ED4
+021EBE:
+  021EBE  e148       MOVB    RL4, #4
+  021EC0  f7f848bd   MOVB    0xBD48, RL4
+  021EC4  0d07       JMPR    cc_UC, 0x021ED4
+021EC6:
+  021EC6  e168       MOVB    RL4, #6
+  021EC8  43f848bd   CMPB    RL4, 0xBD48
+  021ECC  2d03       JMPR    cc_Z, 0x021ED4
+021ECE:
+  021ECE  e168       MOVB    RL4, #6
+  021ED0  f7f848bd   MOVB    0xBD48, RL4
 021ED4:
   021ED4  e128       MOVB    RL4, #2
   021ED6  43f844fd   CMPB    RL4, 0xFD44
@@ -18589,6 +18876,49 @@
   0265B0  5c14       SHL     R4, #1
   0265B2  06f4b865   ADD     R4, #0x65B8
   0265B6  9c04       JMPI    cc_UC, [R4]
+
+; ---- function 0265B8   (0 callers)
+  0265B8  0d07       JMPR    cc_UC, 0x0265C8
+
+; ---- function 0265BA   (0 callers)
+  0265BA  0d10       JMPR    cc_UC, 0x0265DC
+
+; ---- function 0265BC   (0 callers)
+  0265BC  0d13       JMPR    cc_UC, 0x0265E4
+
+; ---- function 0265BE   (0 callers)
+  0265BE  0d16       JMPR    cc_UC, 0x0265EC
+
+; ---- function 0265C0   (0 callers)
+  0265C0  0d03       JMPR    cc_UC, 0x0265C8
+
+; ---- function 0265C2   (0 callers)
+  0265C2  0d0c       JMPR    cc_UC, 0x0265DC
+
+; ---- function 0265C4   (0 callers)
+  0265C4  0d0f       JMPR    cc_UC, 0x0265E4
+
+; ---- function 0265C6   (0 callers)
+  0265C6  0d12       JMPR    cc_UC, 0x0265EC
+0265C8:
+  0265C8  e008       MOV     R8, #0
+  0265CA  da028c66   CALLS   0x02:0x668C
+  0265CE  e018       MOV     R8, #1
+  0265D0  da028c66   CALLS   0x02:0x668C
+  0265D4  e028       MOV     R8, #2
+  0265D6  da028c66   CALLS   0x02:0x668C
+  0265DA  0d0b       JMPR    cc_UC, 0x0265F2
+0265DC:
+  0265DC  e008       MOV     R8, #0
+  0265DE  da028c66   CALLS   0x02:0x668C
+  0265E2  0d07       JMPR    cc_UC, 0x0265F2
+0265E4:
+  0265E4  e018       MOV     R8, #1
+  0265E6  da028c66   CALLS   0x02:0x668C
+  0265EA  0d03       JMPR    cc_UC, 0x0265F2
+0265EC:
+  0265EC  e028       MOV     R8, #2
+  0265EE  da028c66   CALLS   0x02:0x668C
 0265F2:
   0265F2  5e04       BCLR    0xFD08.5
   0265F4  e008       MOV     R8, #0
@@ -18650,7 +18980,7 @@
   026688  fcfd       POP     R13
   02668A  db00       RETS
 
-; ---- function 02668C   (3 callers)
+; ---- function 02668C   (9 callers)
   02668C  f048       MOV     R4, R8
   02668E  2981       SUBB    RL4, #1
   026690  2d3d       JMPR    cc_Z, 0x02670C
@@ -22704,6 +23034,42 @@
 
 ; ---- function 028EEE   (0 callers)
   028EEE  ea005a8f   JMPA    cc_UC, 0x028F5A
+
+; ---- function 028EF2   (0 callers)
+  028EF2  ea002092   JMPA    cc_UC, 0x029220
+
+; ---- function 028EF6   (0 callers)
+  028EF6  ea00768f   JMPA    cc_UC, 0x028F76
+
+; ---- function 028EFA   (0 callers)
+  028EFA  ea00888f   JMPA    cc_UC, 0x028F88
+
+; ---- function 028EFE   (0 callers)
+  028EFE  ea00a68f   JMPA    cc_UC, 0x028FA6
+
+; ---- function 028F02   (0 callers)
+  028F02  ea001690   JMPA    cc_UC, 0x029016
+
+; ---- function 028F06   (0 callers)
+  028F06  ea008e90   JMPA    cc_UC, 0x02908E
+
+; ---- function 028F0A   (0 callers)
+  028F0A  ea00c490   JMPA    cc_UC, 0x0290C4
+
+; ---- function 028F0E   (0 callers)
+  028F0E  ea00f890   JMPA    cc_UC, 0x0290F8
+
+; ---- function 028F12   (0 callers)
+  028F12  ea006091   JMPA    cc_UC, 0x029160
+
+; ---- function 028F16   (0 callers)
+  028F16  ea00ae91   JMPA    cc_UC, 0x0291AE
+
+; ---- function 028F1A   (0 callers)
+  028F1A  ea002092   JMPA    cc_UC, 0x029220
+
+; ---- function 028F1E   (0 callers)
+  028F1E  ea00e891   JMPA    cc_UC, 0x0291E8
 028F22:
   028F22  e7f89100   MOVB    RL4, #0x91
   028F26  e4800300   MOVB    [R0+#0x0003], RL4
@@ -22728,15 +23094,13 @@
   028F6A  f3f85584   MOVB    RL4, 0x8455
   028F6E  f7f842fd   MOVB    0xFD42, RL4
   028F72  ea002092   JMPA    cc_UC, 0x029220
-
-; ---- function 028F76   (0 callers)
+028F76:
   028F76  e7f89000   MOVB    RL4, #0x90
   028F7A  e4800300   MOVB    [R0+#0x0003], RL4
   028F7E  e148       MOVB    RL4, #4
   028F80  e4800400   MOVB    [R0+#0x0004], RL4
   028F84  ea002092   JMPA    cc_UC, 0x029220
-
-; ---- function 028F88   (0 callers)
+028F88:
   028F88  e7f89000   MOVB    RL4, #0x90
   028F8C  e4800300   MOVB    [R0+#0x0003], RL4
   028F90  e7f81400   MOVB    RL4, #0x14
@@ -22745,8 +23109,7 @@
   028F9A  f3f85584   MOVB    RL4, 0x8455
   028F9E  f7f842fd   MOVB    0xFD42, RL4
   028FA2  ea002092   JMPA    cc_UC, 0x029220
-
-; ---- function 028FA6   (0 callers)
+028FA6:
   028FA6  e7f89000   MOVB    RL4, #0x90
   028FAA  e4800300   MOVB    [R0+#0x0003], RL4
   028FAE  e148       MOVB    RL4, #4
@@ -22787,8 +23150,7 @@
   029010  3df7       JMPR    cc_NZ, 0x029000
 029012:
   029012  ea002092   JMPA    cc_UC, 0x029220
-
-; ---- function 029016   (0 callers)
+029016:
   029016  e7f89000   MOVB    RL4, #0x90
   02901A  e4800300   MOVB    [R0+#0x0003], RL4
   02901E  e148       MOVB    RL4, #4
@@ -22832,8 +23194,7 @@
   029088  3df7       JMPR    cc_NZ, 0x029078
 02908A:
   02908A  ea002092   JMPA    cc_UC, 0x029220
-
-; ---- function 02908E   (0 callers)
+02908E:
   02908E  e7f89000   MOVB    RL4, #0x90
   029092  e4800300   MOVB    [R0+#0x0003], RL4
   029096  e7f81400   MOVB    RL4, #0x14
@@ -22852,8 +23213,7 @@
   0290BA  2844       SUB     R4, #4
   0290BC  f7f842fd   MOVB    0xFD42, RL4
   0290C0  ea002092   JMPA    cc_UC, 0x029220
-
-; ---- function 0290C4   (0 callers)
+0290C4:
   0290C4  e7f89100   MOVB    RL4, #0x91
   0290C8  e4800300   MOVB    [R0+#0x0003], RL4
   0290CC  e7f81400   MOVB    RL4, #0x14
@@ -22871,8 +23231,7 @@
   0290EE  2844       SUB     R4, #4
   0290F0  f7f842fd   MOVB    0xFD42, RL4
   0290F4  ea002092   JMPA    cc_UC, 0x029220
-
-; ---- function 0290F8   (0 callers)
+0290F8:
   0290F8  e7f89000   MOVB    RL4, #0x90
   0290FC  e4800300   MOVB    [R0+#0x0003], RL4
   029100  e148       MOVB    RL4, #4
@@ -22915,8 +23274,7 @@
   02915C  8de4       JMPR    cc_C, 0x029126
 02915E:
   02915E  0d60       JMPR    cc_UC, 0x029220
-
-; ---- function 029160   (0 callers)
+029160:
   029160  e7f89100   MOVB    RL4, #0x91
   029164  e4800300   MOVB    [R0+#0x0003], RL4
   029168  e7f81400   MOVB    RL4, #0x14
@@ -22952,8 +23310,7 @@
   0291A6  e1e8       MOVB    RL4, #0xE
   0291A8  f7f842fd   MOVB    0xFD42, RL4
   0291AC  0d39       JMPR    cc_UC, 0x029220
-
-; ---- function 0291AE   (0 callers)
+0291AE:
   0291AE  e7f89000   MOVB    RL4, #0x90
   0291B2  e4800300   MOVB    [R0+#0x0003], RL4
   0291B6  e7f81400   MOVB    RL4, #0x14
@@ -22975,8 +23332,7 @@
 0291E4:
   0291E4  f0d4       MOV     R13, R4
   0291E6  0d1c       JMPR    cc_UC, 0x029220
-
-; ---- function 0291E8   (0 callers)
+0291E8:
   0291E8  e7f89000   MOVB    RL4, #0x90
   0291EC  e4800300   MOVB    [R0+#0x0003], RL4
   0291F0  e7f81400   MOVB    RL4, #0x14
@@ -23229,6 +23585,30 @@
 
 ; ---- function 02941C   (0 callers)
   02941C  ea004094   JMPA    cc_UC, 0x029440
+
+; ---- function 029420   (0 callers)
+  029420  ea003e95   JMPA    cc_UC, 0x02953E
+
+; ---- function 029424   (0 callers)
+  029424  ea005694   JMPA    cc_UC, 0x029456
+
+; ---- function 029428   (0 callers)
+  029428  ea003e95   JMPA    cc_UC, 0x02953E
+
+; ---- function 02942C   (0 callers)
+  02942C  ea006a94   JMPA    cc_UC, 0x02946A
+
+; ---- function 029430   (0 callers)
+  029430  ea007e94   JMPA    cc_UC, 0x02947E
+
+; ---- function 029434   (0 callers)
+  029434  ea009294   JMPA    cc_UC, 0x029492
+
+; ---- function 029438   (0 callers)
+  029438  ea00a694   JMPA    cc_UC, 0x0294A6
+
+; ---- function 02943C   (0 callers)
+  02943C  ea00f294   JMPA    cc_UC, 0x0294F2
 029440:
   029440  da02a49d   CALLS   0x02:0x9DA4
   029444  da02a47a   CALLS   0x02:0x7AA4
@@ -23236,16 +23616,14 @@
   02944A  da02d08a   CALLS   0x02:0x8AD0
   02944E  da024496   CALLS   0x02:0x9644
   029452  ea003e95   JMPA    cc_UC, 0x02953E
-
-; ---- function 029456   (0 callers)
+029456:
   029456  da02a49d   CALLS   0x02:0x9DA4
   02945A  da02a47a   CALLS   0x02:0x7AA4
   02945E  e078       MOV     R8, #7
   029460  da02d08a   CALLS   0x02:0x8AD0
   029464  da024496   CALLS   0x02:0x9644
   029468  0d6a       JMPR    cc_UC, 0x02953E
-
-; ---- function 02946A   (0 callers)
+02946A:
   02946A  8a030300   JB      0xFD06.0, 0x029474
 02946E:
   02946E  9a0201f0   JNB     0xFD04.15, 0x029474
@@ -23255,8 +23633,7 @@
   029474  da02e27a   CALLS   0x02:0x7AE2
   029478  da02607c   CALLS   0x02:0x7C60
   02947C  0d60       JMPR    cc_UC, 0x02953E
-
-; ---- function 02947E   (0 callers)
+02947E:
   02947E  8a030300   JB      0xFD06.0, 0x029488
 029482:
   029482  9a0201f0   JNB     0xFD04.15, 0x029488
@@ -23266,8 +23643,7 @@
   029488  da02e27a   CALLS   0x02:0x7AE2
   02948C  da02607c   CALLS   0x02:0x7C60
   029490  0d56       JMPR    cc_UC, 0x02953E
-
-; ---- function 029492   (0 callers)
+029492:
   029492  8a030300   JB      0xFD06.0, 0x02949C
 029496:
   029496  9a0201f0   JNB     0xFD04.15, 0x02949C
@@ -23277,8 +23653,7 @@
   02949C  da02e27a   CALLS   0x02:0x7AE2
   0294A0  da02607c   CALLS   0x02:0x7C60
   0294A4  0d4c       JMPR    cc_UC, 0x02953E
-
-; ---- function 0294A6   (0 callers)
+0294A6:
   0294A6  e00a       MOV     R10, #0
   0294A8  e009       MOV     R9, #0
   0294AA  e008       MOV     R8, #0
@@ -23303,8 +23678,7 @@
   0294E8  c2f8b084   MOVBZ   R8, 0x84B0
   0294EC  da02aa9e   CALLS   0x02:0x9EAA
   0294F0  0d2f       JMPR    cc_UC, 0x029550
-
-; ---- function 0294F2   (0 callers)
+0294F2:
   0294F2  e00a       MOV     R10, #0
   0294F4  e009       MOV     R9, #0
   0294F6  e008       MOV     R8, #0
@@ -27179,7 +27553,7 @@
 02B862:
   02B862  db00       RETS
 
-; ---- function 02B864 rx_peek  (290 callers)
+; ---- function 02B864 rx_peek  (293 callers)
   02B864  f018       MOV     R1, R8
   02B866  e6fa8a08   MOV     R10, #0x88A
   02B86A  e6fb0300   MOV     R11, #3
@@ -27466,7 +27840,7 @@
   02BB16  fcfe       POP     R14
   02BB18  db00       RETS
 
-; ---- function 02BB1A   (37 callers)
+; ---- function 02BB1A   (35 callers)
   02BB1A  ecfd       PUSH    R13
   02BB1C  f0d8       MOV     R13, R8
   02BB1E  f04d       MOV     R4, R13
@@ -27536,7 +27910,7 @@
   02BBD0  fcfd       POP     R13
   02BBD2  db00       RETS
 
-; ---- function 02BBD4   (74 callers)
+; ---- function 02BBD4   (75 callers)
   02BBD4  ecfd       PUSH    R13
   02BBD6  ecfe       PUSH    R14
   02BBD8  ecff       PUSH    R15
@@ -28177,7 +28551,7 @@
   02C25E  fcfd       POP     R13
   02C260  db00       RETS
 
-; ---- function 02C262   (5 callers)
+; ---- function 02C262   (7 callers)
   02C262  db00       RETS
 
 ; ---- function 02C264   (37 callers)
@@ -29263,7 +29637,7 @@
 02CCEA:
   02CCEA  db00       RETS
 
-; ---- function 02CCEC   (104 callers)
+; ---- function 02CCEC   (108 callers)
   02CCEC  ecfd       PUSH    R13
   02CCEE  ecfe       PUSH    R14
   02CCF0  ecff       PUSH    R15
@@ -31313,12 +31687,8 @@
 02DF50:
   02DF50  db00       RETS
 
-; ---- function 02DF52   (0 callers)
-  02DF52  e6f82800   MOV     R8, #0x28
-  02DF56  da021abb   CALLS   0x02:0xBB1A
-  02DF5A  db00       RETS
-
-; ---- function 02DF5C   (0 callers)
+; ---- function 02DF58   (0 callers)
+  02DF58  1abbdb00   BFLDH   SSCEIC, #0, #0xDB
   02DF5C  c2f4e2fc   MOVBZ   R4, 0xFCE2
   02DF60  d7400300   EXTP    #0x003, #1
   02DF64  f4a40a0c   MOVB    RL5, [R4+#0x0C0A]
@@ -31331,12 +31701,8 @@
   02DF72  da021abb   CALLS   0x02:0xBB1A
   02DF76  db00       RETS
 
-; ---- function 02DF78   (0 callers)
-  02DF78  e0a8       MOV     R8, #0xA
-  02DF7A  da021abb   CALLS   0x02:0xBB1A
-  02DF7E  db00       RETS
-
-; ---- function 02DF80   (0 callers)
+; ---- function 02DF7C   (0 callers)
+  02DF7C  1abbdb00   BFLDH   SSCEIC, #0, #0xDB
   02DF80  e178       MOVB    RL4, #7
   02DF82  f7f83986   MOVB    0x8639, RL4
   02DF86  e078       MOV     R8, #7
@@ -35020,14 +35386,12 @@
   0302F6  f484bc0c   MOVB    RL4, [R4+#0x0CBC]
   0302FA  47f82d00   CMPB    RL4, #0x2D
   0302FE  3d07       JMPR    cc_NZ, 0x03030E
-
-; ---- function 030300   (0 callers)
+030300:
   030300  f3f8e2fc   MOVB    RL4, 0xFCE2
   030304  d7400300   EXTP    #0x003, #1
   030308  f7f8c00b   MOVB    0x0BC0, RL4
   03030C  db00       RETS
-
-; ---- function 03030E   (0 callers)
+03030E:
   03030E  e128       MOVB    RL4, #2
   030310  05f8b385   ADDB    0x85B3, RL4
   030314  da03b003   CALLS   0x03:0x03B0
@@ -35067,7 +35431,7 @@
 03036C:
   03036C  db00       RETS
 
-; ---- function 03036E   (0 callers)
+; ---- function 03036E   (2 callers)
   03036E  e148       MOVB    RL4, #4
   030370  f7f843fd   MOVB    0xFD43, RL4
   030374  da027c8e   CALLS   0x02:0x8E7C
@@ -35114,14 +35478,68 @@
   0303DE  da03e600   CALLS   0x03:0x00E6
   0303E2  db00       RETS
 
-; ---- function 03047C   (0 callers)
-  03047C  6e03       BCLR    0xFD06.6
+; ---- function 0303E4   (0 callers)
+  0303E4  2806       SUB     R0, #6
+  0303E6  f060       MOV     R6, R0
+  0303E8  e6f4a885   MOV     R4, #0x85A8
+  0303EC  e065       MOV     R5, #6
+0303EE:
+  0303EE  e864       MOV     [R6], [R4+]
+  0303F0  0862       ADD     R6, #2
+  0303F2  2852       SUB     R5, #2
+  0303F4  3dfc       JMPR    cc_NZ, 0x0303EE
+0303F6:
+  0303F6  f3f8b285   MOVB    RL4, 0x85B2
+  0303FA  2d4b       JMPR    cc_Z, 0x030492
+0303FC:
+  0303FC  d7400300   EXTP    #0x003, #1
+  030400  f3f8c00c   MOVB    RL4, 0x0CC0
+  030404  67f80f00   ANDB    RL4, #0xF
+  030408  c085       MOVBZ   R5, RL4
+  03040A  e0a4       MOV     R4, #0xA
+  03040C  1b54       MULU    R5, R4
+  03040E  f2f50efe   MOV     R5, MDL
+  030412  d7400300   EXTP    #0x003, #1
+  030416  f3f8c20c   MOVB    RL4, 0x0CC2
+  03041A  67f80f00   ANDB    RL4, #0xF
+  03041E  c084       MOVBZ   R4, RL4
+  030420  0045       ADD     R4, R5
+  030422  d7400300   EXTP    #0x003, #1
+  030426  f3fabe0c   MOVB    RL5, 0x0CBE
+  03042A  67fa0f00   ANDB    RL5, #0xF
+  03042E  c0a6       MOVBZ   R6, RL5
+  030430  e6f56400   MOV     R5, #0x64
+  030434  1b65       MULU    R6, R5
+  030436  02f40efe   ADD     R4, MDL
+  03043A  d7400300   EXTP    #0x003, #1
+  03043E  f3fabc0c   MOVB    RL5, 0x0CBC
+  030442  67fa0f00   ANDB    RL5, #0xF
+  030446  c0a6       MOVBZ   R6, RL5
+  030448  e6f5e803   MOV     R5, #0x3E8
+  03044C  1b65       MULU    R6, R5
+  03044E  f054       MOV     R5, R4
+  030450  02f50efe   ADD     R5, MDL
+  030454  f045       MOV     R4, R5
+  030456  66f400ff   AND     R4, #0xFF00
+  03045A  7c84       SHR     R4, #8
+  03045C  e4800400   MOVB    [R0+#0x0004], RL4
+  030460  f045       MOV     R4, R5
+  030462  66f4ff00   AND     R4, #0xFF
+  030466  e4800500   MOVB    [R0+#0x0005], RL4
+  03046A  f060       MOV     R6, R0
+  03046C  f086       MOV     R8, R6
+  03046E  66f8ff3f   AND     R8, #0x3FFF
+  030472  f2f904fe   MOV     R9, DPP2
+  030476  da02eccc   CALLS   0x02:0xCCEC
+  03047A  da036e03   CALLS   0x03:0x036E
   03047E  e0b8       MOV     R8, #0xB
   030480  da038e03   CALLS   0x03:0x038E
   030484  e6f84c36   MOV     R8, #0x364C
   030488  e6f90500   MOV     R9, #5
   03048C  da02eccc   CALLS   0x02:0xCCEC
   030490  0d02       JMPR    cc_UC, 0x030496
+030492:
+  030492  da036e03   CALLS   0x03:0x036E
 030496:
   030496  0806       ADD     R0, #6
   030498  db00       RETS
@@ -35166,8 +35584,6 @@
   0304E4  c2f61c85   MOVBZ   R6, 0x851C
   0304E8  5c26       SHL     R6, #2
   0304EA  e6f40835   MOV     R4, #0x3508
-
-; ---- function 0304EE   (0 callers)
   0304EE  e6f50500   MOV     R5, #5
   0304F2  0046       ADD     R4, R6
   0304F4  dc55       EXTP    R5, #2
@@ -35243,8 +35659,6 @@
   03059E  da02d4bb   CALLS   0x02:0xBBD4
 0305A2:
   0305A2  e168       MOVB    RL4, #6
-
-; ---- function 0305A4   (0 callers)
   0305A4  43f83986   CMPB    RL4, 0x8639
   0305A8  3d03       JMPR    cc_NZ, 0x0305B0
 0305AA:
@@ -35254,7 +35668,46 @@
   0305B0  fcfd       POP     R13
   0305B2  db00       RETS
 
-; ---- function 030604   (0 callers)
+; ---- function 0305B4   (0 callers)
+  0305B4  ecfd       PUSH    R13
+  0305B6  e038       MOV     R8, #3
+  0305B8  da0264b8   CALLS   0x02:0xB864
+  0305BC  47f8ff00   CMPB    RL4, #0xFF
+  0305C0  3d06       JMPR    cc_NZ, 0x0305CE
+0305C2:
+  0305C2  e058       MOV     R8, #5
+  0305C4  da0264b8   CALLS   0x02:0xB864
+  0305C8  f0d4       MOV     R13, R4
+  0305CA  ea001207   JMPA    cc_UC, 0x030712
+0305CE:
+  0305CE  e058       MOV     R8, #5
+  0305D0  da0264b8   CALLS   0x02:0xB864
+  0305D4  f0d4       MOV     R13, R4
+  0305D6  f04d       MOV     R4, R13
+  0305D8  67f84000   ANDB    RL4, #0x40
+  0305DC  2d6a       JMPR    cc_Z, 0x0306B2
+0305DE:
+  0305DE  e118       MOVB    RL4, #1
+  0305E0  63f82485   ANDB    RL4, 0x8524
+  0305E4  2d01       JMPR    cc_Z, 0x0305E8
+0305E6:
+  0305E6  0e05       BCLR    0xFD0A.0
+0305E8:
+  0305E8  e128       MOVB    RL4, #2
+  0305EA  63f82485   ANDB    RL4, 0x8524
+  0305EE  2d01       JMPR    cc_Z, 0x0305F2
+0305F0:
+  0305F0  0f05       BSET    0xFD0A.0
+0305F2:
+  0305F2  e168       MOVB    RL4, #6
+  0305F4  43f81f85   CMPB    RL4, 0x851F
+  0305F8  2d43       JMPR    cc_Z, 0x030680
+0305FA:
+  0305FA  e118       MOVB    RL4, #1
+  0305FC  43f8b285   CMPB    RL4, 0x85B2
+  030600  3d54       JMPR    cc_NZ, 0x0306AA
+030602:
+  030602  e118       MOVB    RL4, #1
   030604  43f82485   CMPB    RL4, 0x8524
   030608  3d05       JMPR    cc_NZ, 0x030614
 03060A:
@@ -35287,8 +35740,6 @@
   030656  c2f61c85   MOVBZ   R6, 0x851C
   03065A  5c26       SHL     R6, #2
   03065C  e6f46c35   MOV     R4, #0x356C
-
-; ---- function 030660   (0 callers)
   030660  e6f50500   MOV     R5, #5
   030664  0046       ADD     R4, R6
   030666  dc55       EXTP    R5, #2
@@ -35300,13 +35751,16 @@
   030678  e118       MOVB    RL4, #1
   03067A  f7f8ae85   MOVB    0x85AE, RL4
   03067E  0d15       JMPR    cc_UC, 0x0306AA
-
-; ---- function 030690   (0 callers)
-  030690  5ed9       BCLR    SSCCON.5
+030680:
+  030680  f3f8b285   MOVB    RL4, 0x85B2
+  030684  3d12       JMPR    cc_NZ, 0x0306AA
+030686:
+  030686  e6fa1400   MOV     R10, #0x14
+  03068A  e0f9       MOV     R9, #0xF
+  03068C  e068       MOV     R8, #6
+  03068E  da035ed9   CALLS   0x03:0xD95E
   030692  e009       MOV     R9, #0
   030694  e6f8d000   MOV     R8, #0xD0
-
-; ---- function 030698   (0 callers)
   030698  da03dad9   CALLS   0x03:0xD9DA
   03069C  e00a       MOV     R10, #0
   03069E  e6f83c36   MOV     R8, #0x363C
@@ -35316,9 +35770,19 @@
   0306AA  e118       MOVB    RL4, #1
   0306AC  f7f8b285   MOVB    0x85B2, RL4
   0306B0  0d30       JMPR    cc_UC, 0x030712
-
-; ---- function 0306C6   (0 callers)
-  0306C6  d4bbe1d8   MOV     R11, [R11+#0xD8E1]
+0306B2:
+  0306B2  0e05       BCLR    0xFD0A.0
+  0306B4  f3f8b285   MOVB    RL4, 0x85B2
+  0306B8  2d28       JMPR    cc_Z, 0x03070A
+0306BA:
+  0306BA  e118       MOVB    RL4, #1
+  0306BC  43f8af85   CMPB    RL4, 0x85AF
+  0306C0  3d03       JMPR    cc_NZ, 0x0306C8
+0306C2:
+  0306C2  e0a8       MOV     R8, #0xA
+  0306C4  da02d4bb   CALLS   0x02:0xBBD4
+0306C8:
+  0306C8  e1d8       MOVB    RL4, #0xD
   0306CA  f7f83986   MOVB    0x8639, RL4
   0306CE  e168       MOVB    RL4, #6
   0306D0  43f81f85   CMPB    RL4, 0x851F
@@ -35507,8 +35971,6 @@
   0308D8  da02d4bb   CALLS   0x02:0xBBD4
 0308DC:
   0308DC  e118       MOVB    RL4, #1
-
-; ---- function 0308DE   (0 callers)
   0308DE  f7f83b86   MOVB    0x863B, RL4
   0308E2  e6fa1000   MOV     R10, #0x10
   0308E6  e6f91000   MOV     R9, #0x10
@@ -35518,12 +35980,12 @@
   0308F2  e6f8c40c   MOV     R8, #0xCC4
   0308F6  e6f90300   MOV     R9, #3
   0308FA  da0378db   CALLS   0x03:0xDB78
-
-; ---- function 0308FE   (0 callers)
   0308FE  db00       RETS
 
-; ---- function 03090A   (0 callers)
-  03090A  2c0d       ROR     R0, R13
+; ---- function 030900   (0 callers)
+  030900  f78eea85   MOVB    0x85EA, ZEROS
+  030904  d7400300   EXTP    #0x003, #1
+  030908  f78e2c0d   MOVB    0x0D2C, ZEROS
   03090C  e108       MOVB    RL4, #0
   03090E  d7400300   EXTP    #0x003, #1
   030912  f7f82d0d   MOVB    0x0D2D, RL4
@@ -35552,8 +36014,6 @@
   03096A  d7400300   EXTP    #0x003, #1
   03096E  f7f8350d   MOVB    0x0D35, RL4
   030972  e7f8c000   MOVB    RL4, #0xC0
-
-; ---- function 030976   (0 callers)
   030976  d7400300   EXTP    #0x003, #1
   03097A  f7f8360d   MOVB    0x0D36, RL4
   03097E  f78ef285   MOVB    0x85F2, ZEROS
@@ -35566,14 +36026,96 @@
   030994  f7f8f385   MOVB    0x85F3, RL4
   030998  db00       RETS
 
-; ---- function 030AAA   (0 callers)
-  030AAA  0200a884   ADD     DPP0, 0x84A8
-
-; ---- function 030AAE   (0 callers)
+; ---- function 03099A   (0 callers)
+  03099A  d7400300   EXTP    #0x003, #1
+  03099E  f78e370d   MOVB    0x0D37, ZEROS
+  0309A2  e108       MOVB    RL4, #0
+  0309A4  d7400300   EXTP    #0x003, #1
+  0309A8  f7f8380d   MOVB    0x0D38, RL4
+  0309AC  e1f8       MOVB    RL4, #0xF
+  0309AE  d7400300   EXTP    #0x003, #1
+  0309B2  f7f8390d   MOVB    0x0D39, RL4
+  0309B6  e7f82f00   MOVB    RL4, #0x2F
+  0309BA  d7400300   EXTP    #0x003, #1
+  0309BE  f7f83a0d   MOVB    0x0D3A, RL4
+  0309C2  e1f8       MOVB    RL4, #0xF
+  0309C4  d7400300   EXTP    #0x003, #1
+  0309C8  f7f83b0d   MOVB    0x0D3B, RL4
+  0309CC  e7f82f00   MOVB    RL4, #0x2F
+  0309D0  d7400300   EXTP    #0x003, #1
+  0309D4  f7f83c0d   MOVB    0x0D3C, RL4
+  0309D8  e7f84f00   MOVB    RL4, #0x4F
+  0309DC  d7400300   EXTP    #0x003, #1
+  0309E0  f7f83d0d   MOVB    0x0D3D, RL4
+  0309E4  e7f86f00   MOVB    RL4, #0x6F
+  0309E8  d7400300   EXTP    #0x003, #1
+  0309EC  f7f83e0d   MOVB    0x0D3E, RL4
+  0309F0  e7f88f00   MOVB    RL4, #0x8F
+  0309F4  d7400300   EXTP    #0x003, #1
+  0309F8  f7f83f0d   MOVB    0x0D3F, RL4
+  0309FC  e7f8af00   MOVB    RL4, #0xAF
+  030A00  d7400300   EXTP    #0x003, #1
+  030A04  f7f8400d   MOVB    0x0D40, RL4
+  030A08  e7f8cf00   MOVB    RL4, #0xCF
+  030A0C  d7400300   EXTP    #0x003, #1
+  030A10  f7f8410d   MOVB    0x0D41, RL4
+  030A14  f78ef285   MOVB    0x85F2, ZEROS
+  030A18  0d08       JMPR    cc_UC, 0x030A2A
+030A1A:
+  030A1A  e6f91400   MOV     R9, #0x14
+  030A1E  c2f8f285   MOVBZ   R8, 0x85F2
+  030A22  da03821e   CALLS   0x03:0x1E82
+  030A26  258ff285   SUBB    0x85F2, ONES
+030A2A:
+  030A2A  c2f4f285   MOVBZ   R4, 0x85F2
+  030A2E  4847       CMP     R4, #7
+  030A30  8df4       JMPR    cc_C, 0x030A1A
+030A32:
+  030A32  e6f91400   MOV     R9, #0x14
+  030A36  e078       MOV     R8, #7
+  030A38  da03fe21   CALLS   0x03:0x21FE
+  030A3C  e6f91400   MOV     R9, #0x14
+  030A40  e088       MOV     R8, #8
+  030A42  da03fe21   CALLS   0x03:0x21FE
+  030A46  f78ef285   MOVB    0x85F2, ZEROS
+  030A4A  da03ac1b   CALLS   0x03:0x1BAC
+  030A4E  da03d611   CALLS   0x03:0x11D6
+  030A52  e6fa1400   MOV     R10, #0x14
+  030A56  e6f91100   MOV     R9, #0x11
+  030A5A  e088       MOV     R8, #8
+  030A5C  da035ed9   CALLS   0x03:0xD95E
+  030A60  c2f4ea85   MOVBZ   R4, 0x85EA
+  030A64  4847       CMP     R4, #7
+  030A66  9d26       JMPR    cc_NC, 0x030AB4
+030A68:
+  030A68  e00a       MOV     R10, #0
+  030A6A  c2f61c85   MOVBZ   R6, 0x851C
+  030A6E  5c66       SHL     R6, #6
+  030A70  e6f4a814   MOV     R4, #0x14A8
+  030A74  e6f50600   MOV     R5, #6
+  030A78  0046       ADD     R4, R6
+  030A7A  dc55       EXTP    R5, #2
+  030A7C  d4940200   MOV     R9, [R4+#0x0002]
+  030A80  a884       MOV     R8, [R4]
+  030A82  da0378db   CALLS   0x03:0xDB78
+  030A86  e6fa1400   MOV     R10, #0x14
+  030A8A  e6f91100   MOV     R9, #0x11
+  030A8E  e088       MOV     R8, #8
+  030A90  da035ed9   CALLS   0x03:0xD95E
+  030A94  e00a       MOV     R10, #0
+  030A96  c2f61c85   MOVBZ   R6, 0x851C
+  030A9A  5c66       SHL     R6, #6
+  030A9C  e6f4e815   MOV     R4, #0x15E8
+  030AA0  e6f50600   MOV     R5, #6
+  030AA4  0046       ADD     R4, R6
+  030AA6  dc55       EXTP    R5, #2
+  030AA8  d4940200   MOV     R9, [R4+#0x0002]
+  030AAC  a884       MOV     R8, [R4]
   030AAE  da0312de   CALLS   0x03:0xDE12
   030AB2  0d25       JMPR    cc_UC, 0x030AFE
-
-; ---- function 030ABA   (0 callers)
+030AB4:
+  030AB4  e00a       MOV     R10, #0
+  030AB6  c2f61c85   MOVBZ   R6, 0x851C
   030ABA  5c66       SHL     R6, #6
   030ABC  e6f4a414   MOV     R4, #0x14A4
   030AC0  e6f50600   MOV     R5, #6
@@ -35645,6 +36187,16 @@
 
 ; ---- function 030B58   (0 callers)
   030B58  ea00740b   JMPA    cc_UC, 0x030B74
+
+; ---- function 030B5E   (0 callers)
+  030B5E  740bea00   OR      0x00EA, STKUN
+  030B62  740bea00   OR      0x00EA, STKUN
+  030B66  ae0b       BCLR    0xFD16.10
+  030B68  ea00ae0b   JMPA    cc_UC, 0x030BAE
+
+; ---- function 030B6E   (0 callers)
+  030B6E  ae0b       BCLR    0xFD16.10
+  030B70  ea00e00b   JMPA    cc_UC, 0x030BE0
 030B74:
   030B74  f2f8e885   MOV     R8, 0x85E8
   030B78  da01c4bf   CALLS   0x01:0xBFC4
@@ -35666,8 +36218,7 @@
   030BA2  f2f904fe   MOV     R9, DPP2
   030BA6  da02eccc   CALLS   0x02:0xCCEC
   030BAA  ea00b60d   JMPA    cc_UC, 0x030DB6
-
-; ---- function 030BAE   (0 callers)
+030BAE:
   030BAE  f2f8e885   MOV     R8, 0x85E8
   030BB2  da01c4bf   CALLS   0x01:0xBFC4
   030BB6  c084       MOVBZ   R4, RL4
@@ -35683,16 +36234,30 @@
   030BD4  f78ef085   MOVB    0x85F0, ZEROS
   030BD8  f78eef85   MOVB    0x85EF, ZEROS
   030BDC  ea00b60d   JMPA    cc_UC, 0x030DB6
-
-; ---- function 030C02   (0 callers)
+030BE0:
+  030BE0  f3f8f085   MOVB    RL4, 0x85F0
+  030BE4  2981       SUBB    RL4, #1
+  030BE6  2d3e       JMPR    cc_Z, 0x030C64
+030BE8:
+  030BE8  2981       SUBB    RL4, #1
+  030BEA  2d6d       JMPR    cc_Z, 0x030CC6
+030BEC:
+  030BEC  2981       SUBB    RL4, #1
+  030BEE  ea201a0d   JMPA    cc_Z, 0x030D1A
+030BF2:
+  030BF2  2981       SUBB    RL4, #1
+  030BF4  ea20780d   JMPA    cc_Z, 0x030D78
+030BF8:
+  030BF8  0984       ADDB    RL4, #4
+  030BFA  ea30aa0d   JMPA    cc_NZ, 0x030DAA
+030BFE:
+  030BFE  f2f8e885   MOV     R8, 0x85E8
   030C02  da01c4bf   CALLS   0x01:0xBFC4
   030C06  c084       MOVBZ   R4, RL4
   030C08  46f41e00   CMP     R4, #0x1E
   030C0C  ea80c40d   JMPA    cc_C, 0x030DC4
 030C10:
   030C10  1e06       BCLR    0xFD0C.1
-
-; ---- function 030C12   (0 callers)
   030C12  e7f89600   MOVB    RL4, #0x96
   030C16  e4800900   MOVB    [R0+#0x0009], RL4
   030C1A  f3f8ef85   MOVB    RL4, 0x85EF
@@ -35717,9 +36282,11 @@
   030C58  258ff085   SUBB    0x85F0, ONES
   030C5C  f78eef85   MOVB    0x85EF, ZEROS
   030C60  ea00aa0d   JMPA    cc_UC, 0x030DAA
-
-; ---- function 030C70   (0 callers)
-  030C70  1e00       BCLR    0xFD00.1
+030C64:
+  030C64  f2f8e885   MOV     R8, 0x85E8
+  030C68  da01c4bf   CALLS   0x01:0xBFC4
+  030C6C  c084       MOVBZ   R4, RL4
+  030C6E  46f41e00   CMP     R4, #0x1E
   030C72  ea80c40d   JMPA    cc_C, 0x030DC4
 030C76:
   030C76  e7f89600   MOVB    RL4, #0x96
@@ -35745,11 +36312,8 @@
 030CBC:
   030CBC  258ff085   SUBB    0x85F0, ONES
   030CC0  f78eef85   MOVB    0x85EF, ZEROS
-
-; ---- function 030CC4   (0 callers)
   030CC4  0d72       JMPR    cc_UC, 0x030DAA
-
-; ---- function 030CC6   (0 callers)
+030CC6:
   030CC6  f2f8e885   MOV     R8, 0x85E8
   030CCA  da01c4bf   CALLS   0x01:0xBFC4
   030CCE  c084       MOVBZ   R4, RL4
@@ -35777,14 +36341,38 @@
   030D10  258ff085   SUBB    0x85F0, ONES
   030D14  f78eef85   MOVB    0x85EF, ZEROS
   030D18  0d48       JMPR    cc_UC, 0x030DAA
-
-; ---- function 030D6E   (0 callers)
-  030D6E  bebf       BCLR    CC3IC.11
+030D1A:
+  030D1A  f2f8e885   MOV     R8, 0x85E8
+  030D1E  da01c4bf   CALLS   0x01:0xBFC4
+  030D22  c084       MOVBZ   R4, RL4
+  030D24  46f40f00   CMP     R4, #0xF
+  030D28  8d4d       JMPR    cc_C, 0x030DC4
+030D2A:
+  030D2A  e7f81600   MOVB    RL4, #0x16
+  030D2E  e4800900   MOVB    [R0+#0x0009], RL4
+  030D32  f3f8ef85   MOVB    RL4, 0x85EF
+  030D36  258fef85   SUBB    0x85EF, ONES
+  030D3A  c084       MOVBZ   R4, RL4
+  030D3C  d7400600   EXTP    #0x006, #1
+  030D40  f484c118   MOVB    RL4, [R4+#0x18C1]
+  030D44  e4800a00   MOVB    [R0+#0x000A], RL4
+  030D48  e066       MOV     R6, #6
+  030D4A  0060       ADD     R6, R0
+  030D4C  f086       MOV     R8, R6
+  030D4E  66f8ff3f   AND     R8, #0x3FFF
+  030D52  f2f904fe   MOV     R9, DPP2
+  030D56  da02eccc   CALLS   0x02:0xCCEC
+  030D5A  c2f4ef85   MOVBZ   R4, 0x85EF
+  030D5E  46f41400   CMP     R4, #0x14
+  030D62  fd23       JMPR    cc_ULE, 0x030DAA
+030D64:
+  030D64  258ff085   SUBB    0x85F0, ONES
+  030D68  f78eef85   MOVB    0x85EF, ZEROS
+  030D6C  da01bebf   CALLS   0x01:0xBFBE
   030D70  c084       MOVBZ   R4, RL4
   030D72  f6f4e885   MOV     0x85E8, R4
   030D76  0d26       JMPR    cc_UC, 0x030DC4
-
-; ---- function 030D78   (0 callers)
+030D78:
   030D78  f2f8e885   MOV     R8, 0x85E8
   030D7C  da01c4bf   CALLS   0x01:0xBFC4
   030D80  c084       MOVBZ   R4, RL4
@@ -36031,8 +36619,6 @@
   030FFC  e6fa1100   MOV     R10, #0x11
   031000  e059       MOV     R9, #5
   031002  e088       MOV     R8, #8
-
-; ---- function 031004   (0 callers)
   031004  da035ed9   CALLS   0x03:0xD95E
   031008  e00a       MOV     R10, #0
   03100A  e6f89617   MOV     R8, #0x1796
@@ -36045,8 +36631,6 @@
   031022  e00b       MOV     R11, #0
   031024  e0ea       MOV     R10, #0xE
   031026  e6f91700   MOV     R9, #0x17
-
-; ---- function 03102A   (0 callers)
   03102A  e6f81600   MOV     R8, #0x16
   03102E  da031ce1   CALLS   0x03:0xE11C
   031032  e6fa1100   MOV     R10, #0x11
@@ -36073,14 +36657,10 @@
   031072  e6f90600   MOV     R9, #6
   031076  da0378db   CALLS   0x03:0xDB78
   03107A  e6fa1100   MOV     R10, #0x11
-
-; ---- function 03107E   (0 callers)
   03107E  e029       MOV     R9, #2
   031080  e098       MOV     R8, #9
   031082  da035ed9   CALLS   0x03:0xD95E
   031086  e00b       MOV     R11, #0
-
-; ---- function 031088   (0 callers)
   031088  e0ea       MOV     R10, #0xE
   03108A  e6f91700   MOV     R9, #0x17
   03108E  e6f81500   MOV     R8, #0x15
@@ -36117,7 +36697,7 @@
   0310E8  da0378db   CALLS   0x03:0xDB78
   0310EC  db00       RETS
 
-; ---- function 0310EE   (4 callers)
+; ---- function 0310EE   (5 callers)
   0310EE  ecfd       PUSH    R13
   0310F0  e00d       MOV     R13, #0
   0310F2  c2fadafc   MOVBZ   R10, 0xFCDA
@@ -36210,7 +36790,7 @@
   0311D0  da03dad9   CALLS   0x03:0xD9DA
   0311D4  db00       RETS
 
-; ---- function 0311D6   (4 callers)
+; ---- function 0311D6   (5 callers)
   0311D6  ecfd       PUSH    R13
   0311D8  ecfe       PUSH    R14
   0311DA  e00d       MOV     R13, #0
@@ -36340,14 +36920,23 @@
   0312E8  fcfd       POP     R13
   0312EA  db00       RETS
 
-; ---- function 031304   (0 callers)
-  031304  5ed9       BCLR    SSCCON.5
+; ---- function 0312EC   (0 callers)
+  0312EC  da03f612   CALLS   0x03:0x12F6
+  0312F0  da031213   CALLS   0x03:0x1312
+  0312F4  db00       RETS
+
+; ---- function 0312F6   (3 callers)
+  0312F6  c2fadcfc   MOVBZ   R10, 0xFCDC
+  0312FA  c2f9ddfc   MOVBZ   R9, 0xFCDD
+  0312FE  2891       SUB     R9, #1
+  031300  e098       MOV     R8, #9
+  031302  da035ed9   CALLS   0x03:0xD95E
   031306  e0d9       MOV     R9, #0xD
   031308  e6f8e000   MOV     R8, #0xE0
   03130C  da0392e5   CALLS   0x03:0xE592
   031310  db00       RETS
 
-; ---- function 031312   (1 callers)
+; ---- function 031312   (2 callers)
   031312  c2fadafc   MOVBZ   R10, 0xFCDA
   031316  c2f9dbfc   MOVBZ   R9, 0xFCDB
   03131A  2891       SUB     R9, #1
@@ -36369,7 +36958,38 @@
   031344  da0392e5   CALLS   0x03:0xE592
   031348  db00       RETS
 
-; ---- function 0313A2   (3 callers)
+; ---- function 03134A   (0 callers)
+  03134A  8a062720   JB      0xFD0C.2, 0x03139C
+03134E:
+  03134E  e01a       MOV     R10, #1
+  031350  e039       MOV     R9, #3
+  031352  e088       MOV     R8, #8
+  031354  da035ed9   CALLS   0x03:0xD95E
+  031358  2f06       BSET    0xFD0C.2
+  03135A  f3f8ea85   MOVB    RL4, 0x85EA
+  03135E  f7f8ec85   MOVB    0x85EC, RL4
+  031362  e118       MOVB    RL4, #1
+  031364  f7f8ea85   MOVB    0x85EA, RL4
+  031368  da03ac1b   CALLS   0x03:0x1BAC
+  03136C  da01bebf   CALLS   0x01:0xBFBE
+  031370  c084       MOVBZ   R4, RL4
+  031372  f6f4e885   MOV     0x85E8, R4
+  031376  e6f81f19   MOV     R8, #0x191F
+  03137A  e6f90600   MOV     R9, #6
+  03137E  da02eccc   CALLS   0x02:0xCCEC
+  031382  da0262c2   CALLS   0x02:0xC262
+  031386  e1b8       MOVB    RL4, #0xB
+  031388  d7400300   EXTP    #0x003, #1
+  03138C  f7f8c20b   MOVB    0x0BC2, RL4
+  031390  da03f612   CALLS   0x03:0x12F6
+  031394  e088       MOV     R8, #8
+  031396  da02d4bb   CALLS   0x02:0xBBD4
+  03139A  db00       RETS
+03139C:
+  03139C  da03a213   CALLS   0x03:0x13A2
+  0313A0  db00       RETS
+
+; ---- function 0313A2   (4 callers)
   0313A2  9a061920   JNB     0xFD0C.2, 0x0313D8
 0313A6:
   0313A6  da03da13   CALLS   0x03:0x13DA
@@ -36729,14 +37349,51 @@
   0316D0  0806       ADD     R0, #6
   0316D2  db00       RETS
 
-; ---- function 031736   (0 callers)
-  031736  0b00       MUL     R0, R0
+; ---- function 0316D4   (0 callers)
+  0316D4  3e06       BCLR    0xFD0C.3
+  0316D6  da03ee10   CALLS   0x03:0x10EE
+  0316DA  c2f6f285   MOVBZ   R6, 0x85F2
+  0316DE  e6f43b0d   MOV     R4, #0xD3B
+  0316E2  e6f50300   MOV     R5, #3
+  0316E6  0046       ADD     R4, R6
+  0316E8  dc45       EXTP    R5, #1
+  0316EA  a9a4       MOVB    RL5, [R4]
+  0316EC  f18a       MOVB    RL4, RL5
+  0316EE  67f81000   ANDB    RL4, #0x10
+  0316F2  3d12       JMPR    cc_NZ, 0x031718
+0316F4:
+  0316F4  67fa0f00   ANDB    RL5, #0xF
+  0316F8  c0a4       MOVBZ   R4, RL5
+  0316FA  0841       ADD     R4, #1
+  0316FC  bc14       ASHR    R4, #1
+  0316FE  e0ba       MOV     R10, #0xB
+  031700  20a4       SUB     R10, R4
+  031702  c2f4f285   MOVBZ   R4, 0x85F2
+  031706  d7400600   EXTP    #0x006, #1
+  03170A  f484aa18   MOVB    RL4, [R4+#0x18AA]
+  03170E  c089       MOVBZ   R9, RL4
+  031710  e088       MOV     R8, #8
+  031712  da035ed9   CALLS   0x03:0xD95E
+  031716  0d1a       JMPR    cc_UC, 0x03174C
+031718:
+  031718  c2f6f285   MOVBZ   R6, 0x85F2
+  03171C  e6f43b0d   MOV     R4, #0xD3B
+  031720  e6f50300   MOV     R5, #3
+  031724  0046       ADD     R4, R6
+  031726  dc45       EXTP    R5, #1
+  031728  a984       MOVB    RL4, [R4]
+  03172A  67f80f00   ANDB    RL4, #0xF
+  03172E  c08a       MOVBZ   R10, RL4
+  031730  08a1       ADD     R10, #1
+  031732  bc1a       ASHR    R10, #1
+  031734  06fa0b00   ADD     R10, #0xB
   031738  c2f4f285   MOVBZ   R4, 0x85F2
   03173C  d7400600   EXTP    #0x006, #1
   031740  f484aa18   MOVB    RL4, [R4+#0x18AA]
   031744  c089       MOVBZ   R9, RL4
   031746  e088       MOV     R8, #8
   031748  da035ed9   CALLS   0x03:0xD95E
+03174C:
   03174C  e019       MOV     R9, #1
   03174E  e6f86600   MOV     R8, #0x66
   031752  da03dad9   CALLS   0x03:0xD9DA
@@ -36826,9 +37483,22 @@
   03183C  da03dad9   CALLS   0x03:0xD9DA
   031840  db00       RETS
 
-; ---- function 03185C   (0 callers)
-  03185C  320de6f5   SUBC    ADDRSEL2, 0xF5E6
-  031860  03000047   ADDB    DPP0, 0x4700
+; ---- function 031842   (0 callers)
+  031842  ecfd       PUSH    R13
+  031844  2806       SUB     R0, #6
+  031846  f060       MOV     R6, R0
+  031848  e6f4c085   MOV     R4, #0x85C0
+  03184C  e065       MOV     R5, #6
+03184E:
+  03184E  e864       MOV     [R6], [R4+]
+  031850  0862       ADD     R6, #2
+  031852  2852       SUB     R5, #2
+  031854  3dfc       JMPR    cc_NZ, 0x03184E
+031856:
+  031856  c2f7f285   MOVBZ   R7, 0x85F2
+  03185A  e6f4320d   MOV     R4, #0xD32
+  03185E  e6f50300   MOV     R5, #3
+  031862  0047       ADD     R4, R7
   031864  dc45       EXTP    R5, #1
   031866  a984       MOVB    RL4, [R4]
   031868  67f80f00   ANDB    RL4, #0xF
@@ -37089,7 +37759,92 @@
   031B0A  da031213   CALLS   0x03:0x1312
   031B0E  db00       RETS
 
-; ---- function 031BAC   (5 callers)
+; ---- function 031B10   (0 callers)
+  031B10  2806       SUB     R0, #6
+  031B12  f060       MOV     R6, R0
+  031B14  e6f4d885   MOV     R4, #0x85D8
+  031B18  e055       MOV     R5, #5
+031B1A:
+  031B1A  e964       MOVB    [R6], [R4+]
+  031B1C  0861       ADD     R6, #1
+  031B1E  2851       SUB     R5, #1
+  031B20  3dfc       JMPR    cc_NZ, 0x031B1A
+031B22:
+  031B22  f3fae2fc   MOVB    RL5, 0xFCE2
+  031B26  f18a       MOVB    RL4, RL5
+  031B28  4987       CMPB    RL4, #7
+  031B2A  9d26       JMPR    cc_NC, 0x031B78
+031B2C:
+  031B2C  c084       MOVBZ   R4, RL4
+  031B2E  5c14       SHL     R4, #1
+  031B30  06f4361b   ADD     R4, #0x1B36
+  031B34  9c04       JMPI    cc_UC, [R4]
+
+; ---- function 031B36   (0 callers)
+  031B36  0d15       JMPR    cc_UC, 0x031B62
+
+; ---- function 031B38   (0 callers)
+  031B38  0d05       JMPR    cc_UC, 0x031B44
+
+; ---- function 031B3A   (0 callers)
+  031B3A  0d0f       JMPR    cc_UC, 0x031B5A
+
+; ---- function 031B3C   (0 callers)
+  031B3C  0d0a       JMPR    cc_UC, 0x031B52
+
+; ---- function 031B3E   (0 callers)
+  031B3E  0d06       JMPR    cc_UC, 0x031B4C
+
+; ---- function 031B40   (0 callers)
+  031B40  0d05       JMPR    cc_UC, 0x031B4C
+
+; ---- function 031B42   (0 callers)
+  031B42  0d04       JMPR    cc_UC, 0x031B4C
+031B44:
+  031B44  e118       MOVB    RL4, #1
+  031B46  f7f8ea85   MOVB    0x85EA, RL4
+  031B4A  0d16       JMPR    cc_UC, 0x031B78
+031B4C:
+  031B4C  f7faea85   MOVB    0x85EA, RL5
+  031B50  0d13       JMPR    cc_UC, 0x031B78
+031B52:
+  031B52  e138       MOVB    RL4, #3
+  031B54  f7f8ea85   MOVB    0x85EA, RL4
+  031B58  0d0f       JMPR    cc_UC, 0x031B78
+031B5A:
+  031B5A  e128       MOVB    RL4, #2
+  031B5C  f7f8ea85   MOVB    0x85EA, RL4
+  031B60  0d0b       JMPR    cc_UC, 0x031B78
+031B62:
+  031B62  da0262c2   CALLS   0x02:0xC262
+  031B66  e1b8       MOVB    RL4, #0xB
+  031B68  d7400300   EXTP    #0x003, #1
+  031B6C  f7f8c20b   MOVB    0x0BC2, RL4
+  031B70  e088       MOV     R8, #8
+  031B72  da02d4bb   CALLS   0x02:0xBBD4
+  031B76  0d18       JMPR    cc_UC, 0x031BA8
+031B78:
+  031B78  e035       MOV     R5, #3
+  031B7A  0050       ADD     R5, R0
+  031B7C  a985       MOVB    RL4, [R5]
+  031B7E  03f8ea85   ADDB    RL4, 0x85EA
+  031B82  b985       MOVB    [R5], RL4
+  031B84  f060       MOV     R6, R0
+  031B86  f086       MOV     R8, R6
+  031B88  66f8ff3f   AND     R8, #0x3FFF
+  031B8C  f2f904fe   MOV     R9, DPP2
+  031B90  da02eccc   CALLS   0x02:0xCCEC
+  031B94  da03f612   CALLS   0x03:0x12F6
+  031B98  e1b8       MOVB    RL4, #0xB
+  031B9A  d7400300   EXTP    #0x003, #1
+  031B9E  f7f8c20b   MOVB    0x0BC2, RL4
+  031BA2  e088       MOV     R8, #8
+  031BA4  da02d4bb   CALLS   0x02:0xBBD4
+031BA8:
+  031BA8  0806       ADD     R0, #6
+  031BAA  db00       RETS
+
+; ---- function 031BAC   (7 callers)
   031BAC  ecfd       PUSH    R13
   031BAE  ecfe       PUSH    R14
   031BB0  ecff       PUSH    R15
@@ -37347,7 +38102,7 @@
   031E7E  fcfd       POP     R13
   031E80  db00       RETS
 
-; ---- function 031E82   (4 callers)
+; ---- function 031E82   (5 callers)
   031E82  ecfd       PUSH    R13
   031E84  ecfe       PUSH    R14
   031E86  ecff       PUSH    R15
@@ -37700,7 +38455,7 @@
   0321FA  fcfd       POP     R13
   0321FC  db00       RETS
 
-; ---- function 0321FE   (6 callers)
+; ---- function 0321FE   (8 callers)
   0321FE  ecfd       PUSH    R13
   032200  ecfe       PUSH    R14
   032202  f0e9       MOV     R14, R9
@@ -39979,12 +40734,8 @@
   03389C  fcfd       POP     R13
   03389E  db00       RETS
 
-; ---- function 0338A0   (0 callers)
-  0338A0  e0c8       MOV     R8, #0xC
-  0338A2  da02d4bb   CALLS   0x02:0xBBD4
-  0338A6  db00       RETS
-
-; ---- function 0338A8   (0 callers)
+; ---- function 0338A4   (0 callers)
+  0338A4  d4bbdb00   MOV     R11, [R11+#0x00DB]
   0338A8  e0a8       MOV     R8, #0xA
   0338AA  da02d4bb   CALLS   0x02:0xBBD4
   0338AE  db00       RETS
@@ -40906,10 +41657,9 @@
   0342A8  da031ce1   CALLS   0x03:0xE11C
   0342AC  db00       RETS
 
-; ---- function 0342AE   (0 callers)
-  0342AE  e6f81300   MOV     R8, #0x13
-  0342B2  da02d4bb   CALLS   0x02:0xBBD4
-  0342B6  db00       RETS
+; ---- function 0342B0   (0 callers)
+  0342B0  1300da02   ADDCB   DPP0, 0x02DA
+  0342B4  d4bbdb00   MOV     R11, [R11+#0x00DB]
 
 ; ---- function 0342B8   (2 callers)
   0342B8  ecfe       PUSH    R14
@@ -43667,9 +44417,12 @@
   037AF4  d7500600   EXTP    #0x006, #2
   037AF8  f2f9ee1a   MOV     R9, 0x1AEE
   037AFC  f2f8ec1a   MOV     R8, 0x1AEC
+
+; ---- function 037B00   (0 callers)
   037B00  da0378db   CALLS   0x03:0xDB78
   037B04  0d25       JMPR    cc_UC, 0x037B50
-037B06:
+
+; ---- function 037B06   (0 callers)
   037B06  d7400600   EXTP    #0x006, #1
   037B0A  f3f80b21   MOVB    RL4, 0x210B
   037B0E  c08a       MOVBZ   R10, RL4
@@ -44763,6 +45516,44 @@
   0385DE  5c14       SHL     R4, #1
   0385E0  06f4e685   ADD     R4, #0x85E6
   0385E4  9c04       JMPI    cc_UC, [R4]
+
+; ---- function 0385E6   (0 callers)
+  0385E6  0d27       JMPR    cc_UC, 0x038636
+
+; ---- function 0385E8   (0 callers)
+  0385E8  0d26       JMPR    cc_UC, 0x038636
+
+; ---- function 0385EA   (0 callers)
+  0385EA  0d05       JMPR    cc_UC, 0x0385F6
+
+; ---- function 0385EC   (0 callers)
+  0385EC  0d24       JMPR    cc_UC, 0x038636
+
+; ---- function 0385EE   (0 callers)
+  0385EE  0d23       JMPR    cc_UC, 0x038636
+
+; ---- function 0385F0   (0 callers)
+  0385F0  0d22       JMPR    cc_UC, 0x038636
+
+; ---- function 0385F2   (0 callers)
+  0385F2  0d08       JMPR    cc_UC, 0x038604
+
+; ---- function 0385F4   (0 callers)
+  0385F4  0d0b       JMPR    cc_UC, 0x03860C
+0385F6:
+  0385F6  f4800200   MOVB    RL4, [R0+#0x0002]
+  0385FA  c084       MOVBZ   R4, RL4
+  0385FC  5c14       SHL     R4, #1
+  0385FE  f7f83686   MOVB    0x8636, RL4
+  038602  0d19       JMPR    cc_UC, 0x038636
+038604:
+  038604  e118       MOVB    RL4, #1
+  038606  e4800600   MOVB    [R0+#0x0006], RL4
+  03860A  0d15       JMPR    cc_UC, 0x038636
+03860C:
+  03860C  e108       MOVB    RL4, #0
+  03860E  e4800600   MOVB    [R0+#0x0006], RL4
+  038612  0d11       JMPR    cc_UC, 0x038636
 038614:
   038614  f4800600   MOVB    RL4, [R0+#0x0006]
   038618  3d0e       JMPR    cc_NZ, 0x038636
@@ -45975,6 +46766,65 @@
   0391B0  5c14       SHL     R4, #1
   0391B2  06f4b891   ADD     R4, #0x91B8
   0391B6  9c04       JMPI    cc_UC, [R4]
+
+; ---- function 0391B8   (0 callers)
+  0391B8  0d09       JMPR    cc_UC, 0x0391CC
+
+; ---- function 0391BA   (0 callers)
+  0391BA  0d0c       JMPR    cc_UC, 0x0391D4
+
+; ---- function 0391BC   (0 callers)
+  0391BC  0d1e       JMPR    cc_UC, 0x0391FA
+
+; ---- function 0391BE   (0 callers)
+  0391BE  0d0e       JMPR    cc_UC, 0x0391DC
+
+; ---- function 0391C0   (0 callers)
+  0391C0  0d0f       JMPR    cc_UC, 0x0391E0
+
+; ---- function 0391C2   (0 callers)
+  0391C2  0d10       JMPR    cc_UC, 0x0391E4
+
+; ---- function 0391C4   (0 callers)
+  0391C4  0d11       JMPR    cc_UC, 0x0391E8
+
+; ---- function 0391C6   (0 callers)
+  0391C6  0d12       JMPR    cc_UC, 0x0391EC
+
+; ---- function 0391C8   (0 callers)
+  0391C8  0d13       JMPR    cc_UC, 0x0391F0
+
+; ---- function 0391CA   (0 callers)
+  0391CA  0d16       JMPR    cc_UC, 0x0391F8
+0391CC:
+  0391CC  e148       MOVB    RL4, #4
+  0391CE  e4800400   MOVB    [R0+#0x0004], RL4
+  0391D2  0d13       JMPR    cc_UC, 0x0391FA
+0391D4:
+  0391D4  e128       MOVB    RL4, #2
+  0391D6  e4800400   MOVB    [R0+#0x0004], RL4
+  0391DA  0d0f       JMPR    cc_UC, 0x0391FA
+0391DC:
+  0391DC  e02d       MOV     R13, #2
+  0391DE  0d0d       JMPR    cc_UC, 0x0391FA
+0391E0:
+  0391E0  e04d       MOV     R13, #4
+  0391E2  0d0b       JMPR    cc_UC, 0x0391FA
+0391E4:
+  0391E4  e05d       MOV     R13, #5
+  0391E6  0d09       JMPR    cc_UC, 0x0391FA
+0391E8:
+  0391E8  e01d       MOV     R13, #1
+  0391EA  0d07       JMPR    cc_UC, 0x0391FA
+0391EC:
+  0391EC  e03d       MOV     R13, #3
+  0391EE  0d05       JMPR    cc_UC, 0x0391FA
+0391F0:
+  0391F0  e138       MOVB    RL4, #3
+  0391F2  e4800400   MOVB    [R0+#0x0004], RL4
+  0391F6  0d01       JMPR    cc_UC, 0x0391FA
+0391F8:
+  0391F8  e06d       MOV     R13, #6
 0391FA:
   0391FA  f4800400   MOVB    RL4, [R0+#0x0004]
   0391FE  c086       MOVBZ   R6, RL4
@@ -46022,6 +46872,80 @@
   039272  5c14       SHL     R4, #1
   039274  06f47a92   ADD     R4, #0x927A
   039278  9c04       JMPI    cc_UC, [R4]
+
+; ---- function 03927A   (0 callers)
+  03927A  0d0b       JMPR    cc_UC, 0x039292
+
+; ---- function 03927C   (0 callers)
+  03927C  0d0e       JMPR    cc_UC, 0x03929A
+
+; ---- function 03927E   (0 callers)
+  03927E  0d11       JMPR    cc_UC, 0x0392A2
+
+; ---- function 039280   (0 callers)
+  039280  0d14       JMPR    cc_UC, 0x0392AA
+
+; ---- function 039282   (0 callers)
+  039282  0d28       JMPR    cc_UC, 0x0392D4
+
+; ---- function 039284   (0 callers)
+  039284  0d16       JMPR    cc_UC, 0x0392B2
+
+; ---- function 039286   (0 callers)
+  039286  0d17       JMPR    cc_UC, 0x0392B6
+
+; ---- function 039288   (0 callers)
+  039288  0d18       JMPR    cc_UC, 0x0392BA
+
+; ---- function 03928A   (0 callers)
+  03928A  0d19       JMPR    cc_UC, 0x0392BE
+
+; ---- function 03928C   (0 callers)
+  03928C  0d1a       JMPR    cc_UC, 0x0392C2
+
+; ---- function 03928E   (0 callers)
+  03928E  0d1d       JMPR    cc_UC, 0x0392CA
+
+; ---- function 039290   (0 callers)
+  039290  0d1e       JMPR    cc_UC, 0x0392CE
+039292:
+  039292  e148       MOVB    RL4, #4
+  039294  e4800400   MOVB    [R0+#0x0004], RL4
+  039298  0d1d       JMPR    cc_UC, 0x0392D4
+03929A:
+  03929A  e128       MOVB    RL4, #2
+  03929C  e4800400   MOVB    [R0+#0x0004], RL4
+  0392A0  0d19       JMPR    cc_UC, 0x0392D4
+0392A2:
+  0392A2  e118       MOVB    RL4, #1
+  0392A4  e4800400   MOVB    [R0+#0x0004], RL4
+  0392A8  0d15       JMPR    cc_UC, 0x0392D4
+0392AA:
+  0392AA  e138       MOVB    RL4, #3
+  0392AC  e4800400   MOVB    [R0+#0x0004], RL4
+  0392B0  0d11       JMPR    cc_UC, 0x0392D4
+0392B2:
+  0392B2  e01d       MOV     R13, #1
+  0392B4  0d0f       JMPR    cc_UC, 0x0392D4
+0392B6:
+  0392B6  e02d       MOV     R13, #2
+  0392B8  0d0d       JMPR    cc_UC, 0x0392D4
+0392BA:
+  0392BA  e03d       MOV     R13, #3
+  0392BC  0d0b       JMPR    cc_UC, 0x0392D4
+0392BE:
+  0392BE  e04d       MOV     R13, #4
+  0392C0  0d09       JMPR    cc_UC, 0x0392D4
+0392C2:
+  0392C2  e168       MOVB    RL4, #6
+  0392C4  e4800400   MOVB    [R0+#0x0004], RL4
+  0392C8  0d05       JMPR    cc_UC, 0x0392D4
+0392CA:
+  0392CA  e06d       MOV     R13, #6
+  0392CC  0d03       JMPR    cc_UC, 0x0392D4
+0392CE:
+  0392CE  e158       MOVB    RL4, #5
+  0392D0  e4800400   MOVB    [R0+#0x0004], RL4
 0392D4:
   0392D4  f4800400   MOVB    RL4, [R0+#0x0004]
   0392D8  c086       MOVBZ   R6, RL4
@@ -47740,6 +48664,25 @@
 
 ; ---- function 03A3FC   (0 callers)
   03A3FC  ea00aca4   JMPA    cc_UC, 0x03A4AC
+
+; ---- function 03A400   (0 callers)
+  03A400  ea00aca4   JMPA    cc_UC, 0x03A4AC
+
+; ---- function 03A404   (0 callers)
+  03A404  ea00aca4   JMPA    cc_UC, 0x03A4AC
+
+; ---- function 03A40A   (0 callers)
+  03A40A  aca4       ASHR    R10, R4
+  03A40C  ea0024a5   JMPA    cc_UC, 0x03A524
+
+; ---- function 03A410   (0 callers)
+  03A410  ea004ca6   JMPA    cc_UC, 0x03A64C
+
+; ---- function 03A41C   (0 callers)
+  03A41C  ea00f4a6   JMPA    cc_UC, 0x03A6F4
+
+; ---- function 03A420   (0 callers)
+  03A420  ea007ca7   JMPA    cc_UC, 0x03A77C
 03A424:
   03A424  f04e       MOV     R4, R14
   03A426  4986       CMPB    RL4, #6
@@ -47849,8 +48792,7 @@
   03A51E  eae004a8   JMPA    cc_UGT, 0x03A804
 03A522:
   03A522  0de6       JMPR    cc_UC, 0x03A4F0
-
-; ---- function 03A524   (0 callers)
+03A524:
   03A524  f04e       MOV     R4, R14
   03A526  c084       MOVBZ   R4, RL4
   03A528  46f40b00   CMP     R4, #0xB
@@ -47970,8 +48912,7 @@
   03A646  eae004a8   JMPA    cc_UGT, 0x03A804
 03A64A:
   03A64A  0de7       JMPR    cc_UC, 0x03A61A
-
-; ---- function 03A64C   (0 callers)
+03A64C:
   03A64C  f04e       MOV     R4, R14
   03A64E  c084       MOVBZ   R4, RL4
   03A650  46f41a00   CMP     R4, #0x1A
@@ -48053,8 +48994,7 @@
   03A6EE  2ddb       JMPR    cc_Z, 0x03A6A6
 03A6F0:
   03A6F0  ea0004a8   JMPA    cc_UC, 0x03A804
-
-; ---- function 03A6F4   (0 callers)
+03A6F4:
   03A6F4  f04e       MOV     R4, R14
   03A6F6  c084       MOVBZ   R4, RL4
   03A6F8  46f41c00   CMP     R4, #0x1C
@@ -48115,8 +49055,7 @@
   03A772  e6f90300   MOV     R9, #3
   03A776  da0378db   CALLS   0x03:0xDB78
   03A77A  0d5f       JMPR    cc_UC, 0x03A83A
-
-; ---- function 03A77C   (0 callers)
+03A77C:
   03A77C  f04e       MOV     R4, R14
   03A77E  c084       MOVBZ   R4, RL4
   03A780  46f40e00   CMP     R4, #0xE
@@ -48932,12 +49871,8 @@
   03AFF2  fcfd       POP     R13
   03AFF4  db00       RETS
 
-; ---- function 03AFF6   (0 callers)
-  03AFF6  da0358b0   CALLS   0x03:0xB058
-  03AFFA  da03c2c3   CALLS   0x03:0xC3C2
-  03AFFE  db00       RETS
-
-; ---- function 03B000   (0 callers)
+; ---- function 03AFFC   (0 callers)
+  03AFFC  c2c3db00   MOVBZ   CC7IC, 0x00DB
   03B000  e7f84200   MOVB    RL4, #0x42
   03B004  d7400300   EXTP    #0x003, #1
   03B008  f7f8dd17   MOVB    0x17DD, RL4
@@ -48968,7 +49903,7 @@
   03B052  da03f0b0   CALLS   0x03:0xB0F0
   03B056  db00       RETS
 
-; ---- function 03B058   (5 callers)
+; ---- function 03B058   (4 callers)
   03B058  c2fadcbc   MOVBZ   R10, 0xBCDC
   03B05C  c2f9ddbc   MOVBZ   R9, 0xBCDD
   03B060  c2f81f85   MOVBZ   R8, 0x851F
@@ -50849,7 +51784,7 @@
   03C3BC  da031ce1   CALLS   0x03:0xE11C
   03C3C0  db00       RETS
 
-; ---- function 03C3C2   (3 callers)
+; ---- function 03C3C2   (2 callers)
   03C3C2  e6fa1400   MOV     R10, #0x14
   03C3C6  e019       MOV     R9, #1
   03C3C8  e6f81700   MOV     R8, #0x17
@@ -50894,6 +51829,68 @@
   03C434  5c14       SHL     R4, #1
   03C436  06f43cc4   ADD     R4, #0xC43C
   03C43A  9c04       JMPI    cc_UC, [R4]
+
+; ---- function 03C43C   (0 callers)
+  03C43C  0d06       JMPR    cc_UC, 0x03C44A
+
+; ---- function 03C43E   (0 callers)
+  03C43E  0d15       JMPR    cc_UC, 0x03C46A
+
+; ---- function 03C440   (0 callers)
+  03C440  0d24       JMPR    cc_UC, 0x03C48A
+
+; ---- function 03C442   (0 callers)
+  03C442  0d33       JMPR    cc_UC, 0x03C4AA
+
+; ---- function 03C444   (0 callers)
+  03C444  0d0a       JMPR    cc_UC, 0x03C45A
+
+; ---- function 03C446   (0 callers)
+  03C446  0d19       JMPR    cc_UC, 0x03C47A
+
+; ---- function 03C448   (0 callers)
+  03C448  0d28       JMPR    cc_UC, 0x03C49A
+03C44A:
+  03C44A  e7fadf00   MOVB    RL5, #0xDF
+  03C44E  c0c4       MOVBZ   R4, RL6
+  03C450  d7400300   EXTP    #0x003, #1
+  03C454  e4a49211   MOVB    [R4+#0x1192], RL5
+  03C458  0d2f       JMPR    cc_UC, 0x03C4B8
+03C45A:
+  03C45A  e7fae400   MOVB    RL5, #0xE4
+  03C45E  c0c4       MOVBZ   R4, RL6
+  03C460  d7400300   EXTP    #0x003, #1
+  03C464  e4a49211   MOVB    [R4+#0x1192], RL5
+  03C468  0d27       JMPR    cc_UC, 0x03C4B8
+03C46A:
+  03C46A  e7fac400   MOVB    RL5, #0xC4
+  03C46E  c0c4       MOVBZ   R4, RL6
+  03C470  d7400300   EXTP    #0x003, #1
+  03C474  e4a49211   MOVB    [R4+#0x1192], RL5
+  03C478  0d1f       JMPR    cc_UC, 0x03C4B8
+03C47A:
+  03C47A  e7faf600   MOVB    RL5, #0xF6
+  03C47E  c0c4       MOVBZ   R4, RL6
+  03C480  d7400300   EXTP    #0x003, #1
+  03C484  e4a49211   MOVB    [R4+#0x1192], RL5
+  03C488  0d17       JMPR    cc_UC, 0x03C4B8
+03C48A:
+  03C48A  e7fad600   MOVB    RL5, #0xD6
+  03C48E  c0c4       MOVBZ   R4, RL6
+  03C490  d7400300   EXTP    #0x003, #1
+  03C494  e4a49211   MOVB    [R4+#0x1192], RL5
+  03C498  0d0f       JMPR    cc_UC, 0x03C4B8
+03C49A:
+  03C49A  e7fafc00   MOVB    RL5, #0xFC
+  03C49E  c0c4       MOVBZ   R4, RL6
+  03C4A0  d7400300   EXTP    #0x003, #1
+  03C4A4  e4a49211   MOVB    [R4+#0x1192], RL5
+  03C4A8  0d07       JMPR    cc_UC, 0x03C4B8
+03C4AA:
+  03C4AA  e7fadc00   MOVB    RL5, #0xDC
+  03C4AE  c0c4       MOVBZ   R4, RL6
+  03C4B0  d7400300   EXTP    #0x003, #1
+  03C4B4  e4a49211   MOVB    [R4+#0x1192], RL5
 03C4B8:
   03C4B8  09c1       ADDB    RL6, #1
 03C4BA:
@@ -51011,7 +52008,7 @@
 03C5D4:
   03C5D4  db00       RETS
 
-; ---- function 03C5D6   (8 callers)
+; ---- function 03C5D6   (7 callers)
   03C5D6  ecfd       PUSH    R13
   03C5D8  ecfe       PUSH    R14
   03C5DA  f0e8       MOV     R14, R8
@@ -51115,12 +52112,8 @@
   03C6FE  da0302b7   CALLS   0x03:0xB702
   03C702  db00       RETS
 
-; ---- function 03C704   (0 callers)
-  03C704  c2f88f86   MOVBZ   R8, 0x868F
-  03C708  da03d6c5   CALLS   0x03:0xC5D6
-  03C70C  db00       RETS
-
-; ---- function 03C70E   (0 callers)
+; ---- function 03C70A   (0 callers)
+  03C70A  d6c5db00   SCXT    CC9IC, 0x00DB
   03C70E  e6faf409   MOV     R10, #0x9F4
   03C712  e6fb0700   MOV     R11, #7
   03C716  e6f8ba11   MOV     R8, #0x11BA
@@ -52431,6 +53424,21 @@
 
 ; ---- function 03D444   (0 callers)
   03D444  ea0044d5   JMPA    cc_UC, 0x03D544
+
+; ---- function 03D448   (0 callers)
+  03D448  ea0044d5   JMPA    cc_UC, 0x03D544
+
+; ---- function 03D44C   (0 callers)
+  03D44C  ea0044d5   JMPA    cc_UC, 0x03D544
+
+; ---- function 03D450   (0 callers)
+  03D450  ea0044d5   JMPA    cc_UC, 0x03D544
+
+; ---- function 03D454   (0 callers)
+  03D454  ea0044d5   JMPA    cc_UC, 0x03D544
+
+; ---- function 03D458   (0 callers)
+  03D458  ea0044d5   JMPA    cc_UC, 0x03D544
 03D45C:
   03D45C  f4800200   MOVB    RL4, [R0+#0x0002]
   03D460  67f82000   ANDB    RL4, #0x20
@@ -52956,7 +53964,7 @@
 ; ---- function 03D95C   (0 callers)
   03D95C  db00       RETS
 
-; ---- function 03D95E osd_cell_addr  (511 callers)
+; ---- function 03D95E osd_cell_addr  (517 callers)
   03D95E  f048       MOV     R4, R8
   03D960  f7f845bd   MOVB    0xBD45, RL4
   03D964  f048       MOV     R4, R8
@@ -53130,7 +54138,7 @@
   03DB74  0802       ADD     R0, #2
   03DB76  db00       RETS
 
-; ---- function 03DB78 i2cB_write_long  (229 callers)
+; ---- function 03DB78 i2cB_write_long  (230 callers)
   03DB78  ecfd       PUSH    R13
   03DB7A  ecfe       PUSH    R14
   03DB7C  ecff       PUSH    R15
@@ -55409,12 +56417,8 @@
   03F422  fcfd       POP     R13
   03F424  db00       RETS
 
-; ---- function 03F426   (0 callers)
-  03F426  e6f81e00   MOV     R8, #0x1E
-  03F42A  da02d4bb   CALLS   0x02:0xBBD4
-  03F42E  db00       RETS
-
-; ---- function 03F430   (0 callers)
+; ---- function 03F42C   (0 callers)
+  03F42C  d4bbdb00   MOV     R11, [R11+#0x00DB]
   03F430  2806       SUB     R0, #6
   03F432  f060       MOV     R6, R0
   03F434  e6f4bc86   MOV     R4, #0x86BC

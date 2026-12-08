@@ -20,12 +20,12 @@ Image windows: `0x000000-0x00C4FF` = file 0, `0x00C500-0x00DFFF` = file 0x600 (t
 
 | File | Contents |
 |---|---|
-| `full.asm` | Complete listing: 47,563 instructions, 992 functions, 138,930 bytes decoded (53 % of the image, 62 % of the non-blank bytes). Named functions have a name on the header line. Use this one. |
+| `full.asm` | Complete listing: 48,262 instructions, 1,080 functions, 140,944 bytes decoded (54 % of the image, 63 % of the non-blank bytes). Named functions have a name on the header line. Use this one. |
 | `handlers.md` | Generated profile of every named function: callees, ports, RAM variables, constants compared, text referenced. |
 | `functions.txt` | One line per function: address, instruction count, bytes, caller count, origin (section 7), name. |
 | `tables.txt` | 261 far-pointer table slots found by neighbour extension. |
 | `regions.txt` | 256-byte-block classification: code / data / text / blank. |
-| `gaps.txt` | Every undecoded non-blank run of 32+ bytes (28 runs, 83.8 KB), with a rough class. |
+| `gaps.txt` | Every undecoded non-blank run of 32+ bytes (7 runs, 81.9 KB), with a rough class. |
 | `strings.txt` | All printable runs of 5+ characters, with file offsets. |
 | `sfr_usage.txt` | Instruction counts per special-function register. |
 | `dump-1.rd.asm`, `dump-1.rd2.asm` | Earlier, smaller runs. Superseded by `full.asm`. |
@@ -78,7 +78,7 @@ Entry is 0xC600 (flash 0x700). It is an I-Bus-framed flash programmer. Everythin
 |---|---|
 | `06 02 aa aa aa ..` | **Read flash.** A 32-bit address is built from the next bytes (the first shifted left 15, the next left 7, XORed with the low byte). The reply carries `LEN` bytes read from there (loop at 0xCCB2). |
 | `07 02 aa.. dd..` | **Write flash.** Same address format, then data words. A word is programmed with 0xCF32 (`loader_flash_program`, address in R9:R8, data in R10) and checked; up to 10 retries (`[R0+4]`). Addresses 0xC000-0xFFFF are skipped; **0x0000-0x3FFF (the boot sector) is skipped unless the flag `[R0+0x108]` is set**. |
-| `11 xx` | **Ping:** replies with the OK word 0x4500. |
+| `11 xx` | **Ping:** replies with the OK frame (`A0 00`). |
 | `1C F0` / `1C F1` | **Checksum** (0xD1A2): a 16-bit sum of bytes. `F1` covers the boot sector 0x0000-0x3FFF; `F0` covers 0x4000 to the end of the flash, and for the SRAM-shadowed window 0xC000-0xDFFF it adds 0xFF per byte instead of reading (guess for the exact window handling). The 16-bit result goes into a 5-byte reply (`ED 05 3F A0 hi lo`). |
 | `1C F2` | **Erase the application:** `loader_flash_erase(0)` sends the Am29F200 sector erase (`AA` to 0x2AAA, `55` to 0x1555, `80`, `AA`, `55`, `30`) to sectors at 0x4000, 0x6000, 0x8000, 0x10000, 0x20000 and 0x30000, and polls the toggle bit (DQ6, DQ5 = 0x20). **Sector 0 (0x0000-0x3FFF) is not erased.** |
 | `1C F3` | **Unlock and erase everything:** sets `[R0+0x108]` = 1, then `loader_flash_erase(1)`, which sends the chip-erase sequence (`AA`, `55`, `80`, `AA`, `55`, `10`). This also erases the boot block. |
@@ -87,7 +87,9 @@ Entry is 0xC600 (flash 0x700). It is an I-Bus-framed flash programmer. Everythin
 | `1C F6` | Replies OK, then `SRST` (software reset). |
 | `1C F7 n` | Replies OK, then changes the baud rate: n = 0: `S0BG` 0x3B, 1: 0x1D, 2: 0x0E, 3: 0x09, 4: 0x04 (9600, 19200, 38400, 57600 and 115200 baud if the peripheral clock is 9.216 MHz, guess). |
 
-Replies use a status word: 0x4500 = OK, 0x4505 = failed (guess for the meaning of the high byte 0x45).
+The first bytes of the RAM image (flash 0x600-0x609, RAM 0xC500) are two reply templates: `ED 03 3F A0 00` (0xC500) and `ED 03 3F A1 00` (0xC505), the arguments 0x4500 and 0x4505 used by the loader are pointers to them (address 0x4500 is RAM 0xC500 through DPP1). The routine at 0xC50A (flash 0x60A) is a copy of the boot block's port and ASC0 set-up (0x568) and ends in a call to 0x016A, which is blank.
+
+The loader replies by passing those template pointers to `loader_reply`: `R8 = 0x4500` sends the OK frame (`A0 00`) and `R8 = 0x4505` the failure frame (`A1 00`).
 
 Interesting consequence: the application header is written last (`F4`), so a half-written image keeps the module in the loader (guess, from the order of the commands). The sector map used by the erase is the AM29F200BB map from the bimmerz session: 0x0000 (16 KB), 0x4000 (8 KB), 0x6000 (8 KB), 0x8000 (32 KB), 0x10000, 0x20000 and 0x30000 (64 KB each).
 
@@ -101,25 +103,27 @@ Interesting consequence: the application header is written last (`F4`), so a hal
 
 ## 7. Method, coverage and confidence
 
-`analyze.py` starts from these seeds: the used vector slots, the reset and boot-decision addresses, the 32 interrupt table targets, the application entry, **the I-Bus command table (section 9), the diagnostic job table (section 10) and the loader's sub-command table at 0xC940**. Indirect calls go through the 0x30E0 trampoline, so the walker cannot follow them on its own. The listing also has 15 `JMPI cc,[Rx]` (the loader's sub-command switch at 0xC93E, and 14 in the application); each jumps into a table of 4-byte `JMPA` stubs that starts right after it. Three growth passes then repeat until nothing changes (13 rounds):
+`analyze.py` starts from these seeds: the used vector slots, the reset and boot-decision addresses, the 32 interrupt table targets, the application entry, **the I-Bus command table (section 9), the diagnostic job table (section 10) and the loader's sub-command table at 0xC940**. Indirect calls go through the 0x30E0 trampoline, so the walker cannot follow them on its own. The listing also has 15 `JMPI cc,[Rx]` (the loader's sub-command switch at 0xC93E, and 14 in the application). Each jumps into a table of stubs that starts right after it: 4-byte `JMPA` stubs (`ea 00 lo hi`) or 2-byte `JMPR cc_UC` stubs (`0d disp`). Four growth passes repeat until nothing changes (3 rounds), in this order:
 
-1. **table:** scan the data for far pointers (offset16, segment 0-3) that point at a known function, and try the neighbouring slots (stride 4 or 6) as new function starts.
-2. **jmpi:** the stub table that follows a `JMPI` (6 of the 14 application sites decode cleanly this way; the other 8 are listed in `handlers/peripherals.md` section 0 as not decoded).
-3. **follow:** the first address after a decoded function end (`RET` or unconditional jump) when that address is still undecoded.
+1. **jmpi:** every stub in the table after a `JMPI` is its own entry (142 stubs).
+2. **gapscan:** inside the code areas (everything except the OSD data, 0x10000-0x1D9FF and the init tables), every undecoded run of 8+ bytes is scanned at each even offset, and the first walk with 4 or more clean instructions is accepted. It runs before the next two so that real code in the gaps is claimed before a heuristic start can cut across it at a 2-byte offset.
+3. **table:** scan the data for far pointers (offset16, segment 0-3) that point at a known function, and try the neighbouring slots (stride 4 or 6) as new function starts.
+4. **follow:** the first address after a decoded function end (`RET` or unconditional jump) when that address is still undecoded.
 
-A further pass (code that loads a far pointer with two immediate moves) is switched off: the same two moves load **data** page numbers, which I could not tell from code segments. It had added only about 100 instructions.
+One address is denied: 0x00066A, the end of the loader's reply-template data (`ED 03 3F A0 00`, `ED 03 3F A1 00`). A further pass (code that loads a far pointer with two immediate moves) is switched off: the same two moves load data page numbers, which I could not tell from code segments, and it had added only about 100 instructions.
 
 A new function start is accepted only if the whole walk from it decodes cleanly, with no overlap and no invalid opcode (`follow` also needs 3 instructions or more). Result by origin (`functions.txt`, column 5):
 
 | Origin | Functions | Confidence |
 |---|---|---|
-| call/seed | 589 | High: reached by a direct call, a vector, or a known table. |
-| table | 249 | Medium: only a data pointer neighbour supports it. |
-| follow | 154 | Lower: only the position after another function supports it. |
+| call/seed | 690 | High: reached by a direct call, a vector, a JMPI stub table, or a known table. |
+| gapscan | 364 | Medium: a clean walk of 4+ instructions in an undecoded run inside the code areas. Many of these are short pieces between known functions, and the real net gain is small (about 700 instructions). |
+| table | 21 | Medium: only a data pointer neighbour supports it. |
+| follow | 4 | Lower: only the position after another function supports it. |
 
-Of the 38 table and follow functions that have 3 instructions or fewer, the peripherals review judged 31 real, 2 probably real, 1 uncertain (0x030AAE) and 3 data or doubtful (0x00066A, 0x030AAA, 0x03E8C4); 0x02120E is real code but only the epilogue of 0x0210B2 (`handlers/peripherals.md` section 7). A few start in blocks that `regions.txt` calls data (the classification is itself based on the decode). The function names in `full.asm` come from the tables and the findings below, not from symbols.
+The earlier review of tiny functions (before the pass order changed) judged 31 of 38 real, 2 probably real, 1 uncertain and 3 data or doubtful; 0x02120E is real code but only the epilogue of 0x0210B2 (`handlers/peripherals.md` section 7). The function names in `full.asm` come from the tables and the findings below, not from symbols.
 
-**Not covered (`gaps.txt` lists every undecoded non-blank run of 32+ bytes):** 83.8 KB in 28 runs. Of that, **82 KB is bulk data that is not code**: the OSD data at 0x004000-0x009D49 (23.9 KB, now decoded as display lists), the tables, lists and text at 0x010000-0x01D9CB (about 61 KB, including the country list, the five-language label tables, the I-Bus command table and the tuner tables), and the application init tables at 0x036000 and 0x037000 (2.9 KB). The remaining **1.8 KB is in 21 small runs** inside the code areas (for example 0x28EE6-0x2921F, 0x3945E-0x397C1): constant tables, or stub tables behind the 8 `JMPI` that did not decode, or code that no pointer reaches. These are the only places where undiscovered code can be.
+**Not covered (`gaps.txt` lists every undecoded non-blank run of 32+ bytes):** 7 runs, 81.9 KB, **all of it data and none of it inside the code areas**: the OSD display lists at 0x004000-0x009D49 (23.9 KB), the tables, lists and text at 0x010000-0x01D9CB (about 59 KB, including the country list, the five-language label tables, the I-Bus command table and the tuner tables), and the application init tables at 0x036000 and 0x037000 (3 KB). Code that no pointer, call or table reaches would have to be in these data areas or in runs shorter than 32 bytes; the data areas were not scanned for code.
 
 ## 8. Data regions
 
@@ -282,7 +286,7 @@ The module's own requests: ignition status request to the cluster (`ED 03 80 10`
 
 1. The OSD chip's real address decoding and auto-increment, planes 1 and 3-5 and most of its commands are not known (no datasheet). The block at 0x004884 may be a bitmap that no code references.
 2. Bus C's slave at 0x92/0x93 is not identified. The pins and function of the TEA6420 inputs, and the meaning of the TDA8376 register 0 and 1 values and the six standard classes, need the board netlist or a bench measurement.
-3. The table selectors are resolved (`handlers/peripherals.md` section 6). Not read: 0x02AEB0, 0x02BB1A (37 callers), 0x01EE04, the second 6-byte table at 0x12F2D, and the 8 `JMPI` stub tables that did not decode.
-4. The 3 doubtful tiny functions (0x00066A, 0x030AAA, 0x03E8C4) and the uncertain 0x030AAE need a closer look.
+3. The table selectors are resolved (`handlers/peripherals.md` section 6). Not read: 0x02AEB0, 0x02BB1A (37 callers), 0x01EE04, and the second 6-byte table at 0x12F2D. All 14 application `JMPI` stub tables are now decoded.
+4. The data areas (OSD, 0x010000-0x01D9CB, init tables) were not scanned for code. The gapscan functions (364, mostly short) have not been reviewed one by one.
 5. Check the I-Bus command meanings against real traffic (the bench logs in notes.md) rather than the usual table. Several handlers call helpers that were not read (0x02ADDA, 0x0338B0, 0x02D7A2 and others, listed at the end of `handlers/ibus_commands.md`).
 6. The loader's checksum routine (what `1C F0` and `1C F1` return) is read but not tested.

@@ -12,7 +12,12 @@ buf = open(DUMP, "rb").read()
 # (code at 0x500), so RAM-resident code is mapped from there.
 img = Image(buf, [(0, 0xC4FF, 0), (0xC500, 0xDFFF, 0x600), (0xE000, 0x3FFFF, 0xE000)])
 
+# 0x66A is the end of the loader's reply-template data (ED 03 3F A0 00 ...), not code.
+DENY = {0x00066A}
+
 def code_ok(a):
+    if a in DENY:
+        return False
     o = img.off(a)
     return o is not None and o + 1 < len(buf) and not (buf[o] == buf[o+1] and buf[o] in (0x00, 0xFF))
 
@@ -39,6 +44,7 @@ def seeds():
         if buf[p] == 0xFD:
             break
         p += 6
+    s += [0xC50A]                                      # first routine of the RAM image (loader port/ASC0 set-up copy)
     s += [0xC940 + 4 * i for i in range(8)]           # RAM-loader sub-command JMPA table (file 0xA40)
     s += EXTRA
     return s

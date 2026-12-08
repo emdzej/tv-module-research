@@ -15,7 +15,7 @@ the flash and to turn the dump into a documented disassembly.
 |---|---|
 | `notes.md` | Hardware notes: chip inventory, pins, bootstrap-loader entry, bench log, how the flash was read. |
 | `analysis/DISASSEMBLY.md` | The main document: architecture, boot flow, the RAM flash loader, interrupts, I-Bus receive/dispatch/transmit, diagnostic jobs, hardware buses, data regions, confidence and what remains. |
-| `analysis/full.asm` | The disassembly (47,563 instructions, 992 functions). Named functions carry a name on the header line. |
+| `analysis/full.asm` | The disassembly (48,262 instructions, 1,080 functions). Named functions carry a name on the header line. |
 | `analysis/handlers/` | Detailed write-ups: I-Bus commands, diagnostic jobs, hardware layer, OSD format, peripherals. |
 | `analysis/functions.txt`, `handlers.md`, `tables.txt`, `regions.txt`, `gaps.txt`, `strings.txt`, `sfr_usage.txt` | Generated indexes. |
 | `dump-1.bin`, `dump-2.bin` | Two identical reads of the 256 KB flash (sha256 `55c0b0c8da18527979f88ae0cf8f2ba5e416c5c4c12a878dbeb47ff3182cfb67`). |
@@ -40,8 +40,8 @@ specific to this firmware).
 
 ## Status
 
-The code is almost fully covered (about 2 KB of undecoded bytes inside the code areas).
-The rest of the image is data: OSD display lists, label tables in five languages,
+Every undecoded non-blank run of 32 bytes or more is data (none is inside the code areas).
+The undecoded part of the image is data: OSD display lists, label tables in five languages,
 the I-Bus command table and the tuner tables. Section 13 of `analysis/DISASSEMBLY.md` lists what is
 still open. Interpretations are marked as guesses in the documents.
 
