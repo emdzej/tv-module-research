@@ -302,6 +302,8 @@ The module's own requests: ignition status request to the cluster (`ED 03 80 10`
 
 ## 13. What remains
 
+The consolidated list of everything that cannot be settled from the dump, with what closes each item, is in `OPEN_ITEMS.md`.
+
 1. The OSD chip (SDA 5273-2P): `handlers/megatext_registers.md` now maps the firmware onto the MEGATEXT manual. Settled: form L addresses are external DRAM chapters (300 + 5*page + byte position), form P addresses are internal RAM (block, byte position, row, column), block 2 is the displayed block, registers 0x08-0x0A/0x0B-0x0D/0x10-0x12 are 3-byte MEGATEXT addresses, reg 0x53 = R83 RGB gain. Still open: the bit positions of the display word fields and the register/command numbers (the manual lists names only; they are in the M3L register reference and MCI documents it cites), the 0x10 prefix of raw display-list addresses, the CLUT RGB values, command meanings other than the block copy/fill 0x11. The block at 0x004884 may be a bitmap that no code references.
 2. Bus C's slave at 0x92/0x93 is not identified. The TDA8376 register values and the six standard classes are now decoded with the datasheet. Which board signal each TEA6420 input is wired to still needs the board netlist or a bench measurement.
 3. The table selectors are resolved (`handlers/peripherals.md` section 6). Read in `handlers/helpers.md`, except the meaning of the four picture-profile sets and what the 0x12F2D cell values mean in OSD-chip terms. All 14 application `JMPI` stub tables are now decoded.
