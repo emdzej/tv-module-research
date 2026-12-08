@@ -1,0 +1,911 @@
+ICs for Consumer Electronics
+MEGATEXT
+Sync Applications
+
+
+
+
+Edition 10.94
+ MEGATEXT® Sync Applications
+ Revision History:       Original Version 10.94
+ Previous Releases:
+ Page                             Subjects (changes since last revision)
+
+
+
+
+Data Classification
+
+Maximum Ratings
+Maximum ratings are absolute ratings; exceeding only one of these values may cause irreversible
+damage to the integrated circuit.
+
+Characteristics
+The listed characteristics are ensured over the operating range of the integrated circuit. Typical
+characteristics specify mean values expected over the production spread. If not otherwise specified,
+typical characteristics apply at TA = 25 °C and the given supply voltage.
+Operating Range
+In the operating range the functions given in the circuit description are fullfilled.
+For detailed technical information about “Processing Guidelines” and “Quality Assurance” for
+ICs, see our “Short Form Catalog”.
+
+
+
+
+Edition 10.94
+This edition was realized using the software system FrameMaker®.
+Published by Siemens AG, Bereich Halbleiter, Marketing-Kommunikation,
+Balanstraße 73, 81541 München
+© Siemens AG 1994. All Rights Reserved.
+As far as patents or other rights of third parties are concerned, liability is only assumed for components, not for
+applications, processes and circuits implemented within components or assemblies.
+The information describes the type of component and shall not be considered as assured characteristics.
+Terms of delivery and rights to change design reserved.
+For questions on technology, delivery and prices please contact the Semiconductor Group Offices in Germany or
+the Siemens Companies and Representatives worldwide (see address list).
+Due to technical requirements components may contain dangerous substances. For information on the types in
+question please contact your nearest Siemens Office, Semiconductor Group.
+Siemens AG is an approved CECC manufacturer.
+Packing
+Please use the recycling operators known to you. We can also help you - get in touch with your nearest sales
+office. By agreement we will take packing material back, if it is sorted. You must bear the costs of transport.
+For packing material that is returned to us unsorted or which we are not obliged to accept, we shall have to invoice
+you for any costs incurred.
+                                                                                                             Sync Applications
+
+
+
+Contents                                                                                                                                 Page
+PLLs of MEGATEXT®: Main Interconnections . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .4
+Changing the Sync Mode . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .6
+MEGATEXT® Synchronization Modes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .9
+MEGATEXT® as Display Sync Master / Freerun Modes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .9
+MEGATEXT® as Display Sync Slave . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .11
+Sync Separation from CVBS . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .12
+MUSE . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .13
+Characteristics . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .13
+MEGATEXT and MUSE . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .13
+Compromise for PAL/NTSC and MUSE Applications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .13
+Clock Modes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .14
+Changing the Clock Source . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .15
+Example: . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .15
+Example: . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .15
+Influence of Control Bits . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .16
+Control Bits for Vertical Sync Processing . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .17
+How to Set MEGATEXT® Registers for Your Text Display Synchronization . . . . . . . . . . . . . . . .21
+V Processing . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .22
+V Pulse Supression Window . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .22
+V Pulse Restoration by Flywheel . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .22
+Freerun Modes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .23
+
+
+
+
+MEGATEXT® and SIESTA® are registered trademarks of Siemens AG.
+
+Purchase of SIEMENS I2C components conveys a licence under the Philips’ I2C patent to use the components
+in the I2C system provided the system conforms to the I2C specifications defined by Philips.
+Copyright Philips 1983.
+
+
+
+Semiconductor Group                                                     3
+                                                                 Sync Applications
+
+
+
+PLLs of MEGATEXT®: Main Interconnections
+
+
+
+
+                                TV/VCR
+
+
+          CVBS                   CVBS      Key Pulse                    GPO
+                                  PLL
+                                               H
+                                                           MUX          TCSQ
+                                                                        HS
+          HS                    Display
+                      MUX                            MUX
+          VCS                    PLL
+                                                                        RGB
+                                                           DG
+                                          Free-Run
+
+                                                             UES05474
+
+
+
+
+Semiconductor Group                        4
+                                                                         Sync Applications
+
+
+
+
+                           R 114                                     R 113
+      Signal Input       DPLL Lock                   DSL SRC 1                 DSL SRC 0
+           A                 x                           1                         1
+           B                 x                           0                         0
+           C                 x                           0                           1
+           D                 0                           1                           0
+           E                 1                           x                           x
+           F                 0                           0
+
+
+
+
+Pin Name        I/O        Function                          Remarks
+CVBS            input      CVBS                              Vpp = 0.6 V … 2.0 V
+GPO             output     burst gate pulse                  TTL level
+                           or
+                output     static 0, 1 or tristate           for general control purposes
+TCSQ            output     H/V composite sync                H pulse is negativ, TTL level,
+                                                             open Drain
+                           or
+                output     CVBS                              amplitude like CVBS-input/
+                                                             DC-sync level is app. 1 V
+HS              input      external H-pulse                  rising edge is start of line
+                           or
+                output     H output                          positive pulse 2 µs TTL level
+VS/VCS          input      external H/V comp. sync           H pulse is positiv, TTL level
+                           or
+                input      external V                        V pulse is positiv, TTL level
+                           or
+                output     V                                 V pulse is positiv, TTL level
+
+
+
+
+Semiconductor Group                        5
+                                                                            Sync Applications
+
+
+
+Changing the Sync Mode
+For changing the sync mode, following sequence is recommended.
+It is not allowed to switch the input of the display generator directly to the output of the CVBS PLL.
+Phase differences between the freerun H pulse and the CVBS signal may generate data losses in
+the memory. So it is useful to connect both PLL’s in series to have a smooth lock in.
+As this mode generates more jitter, the Display PLL should be bypassed after the delay time.
+
+
+
+
+                                            R 112: 00h
+                                            R 113: 00h
+                                            R 114: 00h
+         Internal Sync                      R 116: 18h                         External Sync
+
+          (Free run)                                                            (from CVBS)
+
+
+                                                                   R 112: 01h
+                       R 114: 08h               delay
+                                                                   R 113: 00h
+                       R 113: 03h               2 ms               R 114: 00h
+                                                                   R 116: 00h
+
+
+
+
+MEGATEXT® Clock Source Selection
+
+
+
+
+Semiconductor Group                               6
+                                                                    Sync Applications
+
+
+
+
+     CLK      Clock
+               I/O
+     6/24/    PAD       1/4 or
+     27 MHz             1/4.5
+                                                     24 MHz
+                                   MUX        APLL            MUX     Clock          Display
+     Hext               DPLL                                          Buffer      TD Clock
+
+                                                              MUX     Clock       TA Acquisition
+                                  6 MHz              24 MHz           Buffer         Clock
+    CVBS                HPLL                  APLL
+
+
+                                                                               UES05475
+
+
+
+
+Clock Source Selection Overview
+
+
+
+
+Semiconductor Group                       7
+                                                                     Sync Applications
+
+
+
+Selection of Display Sync Sources
+
+Application           ACQ-Clock Source      Display Clock Source     R112
+Standard              CVBS                  HS/VCS                   xxxxx000
+
+Possible if
+                                        HS/VCS                       xxxxx010
+acquisition and
+display have the
+same CVBS-
+source                                   CVBS                        xxxxx001
+
+Special               CVBS                  extern                   xxxxx100
+applications                             extern                      xxxxx110
+
+
+
+
+Application           ACQ-Sync Source          Display Sync Source   R112
+                                                                     R113
+                                                                     R114
+                                                                     xxxxx000
+Standard                     CVBS                    HS/VCS          xxxxxx0x
+                                                                     xxxx1xxx
+                                                                     xxxxx010
+Possible if                  CVBS                    HS/VCS          xxxxxx0x
+acquisition and                                                      xxxx1xxx
+display have the
+same CVBS-                                                           xxxxx001
+source                                   CVBS                        xxxxxx01
+                                                                     xxxx0xxx
+                                                                     xxxxx100
+Display forced to            CVBS                      free          xxxxxx00
+an external clock                                                    xxxx0xxx
+Acquisition and                                                      xxxxx110
+display forced to            CVBS                      free          xxxxxx00
+an external clock                                                    xxxx0xxx
+
+
+
+
+Semiconductor Group                        8
+                                                                          Sync Applications
+
+
+
+Forbidden Combinations of Clock and Sync Source Selection
+
+                        R112                        R113                  R114
+Forbidden               xxxxx1xx                    xxxxxxx01 or          xxxx0xxx
+                                                    xxxxxxx10 or
+                                                    xxxxxxx11
+Forbidden               xxxxx010                    xxxxxxx1x or          xxxx0xxx
+                                                    xxxxxxxx1
+Forbidden               xxxxx0x1                    xxxxxxx1x             xxxx0xxx
+
+There are forbidden combinations of clock source selection and sync modes. They may lead to a
+PU “run away” and have to be avoided as intermediate states when changing the clock or sync
+source.
+
+
+
+MEGATEXT® Synchronization Modes
+
+MEGATEXT® as Display Sync Master / Freerun Modes
+Outputs
+H:             pulse width typ. 2 µs in 15.6-kHz modes
+               pulse width typ. 2 µs in 31.2-kHz modes
+               rising edge is sync reference
+V:             pulse width typ. 1 line non-interlaced in fly wheel mode
+               pulse width typ. 1.5 Iine at interlace point
+               rising edge is sync reference
+TCSQ:          falling edge is sync reference
+               for waveforms please refer to IC data sheet
+
+
+
+
+Semiconductor Group                             9
+                                                                          Sync Applications
+
+
+
+Freerun modes (values for 20.5-MHz crystal)
+
+Mode       Vertical Output      Horizontal Output       Lines per Field    TCSQ Out
+           Frequency            Frequency
+F1         50 Hz                15.625 kHz              313/312            H- and V-component
+F1N        60 Hz                15.750 kHz              263/262            H- and V-component
+F2         50 Hz                15.625 kHz              312/312            H- and V-component
+F2N        60 Hz                15.750 kHz              262/262            H- and V-component
+F3         50 Hz                15.625 kHz              312.5/312.5        H- and V-component
+F3N        60 Hz                15.750 kHz              262.5/262.5        H- and V-component
+
+F4         100 Hz               31.25 kHz               313/312            H- and V-component
+F4N        120 Hz               31.50 kHz               263/262            H- and V-component
+F5         100 Hz               31.25 kHz               312/312            H- and V-component
+F5N        120 Hz               31.50 kHz               262/262            H- and V-component
+F6         100 Hz               31.25 kHz               312.5/312.5        H- and V-component
+F6N        120 Hz               31.50 kHz               262.5/262.5        H- and V-component
+
+F7         50 Hz                31.25 kHz               625/625            only H-component
+F7N        60 Hz                31.50 kHz               525/525            only H-component
+
+
+Important control bits of MEGATEXT bus registers for sync adjustment:
+
+Mode               Register Control Bits
+F1 … F7N           R116                           Freerun mode selection
+F4 … F6            R114                           DPLL 100 Hz = 1
+F7, F7N            R114                           DPLL 2HS = 1
+                                                  (alternatively HALF DLC = 1, DPLL 100 Hz = 1)
+
+The display/pixel clock and the horizontal frequency are proportional to the crystal frequency.
+
+
+
+
+Semiconductor Group                             10
+                                                                             Sync Applications
+
+
+
+MEGATEXT® as Display Sync Slave
+Synchronization on HS, VS/VCS input signals
+Input signals:
+H:                rising edge is sync reference
+                  200 ns minimum pulse width
+                  15.6 kHz ± 10 % (with 20.5-MHz XTAL)
+                  31.2 kHz ± 10 % (with 20.5-MHz XTAL)
+V:                rising edge is sync reference
+                  200 ns minimum pulse width
+VCS:              rising edge is sync reference
+                  for waveforms please refer to the IC data sheet
+For norm sync input signals supported by freerun modes the fly wheel can be used for vertical
+stabilization. For out-of-norm sync input signals vertical filter circuits have to be adjusted or
+switched off. TCSQ is only valid for norm signals supported by freerun modes. In other cases TCSQ
+contains no vertical component. Doublication of vertical display frequency (sync mode SL3) is
+possible only for 50-/60-Hz sync formats supported by MEGATEXT freerun modes (e.g. 50-Hz/
+15.6-kHz input, 100-Hz/31.2-kHz display).
+
+Mode                  Input     Vertical Display        Horizontal Display        Lines per Field
+                                Frequency               Frequency
+SL1-HV                H/V       like VS                 like HS                   like VS
+SL1-VCS               VCS       like VCS                like VCS                  like VCS
+for progressive
+line scan:
+SL2-HV                H/V       like VS                 2 × HS                    like VS
+for progressive
+field scan:
+SL3-HV                H/V       2 × VS                  2 × HS                    2 × VS
+
+
+Important control bits of MEGATEXT bus registers for sync adjustment:
+
+Sync Mode         Register Control Bits
+SL1 … SL2         R113                              sync source selection
+                  R116                              freerun mode selection
+SL2               R114                              DPLL 2HS = 1
+SL3               R114                              DPLL 100 Hz = 1
+
+The centre frequency of the horizontal PLL is proportional to the external crystal frequency.
+
+
+
+
+Semiconductor Group                                11
+                                                                          Sync Applications
+
+
+
+Sync Separation from CVBS
+CVBS-input signals:
+H:              15.6 kHz ± 5,3 % (with 20.5-MHz XTAL)
+V:              – norm signals with 50 Hz, 60 Hz (PAL, NTSC, SECAM)
+                – out-of-norm signals with 5 … 511 lines per field
+
+Mode                           Vertical Output        Horizontal Output           Lines per Field
+                               Frequency              Frequency
+For standard displays
+(e.g. 50 Hz, 15.6 kHz)
+C1                             like CVBS              like CVBS                   like CVBS
+For double line displays
+(e.g. 50 Hz, 32 kHz)
+C2                             like CVBS              2 × CVBS                    2 × CVBS
+For double field displays
+(e.g. 100 Hz, 32 kHz)
+C3                             2 × CVBS               2 × CVBS                    2 × CVBS
+
+Doublication of vertical display frequency (sync mode C3) is possible only for 50-/60-Hz sync
+formats supported by MEGATEXT freerun modes (e.g. 50-Hz/15.6-kHz input, 100-Hz/31.2-kHz
+display). TCSQ is only valid for norm signals supported by freerun modes. In other cases TCSQ
+contains no vertical component.
+The vertical processing is done in the acquisition timing chain. The display V processing should be
+switched off (R116 = 87).
+
+
+Important control bits of MEGATEXT bus registers for sync adjustment:
+
+Sync Mode        Register Control Bits
+C1 … C3          R108                             NTSC
+                 R109                             VCR/TV
+                 R113                             sync source selection to CVBS
+                 R114                             freerun mode selection
+                 R112                             TA-to-TD
+                 R116                             display V processing
+C2               R114                             DPLL 2HS = 1
+C3               R114                             DPLL 100 Hz = 1
+
+
+
+
+Semiconductor Group                              12
+                                                                         Sync Applications
+
+
+
+MUSE
+
+Characteristics
+562.5 line per field (16.666 ms)
+1125 lines per frame (33.33 ms)
+1035 visible lines per frame
+29.63 µs horizontal period
+33.75 kHz horiz. frequency
+33.75 (MUSE) / 31.25 (PAL/2HS) = 1.08
+
+MEGATEXT and MUSE
+–   MEGATEXT has to be synchronized by an external V-sync
+–   no MUSE freerun mode available
+–   optimum crystal frequency for MUSE is 22.14 MHz for horizontal freerun and sync slave mode
+–   horizontal PLL will still lock on 33.75-kHz even with 20.5-MHz crystal
+
+– MEGATEXT display has to be operated in “double scan mode”:
+  ● PLL-prescaler 2:1 activated (R114, D1)
+  ● 2HS mode (20 lines per character/line repetition) activated (R114, D5)
+– vertical fly wheel and filtering has to be switched off
+– the pixel width is selectable between
+             768 pixels/line                              = 25.92-MHz pixel clock
+             816 pixels/line                              = 27.55-MHz pixel clock
+             768 pixels/line + 16:9 acceleration          = 32.40-MHz pixel clock
+             816 pixels/line + 16:9 acceleration          = 34.43-MHz pixel clock (16:9) mode
+
+Compromise for PAL/NTSC and MUSE Applications
+crystal frequency = 21.0 MHz
+             display PLL range: fH = 31.25 kHz + 12.7 % – 7.8 %
+             display PLL range: fH = 33.75 kHz + 4.3 % – 14.7 %
+             acquisiton PLL range: fH = 15.625 kHz + 7.8 % – 3.0 %
+
+
+
+
+Semiconductor Group                            13
+                                                                           Sync Applications
+
+
+
+Clock Modes
+To enable the display PLL to lock the VCO-select bits of R85 have to be set to their correct value.
+Normal operation
+Acquisition and display have independant clocks generated by the CVBS-PLL and the display PLL.
+Other modes of operation
+The acquisition and the display can be forced to other clocks than the “internal” ones generated by
+the corresponding PLL. Special care must be taken when switching display or acquisition clock from
+their internal clock source to a foreign clock.
+If an external clock is used MEGATEXT has to be in freerun mode.
+
+
+
+Otherwise an external PLL has to be used that generates a 24-MHz clock and a 15.625 kHz
+horizontal pulse with a ratio clock/hor. frequency of 1536. To switch to an external PLL the bits of
+R112 to R114 have to be set in special sequence. Otherwise the PU may setup. If you need this
+type of application please contact Siemens Semiconductors, Consumer Electronic IC Development
+in Munich.
+
+R112      R112      R112      R114      R113             Acquisition                Display
+ D2        D1        D0        D3       D1.D0
+TAPLL     TD-to-    TA-to-    PLL-      DS-       clock        hor. sync   clock        hor. sync
+          TA        TD        LOCK      LS1,0     source       source      source       source
+0         0         0         0         00        int.         CVBS        int.         freerun
+0         0         0         1         00        int.         CVBS        int.         ext. H
+0         1         0         1         00        display      CVBS        int.         CVBS
+0         0         1         0         01        int.         CVBS        acqu.        CVBS
+0         0         0         1         01        int.         CVBS        int.         CVBS
+1         0         0         0         10        int.         CVBS        ext. clock   ext. H
+1         1         0         0         10        ext. clock   CVBS        ext. clock   ext. H
+1         1         0         0         00        ext. clock   CVBS        ext. clock   freerun
+
+
+
+
+Semiconductor Group                             14
+                                                                           Sync Applications
+
+
+
+Changing the Clock Source
+● If MEGATEXT shall work with synchronous clocks generated by the display PLL or an external
+  clock source the CVBS-PLL has to be 10 ms in its normal mode before it may be forced to the
+  display clock (R112, D1 = 1) or an external clock. Otherwise the CVBS-PLL may stay in a
+  deadcycle: no acquisition timing will be generated and no text acquisition will be possible.
+
+Example:
+R112 = 00H
+wait 10 ms
+R112 = 02H (display clock) or R112 = 06H (external clock)
+
+
+
+● If MEGATEXT shall work with synchronous clocks generated by the CVBS-PLL or an external
+  clock source the display-PLL has to be 2 ms in its lock mode before it may be forced to the
+  acquisition clock (R112, D0 = 1) or an external clock. Otherwise there is a chance of 1 to 764 that
+  the display timing shows a phase shift of half a line.
+
+Example:
+R112 = 00H
+R113 = 02H
+R114 = 08H display PLL locking on the CVBS
+wait 2 ms
+R112 = 01H
+R113 = 01H
+R114 = 00H display clock generated by the CVBS-PLL
+
+
+
+
+Semiconductor Group                             15
+                                                                                   Sync Applications
+
+
+
+Vertical Processing for Display
+
+Influence of Control Bits
+
+
+
+
+                      V from CVBS          VS/VCS
+                                                                       Relevant Control
+                                                                            Bits
+
+
+                                          Integration               R 113 : DSF_SCR 0,1
+
+
+                              Multiplexer                           R 113 : DSF_SCR 0,1
+
+
+                                Delay                               R 117 : DV_DLY 4:0
+
+
+                                 Filter                             R 116 : DFVW_WDTH
+                                Window                              R 116 : DV_FILTQ
+
+
+                H     Field                Field
+                                                                    R 116 : DFDM
+                    Detection           Suppression
+
+
+                                            GATE                    R 116 : DV_DIS
+
+
+                                  H          Line
+                                                                    R 113 : DLC_CTRQ
+                                            Counter
+
+
+                                                        Fly Wheel   R 116 : DFRE_MOD 2:0
+                                      V                  Control    R 116 : DFRE_RUNQ
+                      Field       for Display
+                                                                                     UES05476
+
+
+
+
+Flow Chart of Vertical Processing for Display
+
+
+
+Semiconductor Group                                         16
+                                                                          Sync Applications
+
+
+
+Control Bits for Vertical Sync Processing
+VSA_SRC                                          R108, D1
+ASF_SRCXE                                        R108, D0
+AFDM                                             R108, D1
+AVFW_WDTH                                        R108, D2
+VSAW_WDTH                                        R109, D3
+V_THRE                                           R109, D4
+ACQ_NTSC                                         R109, D5
+DSF_SRC_1,0                                      R113, D3:2
+DFDM                                             R116, D0
+DVFW_WDTH                                        R116, D1
+DV_FILTQ                                         R116, D2
+DV_DIS                                           R116, D3
+DFRE_MOD_2 … 0                                   R116, D6:4
+DFRE_RUNQ                                        R116, D7
+DV_DLY_4 … 0                                     R117, D4:0
+
+VSA SRC
+Source selection for vertical sync analysis.
+The V-pulse is analyzed with respect to lines per frame (S525) and signal quality (V_FINE).
+0: Input is CVBS-signal.
+1: Input is VS-pin.
+
+ASF SRC
+Acquisition start of field source.
+0: ACQ V-sync processing is made with ACQ V-sync.
+1: ACQ V-sync processing is made with display V-sync.
+Set to 0 for normal text acquisition modes.
+
+AFDM
+Acquisition field detection mode.
+A field suppression circuit can suppress all V-pulses that appear in the second half of a line. With
+standard signals having interlaced sync the V-pulse of the second field is suppressed.
+0: Suppression active.
+1: No suppression.
+The acquisition flywheel needs only a V-trigger for the first field.
+For standard signals this bit should be set to 0.
+
+
+
+
+Semiconductor Group                             17
+                                                                             Sync Applications
+
+
+
+AVFW WDTH
+Acquisition V-sync distortion filter window width.
+0: Small window.
+1: Broad window.
+The acquisition V-sync signal is accepted only if it is inside the window.
+A broad window should be used for VCR-applications.
+The small window suppresses distortion in the V-sync signal until line
+312 of each field in 625-line mode (ACQ_NTSC = 0) or
+262 of each field in 525-line mode (ACQ_NTSC = 1).
+For broad window suppresses distortion in the V-sync signal until line
+300 of each field in 625-line mode or
+250 of each field in 525-line mode.
+
+VSAW WDTH
+V-sync analysis distortion filter window width.
+0: Small window.
+1: Broad window.
+The selected V-sync signal is accepted only if it is inside the window. The broad window should be
+used for VCR-applications.
+The small window suppresses distortion in the V-sync signal until line
+312 of each field in 625-line mode (ACQ_NTSC = 0) or
+262 of each field in 525-line mode (ACQ_NTSC = 1).
+For broad window suppresses distortion in the V-sync signal until line
+300 of each field in 625-line mode or
+250 of each field in 525-line mode.
+
+V THRE
+Vertical sync pulse threshold.
+Switches the time length which detects the V-sync pulse of the CVBS-signal.
+In case of noisy CVBS-signals V_THRE = 1 can be used.
+1: Time length is 13.3 µs.
+0: Time length is 22.6 µs.
+
+ACQ NTSC
+ACQ_NTSC controls the number of lines per frame (625/525) and the TTX-bit rate and format.
+0: Acquisition works in PAL-mode.
+1: Acquisition works in NTSC-mode.
+ACQ_NTSC controls the number of lines per frame (625/525) and the TTX-bit rate and format.
+
+
+
+
+Semiconductor Group                              18
+                                                                                Sync Applications
+
+
+
+DSF SRC 1, DSF SRC 0
+Display start of field source.
+The following table shows the source selection with DSF_SRC_1 and DSF SRC_0 bits to generate
+internal start of display field.
+
+
+DSF_SRC_1                  DSF_SRC_0                 Source
+0                          0                         CVBS-pin
+0                          1                         reserved
+1                          0                         VS-pin (without internal V-integration)
+1                          1                         VCS-pin (with internal V-integration)
+
+DFDM
+Display field detection mode.
+A field suppression circuit can suppress all V-pulses that appear in the second half of a line. If the
+V-delay is correct the pulses of the second field are suppressed.
+0: Suppression active.
+1: No suppression.
+The flywheel needs only a V-trigger for the first field. When flywheel is used this bit should be set to 0.
+
+DVFW WDTH
+Display V-sync distortion filter window width.
+0: Small window.
+1: Broad window.
+The display V-sync signal is accepted only if it is inside the window. The broad window should be
+used for VCR-applications xe “VCR-application” .
+The small window suppresses distortion in the V-sync signal until line
+312 of each field in 625-line mode or
+262 of each field in 525-line mode.
+The broad window suppresses distortion in the V-sync signal until line
+300 of each field in 625-line mode or
+250 of each field in 525-line mode.
+
+DV FILTQ
+Display V-sync distortion filter disable.
+0: V-sync distortion filter enable.
+1: V-sync distortion filter disable.
+
+
+
+
+Semiconductor Group                                 19
+                                                                            Sync Applications
+
+
+
+DV DIS
+External display V-sync disable. This bit is for test purposes only. Set to 0.
+0: V-sync selected by sync source selection bits is processed for display V-sync generation.
+1: Display V-sync is generated only by the display line counter (flywheel or counter overflow).
+Referenced bits:
+VS_OUT_EN.
+DFRE MOD 2 … DFRE MOD 0
+Display raster selection.
+These bits take effect to:
+– the sync pulses of the TCS-signal which is available at TCSQ-pin
+– the VS-signal which is available at VS-pin (interlaced/non-interlaced)
+– V-sync distortion filter window (50/60 Hz)
+The possible raster selections are:
+– 625 lines interlace,
+– 625 lines non-interlace,
+– 525 lines interlace,
+– 525 lines non-interlace.
+They are listed in the following table:
+
+DFRE_MOD_2,1,0            Raster                 Lines in Field 1/Field 2
+000                       non-interlaced         313 / 312 (text mode 50/100 Hz)
+001                       non-interlaced         312 / 312 (terminal mode 50/100 Hz)
+010                       interlaced             313 / 312 (mix mode 50/100 Hz)
+011                       non-interlaced         625 / 625 (progressive scan mode 50 Hz)
+100                       non-interlaced         263 / 262 (text mode 60/120 Hz)
+101                       non-interlaced         262 / 262 (terminal mode 60/120 Hz)
+110                       interlaced             263 / 262 (mix mode 60/120 Hz)
+111                       non-interlaced         525 / 525 (progressive scan mode 60 Hz)
+
+DFRE RUNQ
+Display V-sync flywheel control.
+0: Display V-sync flywheel enabled. Display V-sync is processed with flywheel.
+1: Display V-sync flywheel disable. Display V-sync is processed without flywheel.
+DV DLY 4 … DV DLY 0
+Display vertical sync delay for out of standard signals.
+The display verlical sync signal is delayed from 0 up to 62 µs.
+Delay resolution is 2 µs.
+0 ≤ DV_DLY_4 … DV_DLY_0 ≤ 31.
+To detect the right frame information of non-standard signals, the display vertical sync has to be
+shifted to the right position in the line, done by delay. Note that the display line counter may be
+affected by that delay.
+
+
+
+
+Semiconductor Group                             20
+                                                                            Sync Applications
+
+
+
+How to Set MEGATEXT® Registers for Your Text Display Synchronization
+To define your MEGATEXT sync environment please check the following list for characteristics of
+your MEGATEXT application.
+For each item you will find in the second part of this paper the bits of the control registers which
+have to be set correctly to get MEGATEXT synchronized. Although the list will most likely cover your
+application it does not cover all possible (exotic) MEGATEXT application modes. Sync modes with
+external clock are not covered by this paper. Register value “x” means: not relevant for the current
+context.
+The following table gives an fast overview to the register settings for different sync sources.
+
+
+                                           Horizontal Sync
+
+                                     External H - Sync Source                           Freerun
+               CVBS                               HS                     VCS
+                                     15.625 kHz             32.25 kHz
+                                        Input               Input
+                              15.625 kHz          32.25 kHz Display
+                              Display
+R 112          xxxx xx01                                                                xxx0 0000
+R 113          xxxx xx01      xxxx xx00                                  xxxx xx01      xxxx xx00
+R 114          xxxx 0xxx      x0xx 1x0x      x1xx 1x0x      x1xx 1x1x    xxxx 1xxx      xxxx 0xxx
+
+
+
+                                            Vertical Sync
+
+                                     External V - Sync Source            Freerun
+                              CVBS           VS             VCS
+               R 113          xxxx 00xx      xxxx 10xx      xxxx 11xx    xxxx 01xx
+               R 116                                                     0xxx xxx0
+
+
+
+
+Semiconductor Group                               21
+                                                                        Sync Applications
+
+
+
+V Processing
+Flywheel and filter for external vertical sync
+
+V Pulse Supression Window
+An external V pulse can be suppressed in one of the following windows
+
+Scan Mode Count                                    Line Count                     R 114
+          Mode
+Normal or      every line     1 … 250        1 … 262      1 … 300     1 … 313     0xxx xxxx
+progr. field
+Prog. line     every 2nd      1 … 500        1 … 524      1 … 600     1 … 626     1xxx xxxx
+               line
+                              x1xx xx1x      x1xx xx0x    x0xx xx1x   x0xx xx0x
+                                                       R 116
+
+V Pulse Restoration by Flywheel
+V pulse will be generated internally, when
+● No external V pulse has been detected
+● The flywheel function is enabled (Bit “DFRE_RUNQ” in Register 116)
+
+
+The bits “DFRE_MOD_2.1.0” in Register 116 define the line, where the artificial V pulse is
+generated.
+
+
+
+
+Semiconductor Group                              22
+                                                                     Sync Applications
+
+
+
+Freerun Modes
+In the freerun mode, no external Sync is used. The MEGATEXT chip is Sync master.
+The TV set can be synchronizised by following outputs:
+● TCS output (composite sync)
+● VCS signal at VS output (composite sync)
+● Horizontal sync at HS output and vertical sync at VS output
+
+
+The outputs are controlled by Register 82.
+Selection of the freerun mode:
+
+                                 R 112          R 113
+                                 xxx0 0000      xxxx 0100
+
+
+
+
+                                                R 114                R 116
+PAL or Secam (50 Hz, 626 lines)                 xxxx 0000            x0xx xxxx
+NTSC (60 Hz, 525 lines)                         xxxx 0001            x1xx xxxx
+Normal scan                                     0000 xxxx
+Progressive field scan                          0110 xxxx
+Progressive line scan                           1100 xxxx            xx11 xxxx
+Non interlaced (text mode)                                           xx00 xxxx
+Non interlaced (terminal mode)                                       xx01 xxxx
+Interlaced (mix mode)                                                xx10 xxxx
+
+
+
+
+Semiconductor Group                           23
+

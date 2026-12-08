@@ -1,0 +1,2653 @@
+ICs for Consumer Electronics
+Compacttext
+SDA 5273-2C
+Version B50-13
+
+
+Delta Specification
+Application Note 1997-07-01
+Edition 1997-07-01
+Published by Siemens AG,
+Bereich Halbleiter, TS
+Balanstraße 73,
+81541 München
+© Siemens AG 1998.
+All Rights Reserved.
+Attention please!
+As far as patents or other rights of third par-
+ties are concerned, liability is only assumed
+for components, not for applications, proces-
+ses and circuits implemented within compon-
+ents or assemblies.
+The information describes the type of compo-
+nent and shall not be considered as assured
+characteristics.
+Terms of delivery and rights to change design
+reserved.
+For questions on technology, delivery and
+prices please contact the Semiconductor
+Group Offices in Germany or the Siemens
+Companies and Representatives worldwide
+(see address list).
+Due to technical requirements components
+may contain dangerous substances. For in-
+formation on the types in question please
+contact your nearest Siemens Office, Semi-
+conductor Group.
+Siemens AG is an approved CECC manufac-
+turer.
+Packing
+Please use the recycling operators known to
+you. We can also help you – get in touch with
+your nearest sales office. By agreement we
+will take packing material back, if it is sorted.
+You must bear the costs of transport.
+
+For packing material that is returned to us un-
+sorted or which we are not obliged to accept,
+we shall have to invoice you for any costs in-
+curred.
+Components used in life-support devices
+or systems must be expressly authorized
+for such purpose!
+Critical components1 of the Semiconductor
+Group of Siemens AG, may only be used in
+life-support devices or systems2 with the ex-
+press written approval of the Semiconductor
+Group of Siemens AG.
+
+1 A critical component is a component used
+  in a life-support device or system whose
+  failure can reasonably be expected to
+  cause the failure of that life-support de-
+  vice or system, or to affect its safety or ef-
+  fectiveness of that device or system.
+
+2 Life support devices or systems are inten-
+  ded (a) to be implanted in the human bo-
+  dy, or (b) to support and/or maintain and
+  sustain human life. If they fail, it is rea-
+  sonable to assume that the health of the
+  user may be endangered.
+ Delta Specification
+ Revision History:              Current Version: 1997-07-01
+ Previous Version:              COMPACTTEXT SDA 5273C Delta Specification and Application
+                                Notes Version C29, C229
+ Page         Page              Subjects (major changes since last revision)
+ (in previous (in current
+ Version)     Version)
+                 27             New command Next Page
+                 28             New command Previous Page
+ 5 Appl.         56             Value of column 0 has been changed
+ Notes
+ 25              33             New input parameter TWIST2(4:0) and TWIST2C(14:12)
+                 53             New dataport for binary access via I2C Bus.1)
+ 24              38             New input parameter bit P26_C8.
+ 25              38             New input parameter WSS_CNT(7:0).
+ 25              38             New input parameter NU_VALID_HEADER(7:0).
+                 60             Language support for thai.
+                 48 - 51        Text detection and WSS reception improvement
+                                (refer chapters 1.8 and 1.9).
+                 51 - 52        Additional information about the CVBS signal quality.
+                 52             Firmware refresh for the external DRAM up to 16 Mbit.
+ 4 Appl.         55             Bits 47…40 must be defined new
+ Notes
+                                The layout of the document has been completely updated.
+
+
+
+
+1)
+     Purchase of Siemens I2C components conveys a license under the Philips’ I2C patent to use the components
+     in the I2C-system provided the system conforms to the I2C specifications defined by Philips. Copyright
+     Philips 1983.
+                                                                                                  SDA 5273-2C
+
+
+Table of Contents                                                                                                Page
+1          Delta Specification . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .6
+1.1        General Information . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .6
+1.1.1      Page Request Priority Table . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .7
+1.1.2      Memory Configuration . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .8
+1.1.3      Additional Features in COMPACTTEXT compared to MEGATEXT® . . . . .9
+1.2        Differences to the MEGATEXT® Volume 1 Documentation . . . . . . . . . . . .9
+1.2.1      General Differences . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .9
+1.2.2      Firmware Overview . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .9
+1.2.3      ACQ Reference . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .9
+1.2.4      Command Interface . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .9
+1.2.5      M3L-Bus Register . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .10
+1.3        Command Directory . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .12
+1.3.1      How to Use an MCI Command . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .12
+1.3.2      Command Handshake . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .12
+1.3.3      Error Code . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .13
+1.3.4      MCI Command Table . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .13
+1.3.5      Command Description . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .15
+1.3.5.1    Call Subroutine (No. 34) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .15
+1.3.5.2    Clock (No. 12) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .15
+1.3.5.3    Cursor Down (No. 19) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .15
+1.3.5.4    Cursor Up (No. 18) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .16
+1.3.5.5    Cyan (No. 17) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .16
+1.3.5.6    Digit 0 (No. 23) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .17
+1.3.5.7    Digit 1 (No. 24) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .17
+1.3.5.8    Digit 2 (No. 25) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .17
+1.3.5.9    Digit 3 (No. 26) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .17
+1.3.5.10   Digit 4 (No. 27) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .17
+1.3.5.11   Digit 5 (No. 28) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .17
+1.3.5.12   Digit 6 (No. 29) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .17
+1.3.5.13   Digit 7 (No. 30) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .18
+1.3.5.14   Digit 8 (No. 31) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .18
+1.3.5.15   Digit 9 (No. 32) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .18
+1.3.5.16   Green (No. 15) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .18
+1.3.5.17   Hold (No. 10) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .18
+1.3.5.18   Index Page (No. 07) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .19
+1.3.5.19   Inhibit Update S/P-C (No. 35) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .19
+1.3.5.20   Last Seen Page (No. 38) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .21
+1.3.5.21   List Mode (No. 06) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .21
+1.3.5.22   List Page (No. 13) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .22
+1.3.5.23   Mix Mode (No. 04) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .23
+1.3.5.24   Move Memory Seg (No. 33) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .24
+1.3.5.25   Next Page (No. 01) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .27
+
+
+Semiconductor Group                                     4                                                1997-07-01
+                                                                                                  SDA 5273-2C
+
+
+Table of Contents                                                                                                 Page
+1.3.5.26   Page Catching Off (No. 36) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .27
+1.3.5.27   Picture Mode (No. 02) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .27
+1.3.5.28   Previous Page (No. 05) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .28
+1.3.5.29   Red (No. 14) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .28
+1.3.5.30   Reset Acq (No. 00) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .28
+1.3.5.31   Reset Intq (No. 20) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .29
+1.3.5.32   Reveal (No. 11) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .29
+1.3.5.33   Search Page (No. 37) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .29
+1.3.5.34   Size (No. 09) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .30
+1.3.5.35   Size Off (No. 21) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .30
+1.3.5.36   Start New Request (No. 39) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .31
+1.3.5.37   Store OK (No. 22) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .31
+1.3.5.38   Subpage Mode (No. 08) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .31
+1.3.5.39   Text Mode (No. 03) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .32
+1.3.5.40   Yellow (No. 16) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .32
+1.4        Setup Parameters . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .33
+1.5        User Defined Characters (UDC) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .39
+1.6        Return Parameters . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .40
+1.7        Description of the Stored Data Formats . . . . . . . . . . . . . . . . . . . . . . . . . .44
+1.7.1      Stored Format of 1-Byte Hamming Protected Data . . . . . . . . . . . . . . . . . .44
+1.7.2      Stored Format of Page . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .44
+1.7.3      Stored Format of Packet 8/30 (000x) Format 1 . . . . . . . . . . . . . . . . . . . . .45
+1.7.4      Stored Format of Packet 8/30 (001x) Format 2 (PDC) . . . . . . . . . . . . . . .46
+1.7.5      Format of TOP Title . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .47
+1.7.6      Format of Stored BTT . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .47
+1.8        Wide Screen Signaling (WSS), Video Program System (VPS) . . . . . . . . .48
+1.8.1      Wide Screen Signaling (WSS) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .48
+1.8.2      Video Program System (VPS) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .49
+1.9        Teletext Identification . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .50
+1.9.1      Teletext Identification in Line 16 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .50
+1.10       Signal Quality Status Bits . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .51
+1.11       Firmware Refresh for the External DRAM . . . . . . . . . . . . . . . . . . . . . . . . .52
+1.12       Binary Address Port . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .53
+2          Application Notes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .54
+2.1        Example for COMPACTTEXT Initialization . . . . . . . . . . . . . . . . . . . . . . . .54
+2.2        How to Initialize COMPACTTEXT for Russian Market . . . . . . . . . . . . . . .58
+2.3        How to Initialize COMPACTTEXT for Thai Language . . . . . . . . . . . . . . . .60
+2.4        Pages to be Requested . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .61
+2.5        Digit Input . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .62
+3          Abbreviations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .63
+4          References . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .64
+
+Semiconductor Group                                      5                                                1997-07-01
+                                                                          SDA 5273-2C
+
+                                                                     Delta Specification
+
+1          Delta Specification
+
+1.1        General Information
+The SDA 5273-2C is a powerful one-chip videotext decoder with all the display features
+of his “big brother” SDA 5273 but with a very simple command interface for reduced
+external software.
+The whole documentation of the MEGATEXT® SDA 5273 is also valid for
+COMPACTTEXT SDA 5273-2C except for the differences which are described in
+chapter 1.2 “Differences to the MEGATEXT® Volume 1 Documentation” on page 9.
+After power-on of the system, the setup parameters for CTX must be initialized by the
+external controller. These setup parameters are read every time when necessary by the
+SDA 5273-2C. The complete page management is done on chip. TOP and FLOF
+detection is done automatically, as well as the acquisition of packet 8/30/1, 8/30/2 or
+VPS and WSS data. The initial teletext page is taken from packet 8/30 (if present) or from
+the setup parameter or from the 5th FLOF link (if present).
+The user has several choices to enter a page request. One way is entering a page
+number for a new display page with the “DIGIT” commands. It is also possible to enter
+a page request by a “page catching” or with the colour keys RED, GREEN, YELLOW,
+and CYAN. These keys have different meanings depending on the current request mode
+(simple, TOP, FLOF). In all cases only the new display page has to be entered and all
+following page requests are automatically done by the firmware depending on the
+current mode.
+Some additional status information is also available (i.e. TOP, FLOF, page found…) for
+generating individual messages like “page xxx not broadcasted” by the external
+controller (return parameter).
+For page acquisition a maximum of 10 pages (+ 2 chapters for x/26) is available. After
+reset, the SDA 5273-2C is in the “simple mode”, that means the initial page (page 100)
+and the following 9 pages are requested. The processor will start with the picture mode.
+SDA 5273-2C automatically changes to the page trace mode as soon as the page trace
+is stable.
+The user has the possibility to block up to 4 of the 10 available pages (with the list page
+command) for so-called favourite or list pages. These pages are favourite page numbers
+of the user, programmed for each program individually, and stored for example in the
+NVM of the TV. These pages can not be removed by the automatic TOP or FLOF
+requests. In the list mode, a special menu in row 24 can be generated for easy page
+selection by use of the remote control‘s colour keys.
+In TOP mode, the BTT and a given number of AITs are immediately requested. Then the
+memory is filled with the next block page, group page and so on (see below). A standard
+TOP title is also written to row 24 of the display memory. TOP mode is only switched on
+automatically if more than 10 pages are marked in the BTT.
+
+
+Semiconductor Group                         6                                   1997-07-01
+                                                                        SDA 5273-2C
+
+                                                                    Delta Specification
+
+In FLOF mode, the four link pages and the index page of the display chapter given by
+x/27/0000 are requested.
+No page request will be made twice.
+For storing packets x/26, two chapters are reserved. With the help of these two chapters,
+it is possible to make visible all characters with diacritical marks and from G2 and G3
+characterset.
+Packets x/27/0000 are compressed and stored in Row 25 of each Chapter.
+The reception of Packets 8/30/0/1 and 8/30/2/3 is always enabled.
+
+1.1.1       Page Request Priority Table
+Pages are requested in the order of their priority until the memory space is exhausted.
+The priority of all pages is fixed in table 1.
+Table 1
+                              Display page                                 high
+                               LIST pages
+           Basic TOP table
+ Additional information table pages              FLOF links 1 - 4
+           Next block page
+          Next group page
+                                                 FLOF index link
+           Last seen page
+          Next pages of BTT                      Last seen page
+                      Next pages of page trace or
+                       Next pages in binary order                           low
+
+
+
+
+Semiconductor Group                          7                                1997-07-01
+                                                                            SDA 5273-2C
+
+                                                                     Delta Specification
+
+1.1.2      Memory Configuration
+The following table shows the internal memory allocation of the SDA 5273-2C.
+In all memory configurations, up to 10 pages are available for page acquisition. If block 1
+is used for graphics or block 3 for outer screen display, byte 4 and byte 3 of block 2 can
+be used for page acquisition.
+Table 2
+             Byte 5       Byte 4        Byte 3       Byte 2        Byte 1       Byte 0
+                                   Reserved for PU work space
+                                       + DRCS definition
+                                        + Packet 8/30/1
+ Block 0
+                                        + Packet 8/30/2
+                                             + VPS
+                                             + WSS
+             BTT
+              +            ACQ         ACQ         ACQ         ACQ         ACQ
+ Block 1
+             X/26       (Chapter 4) (Chapter 3) (Chapter 2) (Chapter 1) (Chapter 0)
+           -Memory
+          Packet-
+                         DISPLAY      DISPLAY
+           Buffer
+ Block 2                    or           or         DISPLAY      DISPLAY       DISPLAY
+             +
+                           ACQ          ACQ
+         page trace
+             Inhibit-
+            Update-
+             Table         ACQ         ACQ         ACQ         ACQ         ACQ
+ Block 3
+               +        (Chapter 9) (Chapter 8) (Chapter 7) (Chapter 6) (Chapter 5)
+              X/26
+           -Memory
+
+Related register: Memory Allocation Register IAT(2:0), refer to chapter 1.2.5
+
+
+
+
+Semiconductor Group                         8                                   1997-07-01
+                                                                           SDA 5273-2C
+
+                                                                      Delta Specification
+
+1.1.3       Additional Features in COMPACTTEXT compared to MEGATEXT®
+•   Multiple window function for OSD in TV/TXT-mode
+•   Twist mode
+•   Non-latin based language support (cyrillic, arabic, greek, hebrew)
+•   Simple command interface to the external controller
+•   List mode (user pages)
+•   More internal page memory (up to 10 pages)
+•   Page catching
+•   Automatic detection and processing of text in Line 16
+•   Automatic detection and storing of VPS in line 16
+•   Reception and decoding of Wide Screen Signaling (WSS) in Line 23
+•   Reception and decoding of Video Program Service (VPS) in line 16
+•   Reception and decoding of Program Delivery Control (PDC) data via packet 8/30
+•   TOP and FLOF support
+
+1.2         Differences to the MEGATEXT® Volume 1 Documentation
+
+1.2.1       General Differences
+The firmware initializes the display mask register OSMR, ISMR0, ISMR1,BOXMR0 and
+BOXMR1 to 00 00 00 00 00 00H. Therefore, the display generator uses all 6 attribute
+bytes of the character display words in block 2 and 3.
+To prevent the interpretation of byte position 5 attributes of a character display word, the
+user software has to initialize the above mentioned display mask registers to
+FF 00 00 00 00 00H and the related control registers OSDW, ISDW0, ISDW1, BOXDW0
+and BOXDW1 must be 00 xx xx xx xx xxH (xx means customer-specific values that
+depend on the application).
+An example for COMPACTTEXT initialization is given in this document. Refer to
+chapter 2.1 “Example for COMPACTTEXT Initialization” on page 54.
+
+1.2.2       Firmware Overview
+This respective part of the MTX document is completely replaced by this document, the
+COMPACTTEXT Delta Specification.
+
+1.2.3       ACQ Reference
+This respective part of the MTX document is completely replaced by this document, the
+COMPACTTEXT Delta Specification and Application Notes for COMPACTTEXT.
+
+1.2.4       Command Interface
+This respective part of the MTX document is completely replaced by the
+COMPACTTEXT command interface description which is part of COMPACTTEXT
+Delta Specification.
+
+Semiconductor Group                          9                                   1997-07-01
+                                                                         SDA 5273-2C
+
+                                                                  Delta Specification
+
+1.2.5      M3L-Bus Register
+The registers R 2 - R 5 have to be initialized as follows:
+                                   R2 / PB_LENGTH
+     0          0           0          1          0          0       0            1
+
+
+                                    R3 / PB_ADR_2
+     0          1           0          1          1          0       0            0
+
+
+                                    R4 / PB_ADR_1
+     0          0           0          1          0          0       1            0
+
+
+                                    R5 / PB_ADR_0
+     0          0           0          0          0          0       0            0
+
+
+
+The following registers are not defined in COMPACTTEXT:
+FREE CHAP CHAIN control register             : R40, R41, R42, R43, R44, R45
+FREE P80 CHAIN control register              : R64, R65, R66, R67, R68, R69
+FREE P40 CHAIN control register              : R72, R73, R74, R75, R76, R77
+MEMORY ALLOCATION register                   : R91, R92, R93
+ACQUISITION control register                 : R105, R106
+TOP COM BAS register                         : R120, R121, R122
+PAGE TRACE register                          : R123, R124, R125
+
+
+
+
+Semiconductor Group                         10                                1997-07-01
+                                                                                   SDA 5273-2C
+
+                                                                            Delta Specification
+
+The following register group (Memory Allocation Register IAT_2-IAT0) has a different
+meaning in COMPACTTEXT than in MEGATEXT®. Be careful not to copy the respective
+MTX code.
+                                         R88 / IAT_2
+        0       blk3_by4   blk3_by3   blk3_by2        blk3_by1   blk3_by0      0        blk2_by4
+
+
+                                         R89 / IAT_1
+     blk2_by3      0          0          0               0       blk1_by4   blk1_by3    blk1_by2
+
+
+                                         R90 / IAT_0
+     blk1_by1   blk1_by0      0          0               0          0          0           0
+
+
+Each bit of the memory allocation register IAT(2:0) enables 1Kbyte of the internal
+memory for page acquisition.
+1:      Chapter is enabled for page acquisition
+0:      Chapter is disabled for page acquisition
+
+
+
+
+Semiconductor Group                              11                                    1997-07-01
+                                                                         SDA 5273-2C
+
+                                                                    Delta Specification
+
+1.3        Command Directory
+This chapter contains a list of commands from the COMPACTTEXT command interface
+MCI in alphabetical order. The documentation for each command contains a statement
+about the command’s purpose, a description of its input parameters with used parameter
+registers, and a description of its return values with used parameter registers. The
+documentation contains additional important comments for some functions that a
+designer needs in order to properly use the command.
+
+1.3.1      How to Use an MCI Command
+Set all MCI input parameters as described.
+Set the CMD RUN bit in MCI input parameter register “MCI3_1” bit position MCI3_1_0
+to activate MCI handshake.
+Transmit the MCI command to subaddress MCI COMMAND (see MEGATEXT®
+documentation volume 1, chapter “M3L-Bus Registers Programmers Reference”).
+As long as the MCI command is in execution, the CMD RUN bit will be in the 1 condition.
+Use a polling technique to detect whether the CMD RUN bit has changed into the 0
+condition.
+If the CMD RUN bit is in the 0 condition, the MCI is ready to receive a new command.
+Always evaluate the return parameters, especially the error code.
+
+1.3.2      Command Handshake
+An MCI command can be given only if the previous command is finished. The CMD RUN
+bit shows the command status. As long as it is in the 1 condition, a command is in
+execution. The external controller must check this bit before giving a new command. The
+user is responsible for setting the CMD RUN bit before giving the MCI command. The
+CMD RUN bit is reset to 0 by the internal firmware after the command is executed.
+                             MCI3_1 / COMMAND STATUS
+      0        0         0          0          0         0           0       CMD_RUN
+
+
+CMD_RUN:                  MCI command running flag
+                          1: MCI command is in execution.
+                          0: MCI command is finished.
+
+
+
+
+Semiconductor Group                       12                                 1997-07-01
+                                                                      SDA 5273-2C
+
+                                                                  Delta Specification
+
+1.3.3      Error Code
+Some commands return an error code to acknowledge the command result. It looks as
+follows:
+                                  MCI3_2 / ERROR CODE
+  ERR_7      ERR_6        ERR_5      ERR_4        ERR_3   ERR_2    ERR_1     ERR_0
+
+
+ERR(7:0)             Error-code bits are explained in the command description. Unless
+                     stated otherwise, MCI3_2 is used for the error-code register.
+
+1.3.4      MCI Command Table
+The following table shows the command name/command number assignment:
+Table 3
+Command Name                                              Command Number
+                                                          (Decimal)
+CALL SUBROUTINE                                           34
+CLOCK                                                     12
+CURSOR DOWN                                               19
+CURSOR UP                                                 18
+CYAN                                                      17
+DIGIT 0                                                   23
+DIGIT 1                                                   24
+DIGIT 2                                                   25
+DIGIT 3                                                   26
+DIGIT 4                                                   27
+DIGIT 5                                                   28
+DIGIT 6                                                   29
+DIGIT 7                                                   30
+DIGIT 8                                                   31
+DIGIT 9                                                   32
+GREEN                                                     15
+HOLD                                                      10
+INDEX PAGE                                                07
+INHIBIT UPDATE S/P-C                                      35
+LAST SEEN PAGE                                            38
+
+
+Semiconductor Group                          13                            1997-07-01
+                                     SDA 5273-2C
+
+                                 Delta Specification
+
+Table 3 (cont’d)
+Command Name               Command Number
+                           (Decimal)
+LIST MODE                  06
+LIST PAGE                  13
+MIX MODE                   04
+MOVE MEMORY SEGMENT        33
+NEXT PAGE                  01
+PAGE CATCHING OFF          36
+PICTURE MODE               02
+PREVIOUS PAGE              05
+RED                        14
+RESET ACQ                  00
+RESET INTQ                 20
+REVEAL                     11
+SEARCH PAGE                37
+SIZE                       09
+SIZE OFF                   21
+START NEW REQUEST          39
+STORE OK                   22
+SUBPAGE MODE               08
+TEXT MODE                  03
+YELLOW                     16
+
+
+
+
+Semiconductor Group   14                  1997-07-01
+                                                                          SDA 5273-2C
+
+                                                                     Delta Specification
+
+1.3.5       Command Description
+
+1.3.5.1     Call Subroutine (No. 34)
+Calls the subroutine given by its call address. This command is only relevant for
+customers using downloadable RAM-modules.
+Input Parameters:          Subroutine call address. The subroutine call address is the bi-
+                           nary IRAM address given in the setup parameters.
+Return Values:             Depends on the called subroutine.
+Error Code
+Table 4
+ERR (7:0)                 Description
+0                         Command execution was successful.
+1 – 255                   Not defined
+
+Comment:                   The subroutine call address bits must be written over
+                           M3L-Bus data port 0 or 1.
+
+1.3.5.2     Clock (No. 12)
+In picture mode, this command shows the current time on the TV screen from the last
+8 characters of each TTX page header. If the command is given again or if text mode is
+chosen, the clock display is switched off.
+Input parameters:          None.
+Return values:             None.
+Comments:                  For position and attributes of the clock, refer to the setup pa-
+                           rameters.
+
+1.3.5.3     Cursor Down (No. 19)
+In text or mix mode (TOP, FLOF, simple or list) the PAGE CATCHING feature is
+activated. This command searches the next page number beginning from row 1 /
+column 0 of the display page downward (three digits from 0…9 immediately following
+each other with a leading blank) and highlights it. If any page number is already
+highlighted search is started from that position. After reaching row 23 / column 37 of the
+display chapter, search is started again at the top of the page.
+Input parameters:          None.
+Return values:             None.
+Comments:                  The page catching function is quit by any other page selection
+                           method.
+
+
+Semiconductor Group                        15                                   1997-07-01
+                                                                           SDA 5273-2C
+
+                                                                      Delta Specification
+
+1.3.5.4      Cursor Up (No. 18)
+In text or mix mode (TOP, FLOF, simple or list) the PAGE CATCHING feature is
+activated. This command searches beginning from row 23 / column 37 of the display
+page the next page number upward (three digits from 0…9 immediately following each
+other with a leading blank) and highlights it. If any page number is already highlighted
+search is started from that position. After reaching row 1 / column 0 of the display
+chapter search is started again in row 23 / column 37.
+Input parameters:            None.
+Return values:               None.
+Comments:                    The page catching function is quit by any other page selection
+                             method.
+
+1.3.5.5      Cyan (No. 17)
+Depending on the current mode, the display chapter is changed to the page number
+indicated by the cyan button.
+•   In TOP mode, this is the next available block page marked in the BTT.
+•   In FLOF mode, it is the fourth link of packet x/27 of the current display page.
+•   In list mode, it is the list#4 page.
+•   In simple mode, it is the next available page in the next hundred group.
+•   In subpage mode, this button is not defined.
+After changing the display chapter, the new page requests are automatically done.
+Input parameters:            None.
+Return values:               None.
+Comments:                    Setting any other page selecting method quits this one. If a
+                             new page request is done, the current page number will be
+                             written in row 0 of the display chapter.
+
+
+
+
+Semiconductor Group                          16                                 1997-07-01
+                                                                          SDA 5273-2C
+
+                                                                     Delta Specification
+
+1.3.5.6    Digit 0 (No. 23)
+The digit 0 is added to the page number and written to the actual column position of row
+0 of the display memory. This command is used for numeric selection of a page. 3 digits
+(4 in subpage mode) must be given one after another to select a new page. After
+entering the third digit for the page number (the fourth in subpage mode) the display
+chapter will change and the page request of the complete page number will be executed.
+Depending on the current mode (TOP, FLOF, simple or list), all other page requests are
+automatically done in the background.
+Input parameters:         None.
+Return values:            None.
+Comments:                 Setting any other page selecting method quits this one. In-
+                          complete page numbers in the first 8 columns of the header
+                          are replaced by “-”. The first digit of the page number must be
+                          > 0 and ≤ 8. For format of the first 8 characters in row 0 of the
+                          display memory refer to the user defined characters UDC.
+
+1.3.5.7    Digit 1 (No. 24)
+This command has the same meaning as “DIGIT 0” except that the digit 1 is added to
+the page number.
+
+1.3.5.8    Digit 2 (No. 25)
+This command has the same meaning as “DIGIT 0” except that the digit 2 is added to
+the page number.
+
+1.3.5.9    Digit 3 (No. 26)
+This command has the same meaning as “DIGIT 0” except that the digit 3 is added to
+the page number.
+
+1.3.5.10   Digit 4 (No. 27)
+This command has the same meaning as “DIGIT 0” except that the digit 4 is added to
+the page number.
+
+1.3.5.11   Digit 5 (No. 28)
+This command has the same meaning as “DIGIT 0” except that the digit 5 is added to
+the page number.
+
+1.3.5.12   Digit 6 (No. 29)
+This command has the same meaning as “DIGIT 0” except that the digit 6 is added to
+the page number.
+
+Semiconductor Group                        17                                  1997-07-01
+                                                                         SDA 5273-2C
+
+                                                                     Delta Specification
+
+1.3.5.13     Digit 7 (No. 30)
+This command has the same meaning as “DIGIT 0” except that the digit 7 is added to
+the page number.
+
+1.3.5.14     Digit 8 (No. 31)
+This command has the same meaning as “DIGIT 0” except that the digit 8 is added to
+the page number.
+
+1.3.5.15     Digit 9 (No. 32)
+This command has the same meaning as “DIGIT 0” except that the digit 9 is added to
+the page number.
+
+1.3.5.16     Green (No. 15)
+Depending on the current mode, the display chapter is changed to the page number
+indicated by the green button.
+•   In TOP mode, this is the next available page marked in the BTT.
+•   In FLOF mode, it is the second link of packet x/27 of the current display page.
+•   In list mode, it is the list#2 page.
+•   In simple mode, it is the next available page in binary order.
+•   IN subpage mode, it is the subpage with next higher subpage number.
+After changing the display chapter, the new page requests are automatically done.
+Input parameters:            None.
+Return values:               None.
+Comments:                    Setting any other page selecting method quits this one. If a
+                             new page request is done, the current page number will be
+                             written in row 0 of the display chapter.
+
+1.3.5.17     Hold (No. 10)
+This command stops the acquisition of the current display chapter. If the hold command
+is given again, the current page appears (corresponding return parameters STOP_DIS).
+Input parameters:            None.
+Return values:               None.
+Comments:                    None.
+
+
+
+
+Semiconductor Group                         18                                 1997-07-01
+                                                                            SDA 5273-2C
+
+                                                                       Delta Specification
+
+1.3.5.18   Index Page (No. 07)
+This command switches the display page
+• in FLOF mode to the 5th link (index page).
+• if there is no FLOF mode to the initial page of packet 8/30.
+• if there is no packet 8/30 to the initial page given in the setup parameters (IP_M,
+  IP_PT, IP_PU).
+Input parameters:             None.
+Return values:                None.
+Comments:                     None.
+
+1.3.5.19   Inhibit Update S/P-C (No. 35)
+This command defines display memory parts which are forbidden to be overwritten by
+the S/P-C. Any number of inhibit update windows can be defined. In between these
+windows bytes 0 - 4 of the CDW are always blocked for the S/P-C. The window can be
+closed again by using the bits ALL and UPDATE. See table 5 below for an explanation
+of all combinations ALL / UPDATE.
+
+Input Parameters
+                                      MCI0_0 / MODE_1
+      0          0            0          0          0          0         ALL      UPDATE
+
+
+UPDATE:                       This bit forces the S/P-C to update the specified window again
+                              with teletext data.
+                              1: The specified inhibit update window is cancelled.
+                              0: The specified window is not updated anymore by the
+                                 S/P-C.
+ALL:                          1: The total memory of block 2 is influenced by this com-
+                                 mand.
+                              0: Only the window defined by the COORDINATE registers is
+                                 influenced by this command
+Table 5
+ALL                  UPDATE
+0                    0                                  No update of the defined window.
+0                    1                                  Update of the defined window.
+
+
+
+
+Semiconductor Group                           19                                 1997-07-01
+                                                                            SDA 5273-2C
+
+                                                                       Delta Specification
+
+Table 5
+ALL                UPDATE
+1                  0                                     No part of the display memory will
+                                                         be updated.
+1                  1                                     The total display memory
+                                                         (block 2) will be updated.
+
+                        MCI0_4 / COORDINATE_ROW_START
+      0        0            0       S_ROW_4        S_ROW_3   S_ROW_2   S_ROW_1    S_ROW_0
+
+
+                       MCI0_3 / COORDINATE_COLUMN_START
+      0        0        S_COL_5     S_COL_4        S_COL_3   S_COL_2    S_COL_1       S_COL_0
+
+
+                         MCI0_2 / COORDINATE_ROW_END
+      0        0            0       E_ROW_4        E_ROW_3   E_ROW_2   E_ROW_1    E_ROW_0
+
+
+                       MCI0_1 / COORDINATE_COLUMN_END
+      0        0        E_COL_5     E_COL_4        E_COL_3   E_COL_2    E_COL_1       E_COL_0
+
+
+The COORDINATE registers define the start and end, row and column addresses of the
+inhibit update windows. The end address must always be higher than the start address.
+Return Values:              None.
+Table 6
+Error Code
+ERR (7:0)                 Description
+0                         Command execution was successful.
+1 – 255                   Not defined
+
+Comments:                   Activate and disactivate of the defined inhibit update windows
+                            can be done with the bit ENA_INHIBIT_UPDATE in the setup
+                            parameter.
+
+
+
+
+Semiconductor Group                           20                                  1997-07-01
+                                                                            SDA 5273-2C
+
+                                                                        Delta Specification
+
+1.3.5.20   Last Seen Page (No. 38)
+This command changes the display page one displayed before the current one.
+Input parameters:         None.
+Return values:            None.
+Comments:                 None.
+
+1.3.5.21   List Mode (No. 06)
+This command switches on the list mode and offers a single line menu similar to the
+FLOF menu. This line contains the stored list page numbers which can be selected by
+the appropriate colour buttons. If there are less than 4 list pages stored, a “???” will
+appear in some buttons. If the list page is a subpage (subcode unequal 0000h or 3F7Fh)
+the subpage number will also appear. If this command is executed again,
+COMPACTTEXT will return to the last chosen text mode (TOP, FLOF or simple).
+Input parameters:         None.
+Return values:            None.
+Comments:                 If the list mode is switched on, SDA 5273-2C will generate a
+                          status line in the display memory. Each field of this line will get
+                          a different background colour (red, green, yellow, cyan) and
+                          black as a foreground colour. If the field contains a subpage
+                          number, the page number and the subpage number will be
+                          separated by a slash (“/”). The complete page number is pre-
+                          ceded by 2 leading blanks. If the list page is only a basic page
+                          in subpage don’t care mode, this page number is surrounded
+                          by 4 leading and 3 filling blanks.
+Table 7
+Column Position                    0-9           10 - 19         20 - 29         30 - 39
+LIST-PAGE #                          0              1               2               3
+Example                            301             ???          422/0004       409/0004
+Colour                             red            green          yellow           cyan
+
+
+
+
+Semiconductor Group                        21                                    1997-07-01
+                                                                            SDA 5273-2C
+
+                                                                    Delta Specification
+
+1.3.5.22    List Page (No. 13)
+This command adds / removes a list page (a favourite page) to / from the page memory.
+If the list page to be added is already requested, only the status of the page is changed.
+List pages can only be removed by the list command or after reset. If the memory is full,
+the page with the lowest priority is automatically removed.
+Input parameters
+                                MCI1_5 / PRQ_RECORD_4
+     0          0          0          0           0         M2         M1          M0
+
+
+                                MCI1_4 / PRQ_RECORD_3
+    PT3        PT2        PT1        PT0         PU3        PU2        PU1        PU0
+
+
+                                MCI1_3 / PRQ_RECORD_2
+     0         MT2        MT1        MT0         MU3        MU2        MU1        MU0
+
+
+                                MCI1_2 / PRQ_RECORD_1
+     0          0         HT1        HT2         HU3        HU2        HU1        HU0
+
+
+All above listed request bits have the same meaning as defined in the WST.
+                                  MCI1_1 / RESERVED
+     0          0          0          0           0          0          0          0
+
+
+                                  MCI1_0 / LIST_MODE
+     0          0          0         LC_1        LC_0       SDC      ADD/REM       0
+
+
+SDC:                       Subpage don’t care mode:
+                           1: The list page is a running-through subpage.
+                           0: The list page is a subpage.
+ADD/REM:                   Add or remove a list page:
+                           1: The list page is added to the page memory.
+                           0: The list page of the given list colour is removed from the
+                              page memory.
+LC_1...0:                  List colour:
+                           0: The list page is assigned to the red colour button.
+                           1: he list page is assigned to the green colour button.
+                           2: The list page is assigned to the yellow colour button.
+                           3: The list page is assigned to the cyan colour button.
+
+
+Semiconductor Group                         22                                 1997-07-01
+                                                                     SDA 5273-2C
+
+                                                                 Delta Specification
+
+Return values:           None.
+Comments:                The command list mode offers a menu line that shows the
+                         stored list pages.
+Table 8
+Error Code
+ERR (7:0)               Description
+0                       Command execution was successful.
+1                       The given list colour is already used
+2                       No memory space available to add this page
+3                       The given page is already a list page
+4                       The given list colour is not used (remove)
+5 – 255                 Not defined
+
+1.3.5.23    Mix Mode (No. 04)
+This command toggles between background colour and transparent background colour
+(text mode - mix mode) or between foreground colour and transparent foreground colour
+(picture mode - mix mode).
+Input parameters:        None.
+Return values:           None.
+Comments:                None.
+
+
+
+
+Semiconductor Group                     23                                1997-07-01
+                                                                    SDA 5273-2C
+
+                                                                Delta Specification
+
+1.3.5.24   Move Memory Seg (No. 33)
+This command moves any internal source memory byte segment to an internal
+destination memory byte segment. Substitution capabilities are supported.
+Input Parameters are Source Segment Start Address, Source Segment End Address,
+Destination Segment Start Address and the Substitution Parameters.
+
+Source Segment Start Address
+                      MCI0_5 / MOVE_SOURCE_SEG_START_2
+    0          0          0         0          BYT_5    BYT_4    BYT_3        BYT_2
+
+
+                      MCI0_4 / MOVE_SOURCE_SEG_START_1
+  BYT_1      BYT_0      BLK_2     BLK_1        BLK_0    ROW_4    ROW_3       ROW_2
+
+
+                      MCI0_3 / MOVE_SOURCE_SEG_START_0
+  ROW_1      ROW_0      COL_5    COL_4         COL_3    COL_2    COL_1        COL_0
+
+
+BYT_5 – BYT_0:           Byte position of the internal memory doubleword.
+                         Only one BYT bit must be selected.
+BLK_2 – BLK_0:           Block of internal memory.
+                         0 ≤ block address ≤ 3.
+ROW_4 – ROW_0:           Internal memory row address.
+                         0 ≤ row address ≤ 25.
+COL_5 – COL_0:           Internal memory column address.
+                         For row address = 0 - 24 → 0 ≤ column address ≤ 39.
+                         For row address = 25 → 0 ≤ column address ≤ 23.
+
+
+
+
+Semiconductor Group                       24                                1997-07-01
+                                                                      SDA 5273-2C
+
+                                                               Delta Specification
+
+Source Segment End Address
+                      MCI0_2 / MOVE_SOURCE_SEG_END_2
+    0          0         0         0            0        0        0            0
+
+
+                      MCI0_1 / MOVE_SOURCE_SEG_END_1
+    0          0         0         0            0      ROW_4    ROW_3       ROW_2
+
+
+                      MCI0_0 / MOVE_SOURCE_SEG_END_0
+  ROW_1     ROW_0      COL_5    COL_4         COL_3    COL_2    COL_1        COL_0
+
+
+ROW_4 – ROW_0:          Row address for the end of memory source segment
+                        0 ≤ row address ≤ 25.
+COL_5 – COL_0:          Column address for the end of memory source segment
+                        For row address = 0 - 24 → 0 ≤ column address ≤ 39.
+                        For row address = 25 → 0 ≤ column address ≤ 23.
+
+Destination Segment Start Address
+                   MCI1_5 / MOVE_DESTINATION_SEG_START_2
+    0          0         0         0          BYT_5    BYT_4    BYT_3        BYT_2
+
+
+                   MCI1_4 / MOVE_DESTINATION_SEG_START_1
+  BYT_1      BYT_0     BLK_2     BLK_1        BLK_0    ROW_4    ROW_3       ROW_2
+
+
+                   MCI1_3 / MOVE_DESTINATION_SEG_START_0
+  ROW_1     ROW_0      COL_5    COL_4         COL_3    COL_2    COL_1        COL_0
+
+
+BYT_5 – BYT_0:          Byte position of the internal memory doubleword.
+                        Only one BYT bit must be selected.
+BLK_2 – BLK_0:          Block of internal memory.
+                        0 ≤ block address ≤ 3.
+ROW_4 – ROW_0:          Internal memory row address.
+                        0 ≤ row address ≤ 25.
+COL_5 – COL_0:          Internal memory column address.
+                        For row address = 0 - 24 → 0 ≤ column address ≤ 39.
+                        For row address = 25 → 0 ≤ column address ≤ 23.
+
+
+
+
+Semiconductor Group                      25                                1997-07-01
+                                                                               SDA 5273-2C
+
+                                                                       Delta Specification
+
+Substitution Parameters
+                  MCI1_1 / SUBSTITUTION_PATTERN_DISABLE
+SUBSDIS_7 SUBSDIS_6 SUBSDIS_5 SUBSDIS_4 SUBSDIS_3 SUBSDIS_2 SUBSDIS_1 SUBSDIS_0
+
+
+                      MCI1_0 / SUBSTITUTION_PATTERN
+  SUBS_7     SUBS_6   SUBS_5       SUBS_4        SUBS_3    SUBS_2       SUBS_1      SUBS_0
+
+
+SUBSDIS(7:0):             Substitution pattern disables/enables the associated substitu-
+                          tion pattern bit for substitution. So a selection of bits to be sub-
+                          stituted by the given substitution pattern is possible.
+                          0: Substitution is enabled.
+                          1: Substitution is disabled.
+SUBS(7:0):                Substitution value. Only bits which are enabled by the associ-
+                          ated substitution pattern disable bit will be substituted.
+                              MCI3_3 / MOVE_CONTROL
+ WINDOWS     BINARY       0       MOV_DIS        SUB_EN        0           0           0
+
+
+SUB_EN:                   Substitution enable
+                          1: All bytes of the selected memory segment are substituted
+                             with the reference value of the substitute pattern.
+                          0: Substitution is disabled.
+MOV_ DIS:                 Move disable
+                          1: Moving any byte of the selected byte segment is disabled.
+                          0: Each byte is moved to the destination address.
+BINARY:                   1: The binary address scheme is assumed. Row 4 - row 0
+                             and col 5 - col 1 of move source reg start and end are in-
+                             terpreted as binary address bits. Col 0 has don’t care val-
+                             ue.
+                          0: The row/col address scheme is assumed.
+WINDOWS:                  1: The address given in move source seg start is interpreted
+                             as the top left corner of a window and the address in move
+                             source seg end the bottom right corner. The column and
+                             row address in move source seg end must be bigger than
+                             move source seg start.
+                          0: Continuous row/col address scheme is assumed.
+Return Values:            Address of actual destination: mov destination seg start.
+
+
+
+
+Semiconductor Group                         26                                    1997-07-01
+                                                                    SDA 5273-2C
+
+                                                                Delta Specification
+
+Comments
+• A byte segment can be 1 to 1024 bytes and must be inside a chapter.
+• Source segment size must fit into the destination chapter.
+• Following segments can be selected:
+  Selection of 1 byte segment by theBYT_5 to BYT_0 bits is possible. The segment
+  length is determined by the move source seg start and move source seg end
+  parameters. The destination byte segment can be at any byte position of a
+  doubleword.
+• Minimum source segment start address of a chapter is row/column = 0/0.
+  Maximum source segment start address of a chapter is row/column = 25/23.
+  Minimum source segment end address of a chapter is row/column = 0/0.
+  Maximum source segment end address of a chapter is row/column = 25/23.
+  Minimum destination segment start address of a chapter is row/column = 0/0.
+  Maximum destination segment start address of a chapter is row/column = 25/23.
+
+1.3.5.25   Next Page (No. 01)
+This command changes the display page to the next page:
+• Binary mode:            Next page = display page + 1
+• Page trace mode:        Next page = next available page in the page trace in
+                          ascending order.
+Input parameters:         None.
+Return values:            None.
+Comments:                 None.
+
+1.3.5.26   Page Catching Off (No. 36)
+Switches off the page catching feature.
+Input parameters:         None.
+Return values:            None.
+Comments:                 None.
+
+1.3.5.27   Picture Mode (No. 02)
+Switches from any text mode to TV mode. The switch is done by stopping the S/P-C and
+setting the foreground and background transparent bits in the character display word
+to 1 (transparent). All acquisition tasks are continued in the background.
+Input parameters:         None.
+Return values:            None.
+Comments:                 None.
+
+
+
+Semiconductor Group                       27                              1997-07-01
+                                                                           SDA 5273-2C
+
+                                                                       Delta Specification
+
+1.3.5.28     Previous Page (No. 05)
+This command changes the display page to the previous page:
+• Binary mode:              Previous page = display page - 1
+• Page trace mode:          Previous page = next available page in the page trace in
+                            descending order
+Input parameters:           None.
+Return values:              None.
+Comments:                   None.
+
+1.3.5.29     Red (No. 14)
+Depending on the current mode, the display chapter is changed to the page number
+indicated by the red button.
+•   In TOP mode, this is the previous available page marked in the BTT.
+•   In FLOF mode, this is the first link of packet x/27 of the current display page.
+•   In list mode, this is the list#1 page.
+•   In simple mode, this is the previous available page in binary order.
+•   In subpage mode, this is the subpage with next lower subpage number.
+After changing the display chapter, the new page requests are automatically done.
+Input parameters:           None.
+Return values:              None.
+Comments:                   Setting any other page selecting method quits this one. If a
+                            new page request is done, the current page number will be
+                            written in row 0 of the display chapter.
+
+1.3.5.30     Reset Acq (No. 00)
+This command initializes COMPACTTEXT for teletext reception and should be given
+after power up and each channel change. Before invoking this command, all setup
+parameters must be defined.
+Input parameters:           Setup parameters.
+Return values:              None.
+Comments:                   None.
+
+
+
+
+Semiconductor Group                          28                                  1997-07-01
+                                                                          SDA 5273-2C
+
+                                                                   Delta Specification
+
+1.3.5.31   Reset Intq (No. 20)
+This command resets the pin INTQ, reads out the interrupt request source bits and
+resets the interrupt request source bits.
+Input parameters:        None.
+
+Return values
+                                    MCI3_5 / IRQS
+    0      REC_WSS    TEXT_INT        0           0     REC_VPS       0           0
+
+
+Comments:                For a description of the bits please refer to the chapter 1.6.
+
+1.3.5.32   Reveal (No. 11)
+All hidden characters are revealed. Giving this command again, hides these characters
+again.
+Input parameters:        None.
+Return values:           None.
+Comments:                None.
+
+1.3.5.33   Search Page (No. 37)
+This command returns the chapter address of the given page number.
+
+Input parameters
+                               MCI1_5 / Magazine number
+    0            0        0           0           0      MAG_2      MAG_1      MAG_0
+
+
+                                 MCI1_4 / Page number
+   PT_3      PT_2       PT_1        PT_0         PU_3    PU_2        PU_1       PU_0
+
+
+Return values
+                         MCI1_2 / Destination_Address_2
+    0            0        0           0          By_5     By_4       By_3       By_2
+
+
+                         MCI1_1 / Destination_Address_1
+   By_1       By_0      Bl_2         Bl_1        Bl_0      0          0           0
+
+
+
+
+Semiconductor Group                         29                               1997-07-01
+                                                                         SDA 5273-2C
+
+                                                                 Delta Specification
+
+                            MCI1_0 / Destination_Address_0
+    0            0          0             0        0      0          0          0
+
+
+Table 9
+Error Code
+ERR (7:0)                   Description
+0                           Page found
+1                           Page not found
+2 – 255                     Not defined
+
+Comments:                   None.
+
+1.3.5.34    Size (No. 09)
+This command toggles between the three possible display sizes in the following order:
+• Normal size: Row 0 - 24 are shown in normal height.
+• Double size upper half: Row 0 - 11 are shown in double height, row 24 in normal
+  height.
+• Double size lower half: Row 12 - 23 are shown in double height, row 24 in normal
+  height.
+Input parameters:           None.
+Return values:              None.
+Comments:                   None.
+
+1.3.5.35    Size Off (No. 21)
+Switches directly back to normal height if COMPACTTEXT has been in double height
+mode by giving the command size.
+Input parameters:           None.
+Return values:              None.
+Comments:                   None.
+
+
+
+
+Semiconductor Group                           30                            1997-07-01
+                                                                       SDA 5273-2C
+
+                                                                  Delta Specification
+
+1.3.5.36   Start New Request (No. 39)
+This command generates a new page request starting from the given display page and
+changes the current display page.
+
+Input parameters
+                              MCI1_5 / Magazine number
+    0            0        0          0           0      MAG_2      MAG_1      MAG_0
+
+
+                                MCI1_4 / Page number
+   PT_3       PT_2       PT_1       PT_0        PU_3     PU_2       PU_1       PU_0
+
+
+Return values:            None.
+Comments:                 None.
+
+1.3.5.37   Store OK (No. 22)
+If page catching mode is activated by the commands cursor up/down, COMPACTTEXT
+will change to the highlighted page number. All new page requests are automatically
+done depending on the current text mode (TOP, FLOF, list, simple).
+Input parameters:         None.
+Return values:            None.
+Comments:                 None.
+
+1.3.5.38   Subpage Mode (No. 08)
+If this command is given, the subpage mode is activated. That means that any subpage
+of the current basic display chapter can be requested. In that mode 4 digits must be
+given to specify a subpage. The subpage mode is terminated if this command is given
+again, or if any other page select method (i.e. page catching) is used. With the colour
+keys, the next and the previous subcode can be selected.
+Input parameters:         None.
+Return values:            None.
+Comments:                 None.
+
+
+
+
+Semiconductor Group                        31                               1997-07-01
+                                                                         SDA 5273-2C
+
+                                                                    Delta Specification
+
+Table 10
+Column Position                            0-4               5-9             10 - 39
+Example                                      -                +            100/0004
+Colour                                      red             green            white
+
+1.3.5.39    Text Mode (No. 03)
+Switches from TV mode to text mode. The switch is done by resetting all transparent
+background and foreground bits in the CDW. Further on, any special text modes (i.e.
+double height, hold, reveal) are cleared.
+Input parameters:          None.
+Return values:             None.
+Comments:                  None.
+
+1.3.5.40    Yellow (No. 16)
+Depending on the current mode the display chapter is changed to the page number
+indicated by the yellow button.
+•   In TOP mode, this is the next available group or block page marked in the BTT.
+•   In FLOF mode, this is the third link of packet x/27 of the current display page.
+•   In list mode, this is the list#3 page.
+•   In simple mode, this is the next available page in the next tens group.
+•   In subpage mode this button is not defined.
+After changing the display chapter the new page requests are automatically done.
+Input parameters:          None.
+Return values:             None.
+Comments:                  Setting any other page selecting method quits this one. If a
+                           new page request is done, the current page number will be
+                           written in row 0 of the display chapter.
+
+
+
+
+Semiconductor Group                         32                                1997-07-01
+                                                                                 SDA 5273-2C
+
+                                                                             Delta Specification
+
+1.4             Setup Parameters
+The following table gives an overview of all possible setup parameters. These
+parameters are stored in block 0 / row 5 / column 0- 39 / byte 4 of the internal DRAM.
+Table 11
+Address = Block 0 / Row 5 / Byte 4
+Col.      Bit 7      Bit 6      Bit 5     Bit 4         Bit 3       Bit 2      Bit 1        Bit 0
+                     ENA_                                            ENA_    ENA_B1_B3
+  0     ENA_TOP                   0         0            0                                ENA_VBI
+                     FLOF                                         LINE 16/23   _ACQ
+                      ENA_                               ENA_
+        ENA_PAGE                          ENA_                      TIM_       TIM_         TIM_
+  1                 INHIBIT_   ENA_X26               INI_PAGE_8
+         _TRACE                           INTQ                     ROW_4      ROW_3        ROW_2
+                    UPDATE                                /30
+          TIM_       TIM_        TIM_      TIM_         TIM_        TIM_        TIM_        TIM_
+ 2
+         ROW_1      ROW_0       COL_5     COL_4        COL_3       COL_2       COL_1       COL_0
+ 3        TA_23      TA22       TA_21     TA_20        TA_19       TA_18       TA_17       TA_16
+ 4        TA_15      TA_14      TA_13     TA_12        TA_11         0         TA_9          0
+                                                     DISABLE                  CLOCK_       HEAD_
+ 5          0          0          0         0                        0
+                                                     _ROW_24                    OFF         OFF
+ 6       G0_S_7     G0_S_6     G0_S_5    G0_S_4       G0_S_3       G0_S_2     G0_S_1      G0_S_0
+ 7       G0_E_7     G0_E_6     G0_E_5    G0_E_4       G0_E_3       G0_E_2     G0_E_1      G0_E_0
+ 8       G2_S_7     G2_S_6     G2_S_5    G2_S_4       G2_S_3       G2_S_2     G2_S_1      G2_S_0
+ 9       G2_E_7     G2_E_6     G2_E_5    G2_E_4       G2_E_3       G2_E_2     G2_E_1      G2_E_0
+ 10         0       CHSNR_6    CHSNR_5   CHSNR_4     CHSNR_3      CHSNR_2    CHSNR_1      CHSNR_0
+ 11     TWIST1C14 TWIST1C13 TWIST1C12 TWIST1_4       TWIST1_3     TWIST1_2   TWIST1_1     TWIST1_0
+         NU_TE_     NU_TE_     NU_TE_    NU_TE_       NU_TE_       NU_TE_     NU_TE_      NU_TE_
+ 12
+          FR_7       FR_6       FR_5      FR_4         FR_3         FR_2       FR_1        FR_0
+ 13         0          1          0         1            1           1           1           1
+ 14         1          1        BLK2      BLK1         BLK0        ROW_4      ROW_3        ROW_2
+ 15      ROW_1      ROW_0       COL_5     COL_4        COL_3       COL_2       COL_1       COL_0
+ 16         0          0          0         0            0        NU_AIT_2   NU_AIT_1     NU_AIT_0
+17-24                                       User Set Table
+                                         D_HAM1_
+ 25         0          0          0                      0           0           0         P26_C8
+                                           ERR
+ 26     TWIST2C14 TWIST2C13 TWIST2C12 TWIST2_4       TWIST2_3     TWIST2_2   TWIST2_1     TWIST2_0
+ 27         0          0          0         0            0           0           0           0
+ 28         0          0          0         0            0           0           0           0
+ 29     WSS_CNT7 WSS_CNT6 WSS_CNT5 WSS_CNT4 WSS_CNT3 WSS_CNT2 WSS_CNT1 WSS_CNT0
+        NU_VALID_ NU_VALID_ NU_VALID_ NU_VALID_ NU_VALID_ NU_VALID_ NU_VALID_ NU_VALID_
+ 30
+         HEAD7     HEAD6     HEAD5     HEAD4     HEAD3     HEAD2     HEAD1     HEAD0
+ 31         0          0          0         0            0         IP_M2       IP_M1       IP_M0
+
+
+
+
+Semiconductor Group                             33                                       1997-07-01
+                                                                         SDA 5273-2C
+
+                                                                     Delta Specification
+
+Table 11
+Address = Block 0 / Row 5 / Byte 4 (cont’d)
+Col.     Bit 7     Bit 6     Bit 5      Bit 4     Bit 3      Bit 2      Bit 1       Bit 0
+ 32     IP_PT3    IP_PT2    IP_PT1     IP_PT0    IP_PU3     IP_PU2    IP_PU1       IP_PU0
+       VPS_WAIT_ VPS_WAIT_ VPS_WAIT_ VPS_WAIT_ VPS_WAIT_ VPS_WAIT_ VPS_WAIT_ VPS_WAIT_
+ 33
+           7         6         5         4         3         2         1         0
+
+
+ENA_VBI:                   1: The VBI Buffer is enabled.
+                           0: The VBI Buffer is disabled.
+ENA_B1_B3_ACQ:             1: Block 1 and block 3 are enabled for acquisition.
+                           0: Both blocks are disabled for acquisition.
+ENA_LINE16/23:             1: Automatic handling of the single data lines 16 and 23 is ac-
+                              tivated. VPS, WSS and text in line 16 are processed auto-
+                              matically by internal PU. After the command reset acq, the
+                              COMPACTTEXT sets the single data line register to line
+                              16. If VPS is detected in the given time period (VPS_WAIT
+                              in setup parameters). COMPACTTEXT toggles the single
+                              data line register between line 16 and line 23 to receive
+                              VPS and WSS in one field. If no VPS is detected, COM-
+                              PACTTEXT sets the single data line register to line 23. In
+                              this case, line 16 is enabled for text reception.
+                           0: Automatic handling of the single data lines 16 and 23 is
+                              disabled.
+ENA_FLOF:                  1: The automatic reception of linked FLOF pages is enabled.
+                           0: The automatic acquisition of linked FLOF pages is dis-
+                              abled.
+ENA_TOP:                   1: The automatic reception of TOP pages (including block
+                              pages, group pages and so on) is enabled.
+                           0: The automatic acquisition of TOP pages is disabled.
+ENA_INI_PAGE_8/30:         0: Automatic change of the initial page via 8/30 is disabled.
+                           1: Automatic change of the initial page via 8/30 is enabled.
+ENA_INTQ:                  1: If WSS or VPS is detected, the INTQ pin is set to high.
+                           0: Setting INTQ pin is disabled.
+ENA_X26:                   1: Request of packet 26 is enabled.
+                           0: Request of packet 26 is disabled.
+ENA_INHIBIT_UPDATE: 1: The inhibit update window is enabled.
+                    0: The inhibit update window is disabled.
+
+
+
+
+Semiconductor Group                         34                                   1997-07-01
+                                                                     SDA 5273-2C
+
+                                                                Delta Specification
+
+ENA_PAGE_TRACE:       1: The page trace is enabled for page request.
+                      0: The page trace is disabled for page request.
+TIM_ROW_(4:0):        Defines the display row address of the clock in picture mode.
+TIM_COL_(5:0):        Defines the display column address of the clock in picture
+                      mode.
+TA_(23:9):            Defines the parallel attributes of the clock (format is the same
+                      as in the CDW).
+HEAD_OFF:             1: During the rolling header mode row0 / col8 - col31 are not
+                         overwritten.
+                      0: During the rolling header mode these positions are over-
+                         written by the S/P-C with all incoming headers.
+CLOCK_OFF:            1: During the rolling header mode row0 / col32 - col39 are not
+                         overwritten.
+                      0: During the rolling header mode these positions are over-
+                         written by the S/P-C with the time information of all incom-
+                         ing headers.
+DISABLE_ROW_24:       0: Menuline in row24 is updated.
+                      1: Menuline in row24 of BDM will not be updated.
+G0_S_(7:0):           Define the lowest address of the G0 set to be substituted by
+                      PCS characters. This value must be bigger/equal than 20H.
+G0_E_(7:0):           Define the highest address of the G0 set to be substituted by
+                      PCS characters.This value must be smaller/equal than 7FH.
+G2_S_(7:0):           Define the lowest address of the G2 set to be substituted by
+                      PCS characters. This value must be bigger/equal than 20H.
+G2_E_(7:0):           Define the highest address of the G2 set to be substituted by
+                      PCS characters.This value must be smaller/equal than 7FH.
+CHSNR_(6:0):          Define the character set number which should be used for the
+                      G0-set. In the SDA 5273-2C, character sets 6, 38, 55 are in-
+                      tegrated. If the user wants to define a new character set, the
+                      CHSNR(6:0) has to be set to 63d. In this case, the language
+                      will be calculated accordingly to the USER SET TABLE which
+                      must be defined by the user. The USER SET TABLE (see be-
+                      low) must be initialized by the controller.
+TWIST1(4:0):          Defines the second “twisted” language after an ESCAPE
+                      Character. Any combinations of languages as defined in the
+                      language table are possible. The TWIST1(4:0) defines the
+                      twist language, if the language, defined by the header control
+                      bits C14…C12, is a latin based language.
+
+
+
+Semiconductor Group                   35                                   1997-07-01
+                                                                      SDA 5273-2C
+
+                                                                  Delta Specification
+
+TWIST1C(14:12):          Defines the language header control-bit combination of the
+                         “twisted” language.
+TWIST2(4:0):             Defines the second “twisted” language after an ESCAPE
+                         Character. Any combinations of languages as defined in the
+                         language table are possible. The TWIST2(4:0) defines the
+                         twist language, if the language, defined by the header control
+                         bits C14…C12, is a non-latin based language.
+TWIST2C(14:12):          Defines the language header control-bit combination of the
+                         “twisted” language.
+NU_TE_FR_(7:0):          These bits define the number of frames which have to pass
+                         without text reception, before the flag TEXT_INT is set.
+BLK(2:0), ROW(4:0),
+COL(5:0):                These bits define the start address of the subroutine to be
+                         called by the command call subroutine. The format of the ad-
+                         dress must be a valid address format.
+NU_AIT_(2:0):            Define the maximum number of AITs which are automatically
+                         requested by the ACQ (max 4).
+Table 12
+User Set Table
+     Column-Address               C12, C13, C14            Char. Set 63 (User Set)
+            17                          000                    language number
+            18                          100                    language number
+            19                          010                    language number
+            20                          110                    language number
+            21                          001                    language number
+            22                          101                    language number
+            23                          011                    language number
+            24                          111                    language number
+
+The following tables explain the assignment of the language numbers to the possible
+integrated languages and the numbers of user definable languages.
+
+
+
+
+Semiconductor Group                      36                                 1997-07-01
+                                                                   SDA 5273-2C
+
+                                                               Delta Specification
+
+Table 13
+C12, C13, Char. Set 6      Char. Set 38       Char. Set 55     Char. Set 63
+C14
+000        English         Polish             English          language number
+001        German          German             German           language number
+010        Swedish         Swedish            Swedish          language number
+011        Italian         Italian            Italian          language number
+100        French          French             French           language number
+101        Portuguese      Serbocroat         Portuguese       language number
+110        Czechoslovakian Czechoslovakian Turkish             language number
+111        English         Rumanian           English          language number
+
+Table 14
+Language Table
+Language Number          Language
+0                        Polish
+1                        English
+2                        Turkish
+3                        German
+4                        Rumanian
+5                        Swedish
+6                        Czechoslovakian
+7                        Italian
+8                        Estonian
+9                        French
+10                       Serbocroat
+11                       Portuguese
+12                       non-latin languages (russian, arabic, hebrew, greek)
+13                       Ukrainian
+14                       Not defined
+15                       Lettish/Lithuanian
+16 - 127                 Not defined
+
+
+
+
+Semiconductor Group                     37                               1997-07-01
+                                                                      SDA 5273-2C
+
+                                                                 Delta Specification
+
+D_HAM1_ERR:             0: Packets with 1-bit hamming errors in the magazine or
+                           packet byte will be accepted.
+                        1: Packets with 1-bit hamming errors in the magazine or
+                           packet byte will be rejected.
+P26_C8:                 0: X/26 information which is already stored for a page will not
+                           be removed if the header control bit C8 is not set in packet
+                           0 of this page.
+                        1: X/26 information which is already stored for a page will be
+                           removed with the incoming header if the header control bit
+                           C8 is set (erase X/26).
+WSS_CNT(7:0):           WSS repetition counter. This is an input parameter for the in-
+                        ternal WSS module. It controls the setting of the bit
+                        REC_WSS in the return parameters. This parameter defines
+                        how often the WSS data have to be received without any er-
+                        rors in sequence before the bit REC_WSS will be set by the
+                        internal firmware.
+NU_VALID_HEAD(7:0): Number of valid headers. This parameter is used together
+                    with NU_TE_FR_(7:0) to define a criterion for the text indica-
+                    tion module. With the NU_TE_FR_(7:0) you define the num-
+                    ber of frames with text information and with
+                    NU_VALID_HEAD(7:0) you define the number of headers
+                    within this frames. All hamming coded bytes of the detected
+                    headers must be free of errors.
+IP_PT(3:0):             Page number tens of the initial page.
+IP_PU(3:0):             Page number units of the initial page.
+IP_M(2:0):              Magazine number of the initial page.
+VPS_WAIT(7:0):          Defines the number of fields which have to be passed without
+                        VPS in line 16 before COMPACTTEXT switches to text in
+                        line 16.
+
+
+
+
+Semiconductor Group                     38                                  1997-07-01
+                                                                           SDA 5273-2C
+
+                                                                       Delta Specification
+
+1.5         User Defined Characters (UDC)
+The UDC are the first 8 bytes of the display memory and used to display the page
+number of the current display page.
+                                     UDC_ATTR_2
+  DPA_23      DPA_22    DPA_21      DPA_20        DPA_19      DPA_18   DPA_17       DPA_16
+
+
+                                     UDC_ATTR_1
+  DPA_15      DPA_14    DPA_13      DPA_12        DPA_11      DPA_10    DPA_9       DPA_8
+
+
+                                     UDC_ATTR_0
+  DPA_7       DPA_6      DPA_5      DPA_4         DPA_3       DPA_2     DPA_1       DPA_0
+
+
+DPA(23:0):                 These bits define the attributes for the UDC (same format as
+                           the CDW).
+The firmware overwrites only the character bits DPA(7:0) of the UDC 2, 3, 4 in the display
+memory. The rest of the attributes inclusive the UDC characters 0, 1, 5, 6,7 must be
+defined by the user.
+Table 15
+MEMORY LOCATION
+      Corresponding Display Address                            UDC Address
+           BL_2/By2-0/Ro_0/Col_0                           Bl_0/By2-0/Ro_2/Col_27
+           BL_2/By2-0/Ro_0/Col_1                           Bl_0/By5-3/Ro_2/Col_27
+           BL_2/By2-0/Ro_0/Col_2                           Bl_0/By2-0/Ro_2/Col_28
+           BL_2/By2-0/Ro_0/Col_3                           Bl_0/By5-3/Ro_2/Col_28
+           BL_2/By2-0/Ro_0/Col_4                           Bl_0/By2-0/Ro_2/Col_29
+           BL_2/By2-0/Ro_0/Col_5                           Bl_0/By5-3/Ro_2/Col_29
+           BL_2/By2-0/Ro_0/Col_6                           Bl_0/By2-0/Ro_2/Col_30
+           BL_2/By2-0/Ro_0/Col_7                           Bl_0/By5-3/Ro_2/Col_30
+
+
+
+
+Semiconductor Group                          39                                 1997-07-01
+                                                                          SDA 5273-2C
+
+                                                                      Delta Specification
+
+1.6         Return Parameters
+The following table gives an overview of all possible return parameters. These
+parameters are stored in block 0 / row 5 / column 0 - 39 / byte 3 of the internal DRAM
+and can be read every time.
+Table 16
+Address = Block 0 / Row 5 / Byte 3
+ Col.    Bit 7     Bit 6     Bit 5     Bit 4       Bit 3     Bit 2      Bit 1      Bit 0
+                    PG_                 PG_
+                                                   LIST_     FLOF_      TOP_      SIMPLE_
+  0        x      TRACE_       0      CATCH_
+                                                   MODE      MODE       MODE       MODE
+                   MODE                MODE
+          PG_
+                            TEXT_                 CLOCK_
+  1     NOT_IN_        0                 0                  PICTURE      MIX       TEXT
+                             INT                   MODE
+         CYCLE
+        SUBPAGE    REC_     LINE16_                          REC_       REC_        REC_
+  2                                      0           0
+         _MODE     WSS        VPS                            VPS       8_30_2      8_30_1
+  3        0           0       0         0           0        M2         M1         M0
+  4       PT3         PT2     PT1       PT0        PU3       PU2         PU1        PU0
+  5        0          MT2    MT1       MT0         MU3       MU2         MU1        MU0
+  6        0           0     HT1       HT0         HU3       HU2         HU1        HU0
+        DIS_X27_                                            PAGE_
+  7              STOP_DIS SUBTITLE       0           0                  NEWS         0
+         FOUND                                              FOUND
+  8     VPS_5_7   VPS_5_6   VPS_5_5   VPS_5_4     VPS_5_3   VPS_5_2    VPS_5_1    VPS_5_0
+  9     VPS_11_7 VPS_11_6 VPS_11_5 VPS_11_4 VPS_11_3 VPS_11_2 VPS_11_1 VPS_11_0
+  10    VPS_12_7 VPS_12_6 VPS_12_5 VPS_12_4 VPS_12_3 VPS_12_2 VPS_12_1 VPS_12_0
+  11    VPS_13_7 VPS_13_6 VPS_13_5 VPS_13_4 VPS_13_3 VPS_13_2 VPS_13_1 VPS_13_0
+  12    VPS_14_7 VPS_14_6 VPS_14_5 VPS_14_4 VPS_14_3 VPS_14_2 VPS_14_1 VPS_14_0
+  13     WSS_7    WSS_6     WSS_5     WSS_4       WSS_3     WSS_2      WSS_1       WSS_0
+  14       0           0    WSS_13    WSS_12      WSS_11    WSS_10     WSS_9       WSS_8
+  15       0           0       0         0        D_AD_19   D_AD_18    D_AD_17    D_AD_16
+  16    D_AD_15   D_AD_14   D_AD_13   D_AD_12     D_AD_11      0          0          0
+  17       0           0       0         0           0         0          0          0
+  18       0           0       0         0           0         0          0          0
+  19       0           0       0         0           0         0          0          0
+  20       0           0       0         0           0         0          0          0
+  21       0           0       0         0           0         0          0          0
+  22       0           0       0         0           0         0          0          0
+  23       0           0       0         0           0         0          0          0
+  24       0           0       0         0           0         0          0          0
+
+
+Semiconductor Group                          40                                  1997-07-01
+                                                                          SDA 5273-2C
+
+                                                                      Delta Specification
+
+Table 16
+Address = Block 0 / Row 5 / Byte 3 (cont’d)
+Col.      Bit 7     Bit 6     Bit 5    Bit 4        Bit 3     Bit 2     Bit 1     Bit 0
+                                                                                DIS_NOT_
+  25        0         0        0         0            0         0         0
+                                                                                CHANGE
+  26        0         0        0         0            0         0        COI     ACQ_EN
+  27        0         0        0         0            0         0         0         0
+  28        0         0        0         0        D_AIT1_19 D_AIT1_18 D_AIT1_17 D_AIT1_16
+  29    D_AIT1_15 D_AIT1_14 D_AIT1_13 D_AIT1_12 D_AIT1_11       0         0        NIL
+  30        0         0        0         0        D_AIT2_19 D_AIT2_18 D_AIT2_17 D_AIT2_16
+  31    D_AIT2_15 D_AIT2_14 D_AIT2_13 D_AIT2_12 D_AIT2_11       0         0        NIL
+  32        0         0        0         0        D_AIT3_19 D_AIT3_18 D_AIT3_17 D_AIT3_16
+  33    D_AIT3_15 D_AIT3_14 D_AIT3_13 D_AIT3_12 D_AIT3_11       0         0        NIL
+  34        0         0        0         0        D_AIT4_19 D_AIT4_18 D_AIT4_17 D_AIT4_16
+  35    D_AIT4_15 D_AIT4_14 D_AIT4_13 D_AIT4_12 D_AIT4_11       0         0        NIL
+  36
+  37                                                                              ASOF
+  38
+  39
+
+
+Table 17
+Address = Block 0 / Row 5 / Byte 2
+ Col.     Bit 7     Bit 6     Bit 5     Bit 4       Bit 3     Bit 2     Bit 1      Bit 0
+  0        NU         0        0         0            0     AIT1_MG2 AIT1_MG1 AIT1_MG0
+  1     AIT1_PT3 AIT1_PT2 AIT1_PT1 AIT1_PT0 AIT1_PU3 AIT1_PU2 AIT1_PU1 AIT1_PU0
+  2        NU         0        0         0            0     AIT2_MG2 AIT2_MG1 AIT2_MG0
+  3     AIT2_PT3 AIT2_PT2 AIT2_PT1 AIT2_PT0 AIT2_PU3 AIT2_PU2 AIT2_PU1 AIT2_PU0
+  4        NU         0        0         0            0     AIT3_MG2 AIT3_MG1 AIT3_MG0
+  5     AIT3_PT3 AIT3_PT2 AIT3_PT1 AIT3_PT0 AIT3_PU3 AIT3_PU2 AIT3_PU1 AIT3_PU0
+  6        NU         0        0         0            0     AIT4_MG2 AIT4_MG1 AIT4_MG0
+  7     AIT4_PT3 AIT4_PT2 AIT4_PT1 AIT4_PT0 AIT4_PU3 AIT4_PU2 AIT4_PU1 AIT4_PU0
+  8
+  9
+  10
+  11
+  12
+
+
+
+Semiconductor Group                          41                                 1997-07-01
+                                                                         SDA 5273-2C
+
+                                                                    Delta Specification
+
+SIMPLE_MODE:          COMPACTTEXT is in simple mode.
+TOP_MODE:             COMPACTTEXT is in TOP mode.
+FLOF_MODE:            COMPACTTEXT is in FLOF mode.
+LIST_MODE:            COMPACTTEXT is in list mode.
+PG_CATCH_MODE:        COMPACTTEXT is in page catching mode.
+PG_TRACE_MODE:        COMPACTTEXT is in page trace mode.
+TEXT:                 COMPACTTEXT is in text mode.
+MIX:                  COMPACTTEXT is in mix mode.
+PICTURE:              COMPACTTEXT is in picture mode.
+CLOCK_MODE:           The clock command is active.
+TEXT_INT:             This bit indicates that it was not possible to receive teletext
+                      within the last few frames. The number of frames can be pro-
+                      grammed by the setup parameter NU_TE_FR_(7:0). This bit
+                      can be used as an indicator whether a channel transmits tele-
+                      text or not. It is reset by the command reset acq.
+PG_NOT_IN_CYCLE:      This bit indicates whether the current display page is in the
+                      transmission cycle or not.
+REC_8_30_1:           Packet 8/30/format1 is received.
+REC_8_30_2:           Packet 8/30/format2 is received.
+REC_VPS:              VPS data is received.
+LINE16_VPS:           If this bit is set to 1, a VPS signal is detected in line 16.
+                      No VPS signal is detected when this bit is 0 and the setup pa-
+                      rameter VPS_WAIT_ COUNTER is also 0.
+REC_WSS:              WSS data is received.
+SUBPAGE_MODE:         COMPACTTEXT is in subpage mode.
+M(2:0):               Magazine number of the current display page.
+PT(3:0), PU(3:0):     Page number of the current display page.
+MT(2:0),MU(3:0):      Subpage units of the current display page number.
+HT(1:0), HU(3:0):     Subpage tens of the current display page number.
+NEWS:                 The display page is a newsflash page.
+PAGE_FOUND:           The display page is received.
+SUBTITLE:             The display page is a subtitle page.
+STOP_DIS:             If this bit is set to 1 the display page is in “hold” condition. If it
+                      is 0 the display page shows always the current subpage.
+DIS_X27_FOUND:        X27 for Display page found (for internal use only).
+
+
+Semiconductor Group                     42                                     1997-07-01
+                                                                       SDA 5273-2C
+
+                                                                   Delta Specification
+
+VPS_i_j:              VPS data is error checked and written to a buffer in the inter-
+                      nal DRAM. Their values can be read anytime. The received
+                      data is biphase decoded and only updated if all 5 relevant
+                      bytes are received without any errors. The VPS received flag
+                      (REC_VPS) indicates that after a channel change the data in
+                      the buffer (VPS_i_j) has been updated and is valid again
+                      (i = byte number, j = bit number).
+WSS_i_j:              WSS data is error checked and written to a buffer in the inter-
+                      nal DRAM. Their values can be read anytime. The received
+                      data is biphase decoded and only updated if the 2 relevant
+                      bytes are received without any errors. The WSS received flag
+                      (REC_WSS) indicates that after a channel change the data in
+                      the buffer (WSS_j) has been updated and is valid again
+                      (i = byte number, j = bit number).
+D_AD_(19:0):          Address of current display chapter. D_AD_(19:14) are the
+                      byte position bits and D_AD_(13:11) are the block bits.
+DIS_NOT_CHANGE:       For internal use only
+                      1: Display page has not been changed by the user yet.
+                      0: Display page has been changed by the user.
+ACQ_EN:               Acquisition sync signal reference
+                      1: HPLL lock condition is very good.
+                      0: HPLL lock condition is bad.
+COI:                  Coincidence Indicator
+                      1: HPLL phase difference is less than 4% of line period.
+                      0: HPLL is not locked.
+D_AIT1_(19:0):        Destination address of the additional information table1 (for-
+                      mat is the same as D_AD_(19:0)).
+D_AIT2_(19:0):        Destination address of the additional information table2 (for-
+                      mat is the same as D_AD_(19:0)).
+D_AIT3_(19:0):        Destination address of the additional information table3 (for-
+                      mat is the same as D_AD_(19:0)).
+D_AIT4_(19:0):        Destination address of the additional information table4 (for-
+                      mat is the same as D_AD_(19:0)).
+UP_TITLE:             This bit will be set if the end of page of the BTT is detected.
+ASOF:                 Field indicator will be set at each field.
+AITi_MG(2:0):         Magazine number of the additional information table i.
+AITi_PU(3:0):         Page units of the additional information table i.
+AITi_PT(3:0):         Page tens of the additional information table i. (i = 1 to 4)
+NU:                   Not used.
+
+Semiconductor Group                    43                                   1997-07-01
+                                                                                SDA 5273-2C
+
+                                                                            Delta Specification
+
+1.7         Description of the Stored Data Formats
+
+1.7.1       Stored Format of 1-Byte Hamming Protected Data
+The 1-byte hamming check of data bytes transmitted in TOP tables is done on-line
+before storing the data byte. The data bits are compressed to the four LSBs. If there is
+a non correctable hamming error, the code 0h will be stored.
+
+      0         0             0           0           D3_j      D2_j          D1_j           D0_j
+
+
+1.7.2       Stored Format of Page
+The bits in column 3 – 7 of row 0 have the same meaning as defined in the world system
+teletext specification. They represent the “header bits” of received packet 0.
+All bytes in column 8 – 39 of row 0 and all bytes in row 1 - 24 are either parity or hamming
+checked (corresponding to the world system teletext specification).
+The bit PAG_ER indicates that the appropriate FLOF link is received correctly and can
+be used for further page acquisition.
+Table 18
+  Row       Column      Bit 7     Bit 6       Bit 5   Bit 4   Bit 3    Bit 2     Bit 1       Bit 0
+      R0     C0-2                               Reserved for internal use
+      R0       C3         0        0           0        0       0      M2            M1       M0
+      R0       C4       PT3       PT2         PT1     PT0     PU3      PU2           PU1      PU0
+      R0       C5        C4       MT2         MT1     MT0     MU3      MU2       MU1         MU0
+      R0       C6        C6        C5         HT1     HT0     HU3      HU2           HU1     HU0
+      R0       C7       C14       C13         C12     C11     C10       C9           C8       C7
+
+
+      R0   C8 – C39       P        D6          D5      D4      D3       D2           D1       D0
+
+
+R1 – R24 C0 – C39         P        D6          D5      D4      D3       D2           D1       D0
+
+
+                    X/27/0000 Flof links 1-4 and index link (the format of the record is
+                     the same as the format of the index page in packet 8/30). The
+   R25     C0 – C19
+                       header control bits C4, C5, C6 are already converted to the
+                                      magazine number and set to 0.
+   R25     C20 - C23                            reserved for internal use
+
+
+
+
+Semiconductor Group                             44                                        1997-07-01
+                                                                              SDA 5273-2C
+
+                                                                          Delta Specification
+
+1.7.3       Stored Format of Packet 8/30 (000x) Format 1
+Table 19
+Address = Block 0 / Row 5 / Byte 0
+ Column      Bit 7      Bit 6       Bit 5     Bit 4     Bit 3     Bit 2      Bit 1      Bit 0
+    C0         0          0       PAG_ER        0         0       M2          M1         M0
+    C1        PT3       PT2         PT1       PT0       PU3       PU2        PU1        PU0
+    C2         0        MT2         MT1       MT0       MU3       MU2        MU1        MU0
+    C3         0          0         HT1       HT0       HU3       HU2        HU1        HU0
+    C4                          Network Identification (see byte 13 WST)
+    C5                          Network Identification (see byte 14 WST)
+    C6                            Time Offset Code (see byte 15 WST)
+    C7                    Modified Julian Date 1. Byte (see byte 16 WST)
+    C8                    Modified Julian Date 2. Byte (see byte 17 WST)
+    C9                    Modified Julian Date 3. Byte (see byte 18 WST)
+   C10                Universal Time Coordinated 1. Byte (see byte 19 WST)
+   C11                Universal Time Coordinated 2. Byte (see byte 20 WST)
+   C12                Universal Time Coordinated 3. Byte (see byte 21 WST)
+   C13                    Short Program Label 1. Byte (see byte 22 WST)
+   C14                    Short Program Label 2. Byte (see byte 23 WST)
+   C15                    Short Program Label 3. Byte (see byte 24 WST)
+   C16                    Short Program Label 4. Byte (see byte 25 WST)
+C17 - C36                       20 Bytes parity coded for “Status Display”
+
+PAG_ER:                       1: The initial teletext page number is not completely received.
+                              0: The initial teletext page number was received without any
+                                 errors.
+M(i), PT(i), PU(i), MT(i), MU(i), HT(i), HU(i):
+The bits in column 0 - 3 contain the absolute magazine number, the page number and
+the page subcode of the initial teletext page.
+
+
+
+
+Semiconductor Group                           45                                     1997-07-01
+                                                                              SDA 5273-2C
+
+                                                                          Delta Specification
+
+1.7.4       Stored Format of Packet 8/30 (001x) Format 2 (PDC)
+Table 20
+Address = Block 0 / Row 5 / Byte 1
+ Column      Bit 7      Bit 6       Bit 5     Bit 4     Bit 3     Bit 2      Bit 1      Bit 0
+    C0         0          0       PAG_ER        0         0        M2         M1         M0
+    C1        PT3       PT2         PT1       PT0       PU3       PU2        PU1        PU0
+    C2         0        MT2         MT1       MT0       MU3       MU2        MU1        MU0
+    C3         0          0         HT1       HT0       HU3       HU2        HU1        HU0
+    C4                                                          Byte 13 of Format 2
+    C5                                                          Byte 14 of Format 2
+    C6                                                          Byte 15 of Format 2
+    C7                                                          Byte 16 of Format 2
+    C8                                                          Byte 17 of Format 2
+    C9                                                          Byte 18 of Format 2
+   C10                    Reserved                              Byte 19 of Format 2
+   C11                                                          Byte 20 of Format 2
+   C12                                                          Byte 21 of Format 2
+   C13                                                          Byte 22 of Format 2
+   C14                                                          Byte 23 of Format 2
+   C15                                                          Byte 24 of Format 2
+   C16                                                          Byte 25 of Format 2
+C17 - C36              20 Bytes parity coded for “Status Display” (see WST)
+
+PAG_ER:                       1: The initial teletext page number is not completely received.
+                              0: The initial teletext page number was received without any
+                                 errors.
+M(i), PT(i), PU(i), MT(i), MU(i), HT(i), HU(i):
+The bits in column 0 - 3 contain the absolute magazine number, the page number and
+the page subcode of the initial teletext page.
+
+
+
+
+Semiconductor Group                           46                                     1997-07-01
+                                                                                                   SDA 5273-2C
+
+                                                                                              Delta Specification
+
+1.7.5        Format of TOP Title
+As soon as the TOP mode is recognized by the SDA 5273-2C, the firmware will create
+a TOP title in row 24 of the current display chapter. The TOP title will be updated each
+time after the BTT is received. Pages which are not included in the AIT will be
+represented by their digit page number.
+Table 21
+Column Position                            0-4                       5-9             10 - 24              25 - 39
+Description                          Previous                   Next Page             Next              Next Block
+                                       Page                                       Block/Group
+Example                                      -                        +               News                 111
+Colour                                     red                       green            yellow              cyan
+
+1.7.6        Format of Stored BTT
+The BTT is hamming checked and compressed before storing so that it is only necessary
+to store 400 Bytes. Because the AITs are automatically requested, there is no need to
+store the page linking table and the basic TOP table list. The BTT is stored at a fixed
+position starting at block 1 / byte 5 / row 15/ col 5. Two pages are stored in one byte. The
+code of the lower page number is stored in the higher nibble, the next page in the least
+significant nibble. So in one row the codes of 80 pages are stored. Because of less
+storage capability for the possible AITs in parallel mode, TOP is not supported in parallel
+magazine mode.
+Storage of 2 BTT Codes in One Byte
+   Bit 7           Bit 6           Bit 5           Bit 4              Bit 3        Bit 2        Bit 1         Bit 0
+                   BTT-code (page n)                                              BTT-code (page n + 1)
+
+
+Block 1 / Byte 5 / Row 25
+ Col       Bit 7           Bit 6           Bit 5       Bit 4              Bit 3      Bit 2        Bit 1       Bit 0
+  5         0               0               0               0                 0        0            0         PBR
+  6         0               0               0               0                 0      MAG2        MAG1        MAG0
+  7        PT3             PT2             PT1             PT0             PU3        PU2         PU1         PU0
+  8         C4             MT2             MT1             MT0            MU3         MU2         MU1         MU0
+  9         C6              C5             HT1             HT0            HU3         HU2         HU1         HU0
+  10       C14             C13             C12             C11             C10        C9           C8          C7
+
+
+
+
+Semiconductor Group                                             47                                         1997-07-01
+                                                                         SDA 5273-2C
+
+                                                                     Delta Specification
+
+1.8          Wide Screen Signaling (WSS), Video Program System (VPS)
+The SDA 5273-2C has an integrated single data line module for real-time WSS and VPS
+processing. If this module is enabled, the internal PU takes over the control of the
+M3l-Bus Register 98 SINGLE_DATA_LINE. The single data line module switches
+automatically between line 16 (VPS) and line 23 (WSS) in one field. The WSS data are
+error checked and written to a buffer in the internal memory. Their actual values can be
+read at any time. The received data are biphase decoded and only written if the whole
+WSS line is received without any errors. Clock-run-in and framing-code are not stored.
+The threshold when the data should be indicated as valid can be controlled by the setup
+parameter WSS_CNT(7:0). This input parameter sets the threshold how often the WSS
+data have to be received without any errors in sequence before the data will be stored
+and the REC_WSS bit will be set in the return parameters. To enable the WSS/VPS
+module set the bit ENA_LINE16/23 in the setup parameters before giving the command
+RESET_ACQ. Initialize the M3l-Register EXTRA FRAMINGCODE WINDOW to B4H.
+
+1.8.1        Wide Screen Signaling (WSS)
+Return Parameter Block 0 / Byte 3 / Row 5 / Col 13
+      bit7     bit6      bit5       bit4          bit3      bit2       bit1       bit0
+  WSS_7       WSS_6     WSS_5      WSS_4         WSS_3    WSS_2       WSS_1      WSS_0
+
+
+Return Parameter Block 0 / Byte 3 / Row 5 / Col 14
+      bit7     bit6      bit5       bit4          bit3      bit2       bit1       bit0
+       0        0       WSS_13     WSS_12        WSS_11   WSS_10      WSS_9      WSS_8
+
+
+WSS(13:0)                 Data bits of the transmitted WSS information. Refer to the
+                          WSS specification [4].
+                          WSS(3:0)         → aspect ratio
+                          WSS(7:4)         → enhanced service
+                          WSS(10:8)        → subtitles
+                          WSS(13:11)       → reserved
+Return Parameter Block 0 / Byte 3 / Row 5 / Col 2
+      bit7     bit6      bit5       bit4          bit3      bit2       bit1       bit0
+SUBPAGE_
+             REC_WSS LINE16_VPS       0            0      REC_VPS   REC_8_30_2 REC_8_30_1
+  MODE
+
+
+The REC_WSS status bit is an indicator for the reception of a valid WSS packet. Before
+reading WSS data, set the REC_WSS status bit to 0. Use a polling technique until the
+REC_WSS status bit is 1 again.
+
+
+
+Semiconductor Group                         48                                1997-07-01
+                                                                                 SDA 5273-2C
+
+                                                                            Delta Specification
+
+1.8.2       Video Program System (VPS)
+Table 22
+Return Parameter Block 0 / Byte 3 / Row 5 / Col 8 - 12
+  Column Position               VPS Word                           VPS Data Word
+           8                        5                      sound data special identification
+           9                        11                          VPS extra information
+           10                       12                          VPS extra information
+           11                       13                          VPS extra information
+           12                       14                          VPS extra information
+
+Bit-Resolution for the VPS Data Words
+    bit7         bit6      bit5          bit4         bit3         bit2       bit1       bit0
+     0            0         0             0          VPS_3        VPS_2      VPS_1      VPS_0
+
+
+The VPS data are error checked and written to a buffer in the internal memory. Their
+current values can be read anytime. The received data are biphase decoded and only
+written if the whole VPS line is received without error. Clock-run-in and framing-code are
+not stored. For further information about VPS refer to the VPS Specification [5].
+Return Parameter Block 0 / Byte 3 / Row 5 / Col 2
+    bit7         bit6      bit5          bit4         bit3         bit2       bit1       bit0
+SUBPAGE_
+               REC_WSS LINE16_VPS         0            0         REC_VPS   REC_8_30_2 REC_8_30_1
+  MODE
+
+
+The VPS status bit is an indicator for the reception of a valid VPS packet. Before reading
+VPS data, set the VPS status bit to 0. Use a polling technique until the VPS status bit is
+1 again.
+
+
+
+
+Semiconductor Group                             49                                    1997-07-01
+                                                                                 SDA 5273-2C
+
+                                                                         Delta Specification
+
+1.9          Teletext Identification
+The COMPACTTEXT provides an internal module to recognize whether the current TV
+channel transmits teletext or not.
+This module delivers a bit (TEXT_INT) in the return parameters which indicates this
+information. To activate this function, the following input parameters must be set:
+Setup Parameter NU_TE_FR_(7:0)
+      bit7      bit6        bit5        bit4        bit3        bit2        bit1        bit0
+       0         0           1           1           0           0           1           0
+
+
+These bits define the number of frames which have to be pass without text reception.
+Setup Parameter NU_VALID_HEAD(7:0)
+      bit7      bit6        bit5        bit4        bit3        bit2        bit1        bit0
+       0         0           0           0           0           1           0           1
+
+
+Number of valid headers.This parameter is used together with NU_TE_FR_(7:0) to
+define a criterion for the text identification modul. With the NU_TE_FR_(7:0) you define
+the number of frames with text information and with NU_VALID_HEAD(7:0) you define
+the number of headers within these frames. All hamming coded bytes of the detected
+headers must be free of errors before a header will be interpreted as valid. This
+monitoring of the text identification is active all the time.
+
+1.9.1        Teletext Identification in Line 16
+The COMPACTTEXT hardware has two paths for data reception. One path is for the
+teletext reception and the other one for the reception of the single data line services. For
+both data paths a separate framingcode is defined. The switch between the two
+branches will be done via the M3l-Bus register 98 SINGLE_DATA_LINE.
+Example:                    The M3l-Bus register 98 is set to line 16. An incoming line 16
+                            will only be processed in the single data line path, not in the
+                            teletext path. Be careful that with this setting, if teletext infor-
+                            mation is transmitted in line 16, this data will never be recog-
+                            nized by the text decoder.
+To overcome this situation an extra function is implemented in COMPACTTEXT to
+check first if this channel provides VPS information or not.
+With a channel change (command RESET_ACQ must be given), the single data line will
+be set to line 16 for a given time span. After this time, a decision will be made depending
+on the return parameter bit LINE16_VPS. If this bit is set to 1 the single data line will
+further be used to receive VPS info in line 16. If this bit is still 0 the single data line will
+not be loaded with the value 16d anymore because of possible teletext transmission in
+this line.
+
+Semiconductor Group                            50                                   1997-07-01
+                                                                          SDA 5273-2C
+
+                                                                   Delta Specification
+
+This function needs the setup parameter VPS_WAIT(7:0) to define the wait time and can
+be activated by the setup parameter bit ENA_LINE16/23. Both parameters must be set
+before sending the command RESET_ACQ.
+Setup Parameter VPS_WAIT(7:0)
+   bit7        bit6      bit5       bit4          bit3    bit2       bit1       bit0
+       0        1         1          0             1       1          1          1
+
+
+1.10        Signal Quality Status Bits
+The COMPACTTEXT provides some signal quality bits which can be read any time from
+the internal memory. These bits will be updated by the internal firmware several times
+per field.
+Signal Quality Status Bits_0 / Block 0 / Byte 0 / Row 3 / Col 34
+   bit7        bit6      bit5       bit4          bit3    bit2       bit1       bit0
+                        SYNC_      SYNC_         SYNC_   SYNC_
+   S525      V_FINE                                                  COI      ACQ_EN
+                        ERR_3      ERR_2         ERR_1   ERR_0
+
+
+Signal Quality Status Bits_1 / Block 0 / Byte 1 / Row 3 / Col 34
+   bit15      bit14      bit13      bit12        bit11    bit10      bit9       bit8
+       nu      nu         nu         nu           nu       nu         nu      PDF_OK
+
+
+ACQ_EN:                   Acquisition sync signal quality reference.
+                          1: HPLL is locked very excellent. Switching on the acquisition
+                             by the PU or external controller is useful.
+                          0: HPLL lock condition is bad. Switching on the acquisition by
+                             the PU or external controller is not recommended.
+COI:                      Coincidence indicator.
+                          1: HPLL phase difference is less then 4% of line period. Line
+                             period does not need to be a TV line standard.
+                          0: HPLL is not locked. Pull in range is ± 7% of 15625 Hz line
+                             frequency.
+SYNC_ERR(3:0):            Horizontal sync distortion measurement. The measurement is
+                          done by counting the ripple during H-sync pulse.
+                          very good signal 1 < SYNC_ERR ≤ 15 bad signal
+
+
+
+
+Semiconductor Group                         51                               1997-07-01
+                                                                        SDA 5273-2C
+
+                                                                   Delta Specification
+
+V_FINE:                   V-sync detection quality fine.
+                          1: Detected V-sync is inside the A(D)VFW_WDTH window.
+                          0: Detected V-sync is outside the A(D)VFW_WDTH window.
+                             The following table shows the interpretation of the 625/525
+                             line detection; bits S525 and V_FINE.
+                             (A(D)VFW_WDTH refer to M3l-Bus register [2])
+S525:                     525 line sync signal. This bit indicates 625 or 525 line CVBS
+                          signal. It is set by the timing logic.
+                          1: The timing logic has detected a CVBS signal closer to
+                             525 lines.
+                          0: The timing logic has detected a CVBS signal closer to
+                             625 lines.
+                          Referenced bit V_FINE
+PDF_OK:                   Display PLL locked.
+                          1: Display PLL is locked.
+                          0: Display PLL is not locked.
+Table 23
+        V_FINE                    S525                       Interpretation
+           0                        0                  > 287 lines; 50 Hz unsure
+           0                        1                  ≤ 287 lines; 60 Hz unsure
+           1                        0               625 lines standard; 50 Hz sure
+           1                        1               525 lines standard; 60 Hz sure
+
+1.11       Firmware Refresh for the External DRAM
+The COMPACTTEXT now supports a firmware refresh for an external DRAM. By setting
+the following input parameters the external refresh can be switched on respectively off.
+External DRAMs up to 16 Mbit will be supported.
+Block 0 / Byte 0 / Row 3 / Col 33
+REFRESH_7 REFRESH_6 REFRESH_5 REFRESH_4 REFRESH_3 REFRESH_2 REFRESH_1 REFRESH_0
+
+
+REFRESH(7:0):             00H:      refresh off
+                          35H:      refresh on
+NB:                       If no external DRAM is connected to the COMPACTTEXT, it
+                          is recommended to switch off the firmware refresh.
+
+
+
+
+Semiconductor Group                         52                                1997-07-01
+                                                                            SDA 5273-2C
+
+                                                                        Delta Specification
+
+1.12        Binary Address Port
+In addition to the existing M3l/I2C-Bus dataports_0/1, COMPACTTEXT has a new
+dataport_2. This dataport uses only the binary addressing for the internal or external
+DRAM. This port can be used with the full speed of 1 MHz SCL frequency for the
+M3l-Bus. The dataport_2 is used together with the address_pointer_1 (refer to M3l-Bus
+register description [2]).
+ADDRESS_POINTER_1_2 / R56
+EXT_MEM=0        0         0            1          BYT_5     BYT_4       BYT_3     BYT_2
+EXT_MEM=1        0       CHP_10       CHP_9        CHP_8     CHP_7       CHP_6     CHP_5
+
+
+ADDRESS_POINTER_1_1 / R57
+  BYT_1       BYT_0       BLK_2       BLK_1        BLK_0
+                                                             ROW_4      ROW_3      ROW_2
+  CHP_4       CHP_3       CHP_2       CHP_1        CHP_0
+
+
+ADDRESS_POINTER_1_0 / R58
+                                                                                   COL_0
+  ROW_1       ROW_0       COL_5       COL_4        COL_3     COL_2       COL_1
+
+
+
+(for bit level description refer to M3l-Bus register description [2])
+DATAPORT_2 / R67
+DATA_P_27 DATA_P_26 DATA_P_25 DATA_P_24v DATA_P_23 DATA_P_22 DATA_P_21 DATA_P_20
+
+
+DATA_P_(27:20):             These bits are the data to transfer to or from the selected
+                            memory address. Any write or read to or from dataport_2
+                            activates the binary autoincrement function in the address
+                            pointer 1.
+
+
+
+
+Semiconductor Group                           53                                 1997-07-01
+                                                                  SDA 5273-2C
+
+                                                               Application Notes
+
+2          Application Notes
+
+2.1        Example for COMPACTTEXT Initialization
+Follow the initialization example in the given sequence.
+Table 24
+M3L_Register (Reference Volume1 of SDA 5273)
+M3l Register     Register Description            Value (hex)   Comment
+R1               Pb_Length_1                          00
+R2               Pb_Length_0                          11
+R3               Pb_Adr_2                             58
+R4               Pb_Adr_1                             12
+R5               Pb_Adr_0                             00
+R108             Acqusition_Timing_1                  00
+R109             Acqusition_Timing_0                  10
+R112             System_Clock_Control                 00
+R114             Display_PLL_Control                  08
+R113             Sync_Source_Selection                03
+R115             Black_Level_Clamp                   BF
+R116             Display_Timing                       00
+R117             V_Delay_Setting                      00
+R81              Slicer_Control                       26
+R82              Output_Pin_Control                   07
+R83              RGB_Control                         C1
+R85              Display_VCO                          04
+R88              IAT_2                               7C
+R89              IAT_1                                07
+R90              IAT_0                               C0
+R96              DEW_Start_Line                       06
+R97              DEW_End_Line                         17
+R98              Single_Data_Line                     10
+R99              TTX_Framing_Window                   62
+R100             Extra_Framing_Window                B4
+
+
+
+Semiconductor Group                       54                          1997-07-01
+                                                                         SDA 5273-2C
+
+                                                                      Application Notes
+
+Table 25
+Display_Register (Reference Volume 1 of SDA 5273)
+Bits                                                   Value (hex)
+                                47…40 39…32 31…24 23…16 15…8                      7…0
+Sync_Delay_Word                       00        00     00        00       0C       00
+Display_Position_Word                 00        00     18        E8       6C       00
+Termination_Display_Word              00        20     00        01       0F       20
+Outer_Screen_Mask_Register        FF            FF     FF        7F       C0       00
+Inner_Screen_Mask_Register_1      FF            00     00        00       C0       00
+Inner_Screen_Display_Word_1           00        00     00        00       C0       00
+Inner_Screen_Mask_Register_0      FF            00     00        00       00       00
+Box_Mask_Register_1               FF            00     00        00       00       00
+Box_Mask_Register_0               FF            00     00        00       00       00
+
+Table 26
+User Definable Characters (Block 0 / Row 2)
+       UDC      Column / Bit                          Value (hex)
+                               47...40     39...32   31...24   23...16   15...8   7...0
+       1              27          -             -       -        0C       00       3E
+       2              27         06             00     50         -        -        -
+       3              28          -             -       -        06       00       20
+       4              28         06             00     20         -        -        -
+       5              29          -             -       -        06       00       20
+       6              29         0C             00     3C         -        -        -
+       7              30          -             -       -        0C       00       3C
+       8              30         0C             00     3C         -        -        -
+
+
+
+
+Semiconductor Group                        55                                  1997-07-01
+                                                               SDA 5273-2C
+
+                                                          Application Notes
+
+Table 27
+Setup_Parameter (Block 0 / Byte 4 / Row 5)
+     Column                Value (hex)       Comment
+        0                      C7            see chapter 1.4
+        1                      F8
+        2                       58
+        3                       38
+        4                       18
+        5                       00
+        6                       20
+        7                      7F
+        8                       20
+        9                      7F
+        10                      06
+        11                      00
+        12                      32
+        13                      00
+        14                      00
+        15                      00
+        16                      04
+        17                      00
+        18                      00
+        19                      00
+        20                      00
+        21                      00
+        22                      00
+        23                      00
+        24                      00
+        25                      10
+        26                      00
+        27                      00
+        28                      00
+
+
+
+Semiconductor Group                   56                          1997-07-01
+                                                                       SDA 5273-2C
+
+                                                                    Application Notes
+
+Table 27
+Setup_Parameter (Block 0 / Byte 4 / Row 5) (cont’d)
+     Column                   Value (hex)             Comment
+        29                         03
+        30                         05
+        31                         01
+        32                         00
+        33                         6F
+
+Table 28
+COMPACTTEXT Commands
+                                    RESET_ACQ
+                                    TEXT_MODE
+
+After that initialization you should have the page_100 on screen.
+
+
+
+
+Semiconductor Group                       57                               1997-07-01
+                                                                 SDA 5273-2C
+
+                                                              Application Notes
+
+2.2        How to Initialize COMPACTTEXT for Russian Market
+
+Initialize the User Set Table
+Table 29
+Setup_Parameter (Block 0 / Byte 4 / Row 5)
+                 Column                            Value (dec)
+                      .                                  .
+                      .                                  .
+                      .                                  .
+
+
+
+                      17                                1
+                      18                                12
+                      19                                8
+                      20                                6
+                      21                                3
+                      22                                13
+                      23                                15
+                      24                                4
+                      .                                  .
+                      .                                  .
+                      .                                  .
+
+
+
+
+Select the Characterset 63
+Table 30
+Setup_Parameter (Block 0 / Byte 4 / Row 5)
+                 Column                            Value (dec)
+                      .                                  .
+                      .                                  .
+                      .                                  .
+
+
+
+                      10                                63
+                      .                                  .
+                      .                                  .
+                      .                                  .
+
+
+
+
+Semiconductor Group                   58                             1997-07-01
+                                                                           SDA 5273-2C
+
+                                                                     Application Notes
+
+Initialize the Twist Language
+Table 31
+Setup_Parameter (Block 0 / Byte 4 / Row 5)
+                   Column                                  Value (dec)
+                      .                                          .
+                      .                                          .
+                      .                                          .
+
+
+
+                      11                                        2C
+                      .                                          .
+                      .                                          .
+                      .                                          .
+
+
+
+                      26                                        01
+                      .                                          .
+                      .                                          .
+                      .                                          .
+
+
+
+
+Downloading the Cyrillic Characterset for COMPACTTEXT into the PCS Memory
+Please contact your Siemens representative to get the database of the Cyrillic
+characterset for COMPACTTEXT.
+
+Downloading the p26_character_tab for COMPACTTEXT
+Please contact your Siemens representative to get the database of the p26 character tab
+for COMPACTTEXT.
+
+Enabling the Twist Feature
+Set the TWIST_MODE bit in the following register to 1 without modifying the rest of the
+bits after the command RESET_ACQ.
+                            Block 0 / Row 0 / Byte 4 / Col 17
+                                                TWIST_
+    x          x            x         x                    x           x          x
+                                                 MODE
+
+
+
+
+Semiconductor Group                        59                                 1997-07-01
+                                                                           SDA 5273-2C
+
+                                                                     Application Notes
+
+2.3        How to Initialize COMPACTTEXT for Thai Language
+
+Downloading the Thai Characterset for COMPACTTEXT into the PCS Memory
+Please contact your Siemens representative to get the database of the Thai characterset
+for COMPACTTEXT.
+
+Initialize the G0-window for the G0 Thai Characterset
+Table 32
+Setup_Parameter (Block 0 / Byte 4 / Row 5)
+                   Column                                  Value (dec)
+                      .                                          .
+                      .                                          .
+                      .                                          .
+
+
+
+                      6                                         20
+                      7                                         7F
+                      .                                          .
+                      .                                          .
+                      .                                          .
+
+
+
+
+Initialize the Twist Language
+Table 33
+Setup_Parameter (Block 0 / Byte 4 / Row 5)
+                   Column                                  Value (dec)
+                      .                                          .
+                      .                                          .
+                      .                                          .
+
+
+
+                      11                                        01
+                      .                                          .
+                      .                                          .
+                      .                                          .
+
+
+
+
+Enable Thai Language and Twist Mode
+Set the THAI_ENA bit and TWIST_MODE bit in the following register to 1, without
+changing the rest of the bits, after the command RESET_ACQ.
+                            Block 0 / Row 0 / Byte 4 / Col 17
+  THAI_                                         TWIST_
+               x            x         x                    x           x          x
+   ENA                                           MODE
+
+
+
+
+Semiconductor Group                        60                                 1997-07-01
+                                                                               SDA 5273-2C
+
+                                                                            Application Notes
+
+2.4           Pages to be Requested
+Overview of the pages which are currently stored in the memory.
+Table 34
+Block 0 / Row_7 / Col_(0:9)
+NOT_USED       PRO-         x           x             x     M20       M10        M00      byte 5
+              TECTED
+   PT30        PT20        PT10        PT00      PU30      PU20      PU10        PU00     byte 4
+      0        MT20        MT10       MT00       MU30      MU20      MU10       MU00      byte 3
+      0         0          HT10       HT00       HU30      HU20      HU10        HU00     byte 2
+      x         x           x           x             x      x         x          x       byte 1
+TOP_PAGE LIST_PAGE DIS_PAGE           LIST_1     LIST_0   SUBPAGE   CHECK_1    CHECK_0    byte 0
+
+
+M(2:0):                         Magazine number
+PT(3:0):                        Page number tens
+PU(3:0):                        Page number units
+MU(3:0):                        Subpage minute units
+MT(2:0):                        Subpage minute tens
+HU(3:0):                        Subpage hours units
+HT(1:0):                        Subpage hour tens
+CHECK(1:0):                     The check bits indicate the checks to be done by acquisition.
+Table 35
+ CHECK_1            CHECK_0        Mode
+                                   Normal page check:
+          0            0           Header bytes 6 to 13 are 1-byte-hamming checked.
+                                   All other bytes of the page are parity checked.
+          0            1           Not defined
+                                   1 byte hamming check (TOP page):
+                                   Header bytes 6 to 13 are 1-byte-hamming checked.
+          1            0
+                                   Header bytes 14 to 45 are parity checked.
+                                   All bytes in packet 1 - 22 are 1-byte-hamming checked.
+                                   Mixed 1 byte hamming check:
+                                   Header bytes 6 to 13 are 1-byte-hamming checked.
+                                   Header bytes 14 to 45 are parity checked.
+          1            1           Bytes 0 - 7 and bytes 20 - 27 in packet 1 - 22 are
+                                   1-byte-hamming checked.
+                                   Bytes 8 - 19 and bytes 28 - 39 in packet 1 - 22 are parity
+                                   checked.
+
+Semiconductor Group                              61                                   1997-07-01
+                                                                        SDA 5273-2C
+
+                                                                     Application Notes
+
+SUBPAGE:                   This page will be requested in subpage mode
+LIST(1:0):                 List page number (see Table 36)
+Table 36
+        LIST_1                   LIST_0             List page No.
+             0                      0               1 (red)
+             0                      1               2 (green)
+             1                      0               3 (yellow)
+             1                      1               4 (cyan)
+
+TOP_PAGE:                  TOP page indicator
+LIST_PAGE:                 List page indicator
+DIS_PAGE:                  Display page indicator
+NOT_USED:                  This bit shows the table elements which are not used;
+                           related register: Memory Allocation Register IAT(2:0)
+PROTECTED:                 Indicates a protected page (list, TOP or display page).
+
+2.5          Digit Input
+An incomplete digit input can be erased by the external controller in the following way:
+• Fetch the current display page number from the return parameter.
+• Overwrite the incomplete digit input in the display memory bl_2/row_0/col_2,3,4 with
+  the display page number.
+• Reset the digit counter in bl_0/by_1/row_3/col_16 to 0.
+
+
+
+
+Semiconductor Group                        62                                 1997-07-01
+                                                                  SDA 5273-2C
+
+                                                                  Abbreviations
+
+3          Abbreviations
+ACQ:                   Acquisition
+AIT:                   Additional Information Table
+BDM:                   Basic Display Memory of the COMPACTTEXT
+BTT:                   Basic Top Table
+CDW:                   Character Display Word
+DRCS:                  Dynamically Redefinable Character Set
+FLOF:                  Full Level One Feature
+NVM:                   Non Volatile Memory
+PCS:                   Programmable Character Set
+PDC:                   Program Delivery Control
+S/P-C:                 Serial/Parallel Conversion
+TOP:                   Table Of Pages
+TV:                    Television (Set)
+UDC:                   User Definable Characters in row0 of BDM
+VBI:                   Vertical Blanking Interval
+VPS:                   Video Program System
+WSS:                   Wide Screen Signaling
+WST:                   World System Teletext specification
+
+
+
+
+Semiconductor Group                       63                          1997-07-01
+                                                                    SDA 5273-2C
+
+                                                                       References
+
+4          References
+[1]                     IRT - Institut für Rundfunk-Technik: “TOP System for
+                        Teletext”, Germany
+[2]                     MEGATEXT® documentation Volume 1
+[3]                     Enhanced Teletext Specification, European
+                        Telecommunications Standards Institute ETSI
+[4]                     Television Systems; 625-Line Television Wide Screen
+                        Signalling, European Telecommunications Standards
+                        Institute ETSI
+[5]                     IRT - Institut für Rundfunk-Technik:
+                        “Video-Programm-System”, Germany
+
+
+
+
+Semiconductor Group                    64                                1997-07-01
+

@@ -1,0 +1,423 @@
+ICs for Consumer Electronics
+MEGATEXT
+DRAM
+
+
+
+
+Edition 10.94
+ MEGATEXT® DRAM
+ Revision History:                   Original Version 10.94
+ Previous Releases:
+ Page                             Subjects (changes since last revision)
+
+
+
+
+Data Classification
+
+Maximum Ratings
+Maximum ratings are absolute ratings; exceeding only one of these values may cause irreversible
+damage to the integrated circuit.
+
+Characteristics
+The listed characteristics are ensured over the operating range of the integrated circuit. Typical
+characteristics specify mean values expected over the production spread. If not otherwise specified,
+typical characteristics apply at TA = 25 °C and the given supply voltage.
+Operating Range
+In the operating range the functions given in the circuit description are fullfilled.
+For detailed technical information about “Processing Guidelines” and “Quality Assurance” for
+ICs, see our “Short Form Catalog”.
+
+
+
+
+Edition 10.94
+This edition was realized using the software system FrameMaker®.
+Published by Siemens AG, Bereich Halbleiter, Marketing-Kommunikation,
+Balanstraße 73, 81541 München
+© Siemens AG 1994. All Rights Reserved.
+As far as patents or other rights of third parties are concerned, liability is only assumed for components, not for
+applications, processes and circuits implemented within components or assemblies.
+The information describes the type of component and shall not be considered as assured characteristics.
+Terms of delivery and rights to change design reserved.
+For questions on technology, delivery and prices please contact the Semiconductor Group Offices in Germany or
+the Siemens Companies and Representatives worldwide (see address list).
+Due to technical requirements components may contain dangerous substances. For information on the types in
+question please contact your nearest Siemens Office, Semiconductor Group.
+Siemens AG is an approved CECC manufacturer.
+Packing
+Please use the recycling operators known to you. We can also help you - get in touch with your nearest sales
+office. By agreement we will take packing material back, if it is sorted. You must bear the costs of transport.
+For packing material that is returned to us unsorted or which we are not obliged to accept, we shall have to invoice
+you for any costs incurred.
+                                                                                                                                    DRAM
+
+
+
+Contents                                                                                                                                Page
+Memory Address Formats . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .4
+Relation of Binary and Row/Column Address . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .5
+Memory Allocation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .6
+Examples . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .7
+Full Featured Display . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .7
+Typical Use of the Internal DRAM . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .8
+Single Chip Solution . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .9
+Examples for the Use of the IRAM . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .10
+
+
+
+
+MEGATEXT® and SIESTA® are registered trademarks of Siemens AG.
+
+Purchase of SIEMENS I2C components conveys a licence under the Philips’ I2C patent to use the components
+in the I2C system provided the system conforms to the I2C specifications defined by Philips.
+Copyright Philips 1983.
+
+
+
+Semiconductor Group                                                    3
+                                                                                          DRAM
+
+
+
+Memory Address Formats
+
+
+The internal and the external DRAM can be adressed using one of the two data ports.
+The lower address part has the size of 1 kByte and can be in a row/column or a binary format.
+
+
+
+
+                                   Higher Address Part                 Lower Address Part
+                                   “Chapter Address”                    in Row/Column or
+                                                                      Binary Address Mode
+                                           13 bit                              11 bit
+Data Port 0                       R     4 8               R     4 9               R     5 0
+Data Port 1                       R     5 6               R     5 7               R     5 8
+Ext. DRAM binary            1 0         C h a p t e r                    b i   n a r y             x
+Ext. DRAM row/col           1 0         C h a p t e r                 R o w             C o l
+Int. DRAM row/col           0 0 0 0 0         B y t e         B k     R o w             C o l
+Int. DRAM binary            0 0 0 0 0         B y t e         B k        b i   n a r y             x
+
+
+                            Byte        0 0 0 0 0 0 1                             x = don’t care
+                            Position
+                                        1 0 0 0 0 1 0
+                                        2 0 0 0 1 0 0
+                                        3 0 0 1 0 0 0
+                                        4 0 1 0 0 0 0
+                                        5 1 0 0 0 0 0
+
+
+Selection of internal or external DRAM: MSB of Register 48 or Register 56.
+Selection of Binary or Row/Col address format: Bit “BI_ADR” of the port control register R 53
+and R 61.
+Address Range (dezimal):
+● Col:        0 ... 39
+● Row:        0 ... 25
+● Block:      0 ... 3
+● Binary:     0 ... 1024
+● Chapter:    0 ... 2048
+
+Note: The Byte Position is addressed directly. So only one of the six bits may be set to “1”.
+
+
+
+
+Semiconductor Group                             4
+                                                                                            DRAM
+
+
+
+Relation of Binary and Row/Column Address
+The internal DRAM is organized in a binary order. It is possible to use this address format for
+memory access.
+If the row/column format is used, the internal Processing Unit transforms the addresses according
+to following table.
+The Inner Screen Display Area is organized like a teletext page in the row/column format.
+
+                                          Column                                     Column
+                                          0 ... 31                                   32 ... 39
+Row          0      0                                                      31 1016               1023
+             1      32                                                     63 1008               1015
+             2      64                                                     95 1000               1007
+             3      96                                                   127 992                  999
+             4      128                                                  159 984                  991
+             5      160                                                  191 976                  983
+             6      192                                                  223 968                  975
+             7      224                                                  255 960                  967
+             8      256                                                  287 952                  959
+             9      288                                                  319 944                  951
+             10     320                                                  351 936                 943
+             11     352                                                  383 928                 935
+             12     384                                                  415 920                 927
+             13     416                                                  447 912                 919
+             14     448                                                  479 904                 911
+             15     480                                                  511 896                 903
+             16     512                                                  543 888                 895
+             17     544                                                  575 880                 887
+             18     576                                                  607 872                 879
+             19     608                                                  639 864                 871
+             20     640                                                  671 856                 863
+             21     672                                                  703 848                 855
+             22     704                                                  735 840                 847
+             23     736                                                  767 832                 839
+             24     768                                                  799 824                 831
+             25     800                                 823 .....................➚
+
+
+
+
+Semiconductor Group                             5
+                                                                                        DRAM
+
+
+
+Memory Allocation
+The internal memory of 24 kByte can be controlled by the PU and the external controller using the
+serial bus interface.
+The allocation of the memory can be adapted to the application.
+The use of the internal memory areas depends on:
+● the Display Features
+● the size of the external memory.
+
+
+Move Commands:
+To reduce the setup time for Display Pages (e.g. menus), they can be downloaded into the external
+DRAM.
+The move commands (“move memory segment”) copy them nearly instantly into the internal
+Display memory.
+
+
+
+
+Semiconductor Group                            6
+                                                                                            DRAM
+
+
+
+Examples
+The following examples show two extreme versions of memory allocations.
+But it is also possible to configurate the memory for feature levels between these configurations.
+
+Full Featured Display
+This configuration can be used for teletext display up to level 3 with external DRAM for page
+memory. For OSD applications like menus, no external DRAM is required. So the cheap single chip
+solution can generate a high performanced display.
+
+                        BLOCK 0                                          BLOCK 1
+                     Byte Position                                     Byte Position
+
+
+Row       5      4      3      2      1      0             5       4      3      2      1      0
+0                        PU
+1                     workspace
+2                        display
+3                       registers
+4
+5                        PU
+6                     workspace
+7
+                                                                         Graphics
+8
+9
+10
+11
+12
+13
+14
+15                       PCS
+                        memory
+16                       area
+17
+18
+19
+                                                                        downloaded
+20
+                                                                       RISC programs
+21
+22
+23
+24                       PU
+25                    workspace                                         free memory
+
+
+Semiconductor Group                              7
+                                                                           DRAM
+
+
+
+Typical Use of the Internal DRAM
+
+
+                      BLOCK 2                            BLOCK 3
+                   Byte Position                       Byte Position
+
+
+Row     5      4      3     2      1   0       5   4     3      2      1     0
+0
+1
+2
+3
+4
+5                                              a
+6                                              c
+7                                              q
+                                               u
+8
+        p                                      i        2nd Teletext page
+9       a                                      s              in the
+10      g                                      i        80 character mode
+11      e                Teletext              t
+                          in the               i               or
+12
+        t              Inner Screen            o
+13      r              Display Area            n             Menu
+14      a                                                    in the
+15      c                                      b          Outer Screen
+        e                                      u          Display Area
+16
+                                               f
+17                                             f
+18                                             e
+19                                             r
+20
+21
+22
+23
+24
+25                 free memory                         free memory
+
+
+
+
+Semiconductor Group                        8
+                                                                                         DRAM
+
+
+
+Single Chip Solution
+For lower class applications, MEGATEXT can be used without external DRAM.
+The teletext page is displayed in Level 1 format.
+The page trace gives an overview over transmitted pages.
+The display of PCS characters (e.g. hebrew) instead of the ROM characters is possible.
+Up to 12 pages can be stored in the IRAM.
+
+
+                       BLOCK 0                                        BLOCK 1
+                    Byte Position                                   Byte Position
+
+
+Row      5      4       3     2      1     0             5      4      3      2      1     0
+0
+1
+2
+3
+                          PU
+4
+                       workspace
+5                                                        t      t      t      t      t     t
+                                                         e      e      e      e      e     e
+6
+                                                         l      l      l      l      l     l
+7                                                        e      e      e      e      e     e
+8                                                        t      t      t      t      t     t
+9                                                        e      e      e      e      e     e
+                                                         x      x      x      x      x     x
+10
+                                                         t      t      t      t      t     t
+11
+12                                                       p      p      p      p      p     p
+13                     optional:                         a      a      a      a      a     a
+                                                         g      g      g      g      g     g
+14
+                         PCS                             e      e      e      e      e     e
+15                     characters
+16                                                       s      s      s      s      s     s
+17                      and/or                           t      t      t      t      t     t
+                                                         o      o      o      o      o     o
+18
+                     downloaded                          r      r      r      r      r     r
+19                  RISC programs                        e      e      e      e      e     e
+20
+21
+22
+23
+24                        PU
+25                     workspace                                     free memory
+
+
+
+
+Semiconductor Group                            9
+                                                                             DRAM
+
+
+
+Examples for the Use of the IRAM
+
+
+                      BLOCK 2                              BLOCK 3
+                  Byte Position                          Byte Position
+
+
+Row     5     4       3    2       1    0        5   4     3      2      1     0
+0
+1
+2
+3
+4
+5             d                                      t     t      t      t     t
+        a                                        a
+              i                                      e     e      e      e     e
+6       c                                        c
+              s                                      l     l      l      l     l
+7       q                                        q
+              p                                      e     e      e      e     e
+        u                                        u
+8             l                                      t     t      t      t     t
+        i             p                          i
+9             a                                      e     e      e      e     e
+        s             a                          s
+              y                                      x     x      x      x     x
+10      i             g                          i
+                                                     t     t      t      t     t
+11      t             e                          t
+              o                Display
+        i                                        i
+12            f              of a Level 1            p     p      p      p     p
+        o             t                          o
+13                          teletext page            a     a      a      a     a
+        n             r                          n
+              P                                      g     g      g      g     g
+14                    a
+              C                                      e     e      e      e     e
+15      b             c                          b
+              S
+        u             e                          u
+16                                                   s     s      s      s     s
+        f                                        f
+17            c                                      t     t      t      t     t
+        f                                        f
+              h                                      o     o      o      o     o
+18      e                                        e
+              a                                      r     r      r      r     r
+19      r                                        r
+              r                                      e     e      e      e     e
+20
+21
+22
+23
+24
+25                 free memory                           free memory
+
+Application:
+Use of MEGATEXT INTERNAL DRAM
+
+
+
+
+Semiconductor Group                         10
+
