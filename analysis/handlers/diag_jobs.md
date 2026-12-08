@@ -56,7 +56,7 @@ Table contents (read from the dump): jobs 0x00, 0x01, 0x04, 0x14, 0x05, 0x06, 0x
 
 The same routine is used by the I-Bus command 0x05 handler (0x026D1E): if req[4] = 0 it answers with LEN 0x13 and status byte 6 (it uses buf[3] = 6), destination = sender, so all 16 bytes go out. That is not a diagnostic job; it is mentioned for completeness.
 
-Meaning: BMW identification reply. Layout from wilhelm-docs `vid/06.md` (the same block answers the GT's service-mode request, CMD 0x05): bytes 0-3 part number (BCD), 4 hardware level, 5 coding index, 6 diagnosis index, 7 bus index, 8-9 date of manufacture (week, year), 10 supplier, 11 software level. So ids 0x54-0x57 = part number, 0x58 = hardware, 0x59 = coding index, 0x5A = diagnosis index, 0x5B = bus index, 0x5C-0x5D = date, 0x5E = supplier, and the constant 0x11 is the software level of this firmware. NavCoder's built-in sample reply for a TV module is `ED 0F 3F A0 86 92 32 68 06 02 02 13 47 02 09 16` (part number 8 692 326 8, hardware 06, coding 02, diagnosis 02, bus 13, week 47 of 2002, supplier 09, software 16). The bench module's own reply has not been recorded. The routine 0x03EF44 (an OSD text routine) reads ids 0x54-0x57 individually and 0x58... in a loop to display them, which supports "ident data".
+Meaning: BMW identification reply. Layout from wilhelm-docs `vid/06.md` (the same block answers the GT's service-mode request, CMD 0x05): bytes 0-3 part number (BCD), 4 hardware level, 5 coding index, 6 diagnosis index, 7 bus index, 8-9 date of manufacture (week, year), 10 supplier, 11 software level. So ids 0x54-0x57 = part number, 0x58 = hardware, 0x59 = coding index, 0x5A = diagnosis index, 0x5B = bus index, 0x5C-0x5D = date, 0x5E = supplier, and the constant 0x11 is the software level of this firmware. NavCoder's built-in sample reply for a TV module is `ED 0F 3F A0 86 92 32 68 06 02 02 13 47 02 09 16` (part number 8 692 326 8, hardware 06, coding 02, diagnosis 02, bus 13, week 47 of 2002, supplier 09, software 16). **The bench module's own reply (2026-12-08): `ED 0F 3F A0 86 91 12 21 05 02 02 11 43 01 09 11`**: part number 8 691 122 1, hardware 05, coding index 02, diagnosis index 02, bus index 11, week 43 of 2001, supplier 09, software 11 (the constant in the code). The routine 0x03EF44 (an OSD text routine) reads ids 0x54-0x57 individually and 0x58... in a loop to display them, which supports "ident data".
 
 ## 4. Job 0x01, 0x024D34: write identification (persistent)
 
@@ -110,7 +110,7 @@ Modes:
 
 | req[4] | Address | Source |
 |---|---|---|
-| 0x02 | 19-bit linear: `((req[5] << 15) ^ (req[6] << 7) ^ req[7]) & 0x7FFFF`, plus the byte index | any physical address 0..0x7FFFF (flash and RAM, 16 KB pages through `EXTP`). Same address format as the RAM loader read command (DISASSEMBLY.md section 5). |
+| 0x02 | 19-bit linear: `((req[5] << 16) ^ (req[6] << 8) ^ req[7]) & 0x7FFFF`, i.e. a plain big-endian 24-bit address, plus the byte index. **Corrected 2026-12-08 and confirmed on the bench module** (the earlier `<< 15` / `<< 7` was an off-by-one: the loops at 0x025136 and 0x025154 start at 15 and 7, but `CMPD1` compares before it decrements, so they shift 16 and 8 times; a request built with 15 / 7 for 0x8C returned the bytes at 0x10C) | any physical address 0..0x7FFFF (flash and RAM, 16 KB pages through `EXTP`). Same address format as the RAM loader read command (DISASSEMBLY.md section 5). |
 | 0x03 | 16-bit id = `(req[6] << 8) + req[7]`, id + 1 per byte (req[5] ignored) | EEPROM through `cfg_read` (bits 8-9 select the 256-byte block, only 10 bits are used) |
 | 0x04 | 16-bit offset = `(req[6] << 8) + req[7]` in segment 0 | only offsets 0x0000-0x007F; past that the error flag is set |
 | 0x05 | same 16-bit offset in segment 0 | any offset 0x0000-0xFFFF (flash below 0xC000, RAM 0xC000-0xFFFF) |
@@ -422,7 +422,6 @@ Recommendation for patch options (camera toggle, "keep audio source", PDC overla
 
 - The role of most of the 1C sub-jobs that call display and settings routines (marked unknown above).
 - Whether `ibus_send_frame` with the canned frame in job 0x30 is received by a real radio; 0x4E is the radio source select and this frame is "set source TV" (wilhelm-docs `rad/4e.md`).
-- The ident byte layout is now taken from the references (section 3); the bench module's own ident reply is still not recorded.
 - Which NavCoder coding option is which of the bits 0, 1, 3, 4 of id 0x000 (section 16a).
 - Whether the watchdog is enabled, so the exact effect of 1C sub 0x95 (and sub 0x94, 0x96) after the endless loop is not known.
 - Whether the first-record quirk in `cfg_read`'s fallback table walk is a real bug: read from the code only.
