@@ -1,0 +1,29 @@
+# TV module 86945298 HW02 SW12
+
+Second module, read on the bench on 2026-12-10 over the I-Bus with diagnostic job 06 (reads only; nothing was written to the module).
+
+Ident: `ED 0F 3F A0 86 94 52 98 02 02 05 13 27 04 09 12`: part 8 694 529 8, hardware 02, coding index 02, diagnosis index 05, bus index 13, week 27 of 2004, supplier 09 (Loewe), software 12.
+
+| File | Size | sha256 | Contents |
+|---|---|---|---|
+| `flash.bin` | 1 048 576 | `7f5cf76a0f50a29fd6656106a74165fcd02928f9747eb56a063a439dff1e0384` | flash 0x000000-0x0FFFFF, job 06 mode 2 |
+| `eeprom.bin` | 506 | `190e2e5014ce54c6d6d49d610dd3b4527c8bee1f5e9290b065a2920161944a4f` | EEPROM ids 0x000-0x1F9, job 06 mode 3 |
+
+## How the files were read
+
+- `flash.bin` is one full read (navx TV module page, 27 bytes per request) with the first bytes of segments 0x2-0xF read again. On this firmware a mode 2 read keeps the segment and wraps the 16-bit offset, so the first read got wrong bytes wherever a request crossed a 64 KB boundary. Those 15 places were re-read with requests that stop at the boundary. Every direct read taken earlier the same day matches the file.
+- **0x00E000-0x00FFFF is FF in the file but was not read.** In segment 0 those addresses show the on-chip XRAM, internal RAM and SFRs, and no other address was found that shows the flash bytes there.
+- The 0x10000-0x17FFF block is identical to 0x20000-0x27FFF in the module, not a read error.
+- A second full read to compare has not been done yet.
+- The EEPROM job refuses start ids 0x1FA and up, so the last six bytes of a 512-byte part (if that is what it is) could not be read.
+
+## Differences from 86911221 SW11 (bench module)
+
+- Job 06 modes 2 and 5 reply `ED (n+3) 3F n data`: the status byte is the count, not 0xA0. Mode 3 replies `A0`. At most 27 bytes per request. Mode 2 takes a full 24-bit address.
+- 1 MB of flash, not 256 KB, with no mirror at 0x40000. File offset = CPU address for segments 0x0-0xF (937 of 998 far-call targets land on function starts).
+- A different processor set-up (C167CS-class: XPERCON, XADRS, XBCON written at reset, code at 0x6000) and an RTOS with named tasks (`tuner_driver`, `video_switch`, `ibus_diagnose`, `MenuRxIbusProcess`...).
+- A different video chip set: I2C device 0x8A with 16-bit registers (init table at 0x036F52), device 0x8E, and 16-bit FP-style register access through 0x0B64C6 / 0x0B6520. The bench module's TDA8376 register map does not apply.
+- Other EEPROM layout. Ids loaded at start-up (function at 0x06D1xx): 0x00, 0x01, 0x03, 0x04, 0x05, 0x06, 0x07, 0x27, 0x61, 0x63, 0xFF; identification at 0x54-0x5E as on SW11. Id 0x03 bit 5 selects between two video set-ups in 0x095D7E (0x8E register 0x22 = 0x44 or 0x28, plus three 0x8A registers).
+- The NCS coding file is the same (TV2.C02, ids 0x00, 0x01, 0x05), but the meaning of the bits in this firmware is not yet traced.
+
+The camera path (what switches the module to the camera input, and how the standard is chosen) is not yet found.

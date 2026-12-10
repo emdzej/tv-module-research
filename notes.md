@@ -270,3 +270,17 @@ Alternative: BCEN (pin 12) high disables bit compare, if it's reachable. Remove 
   speed, range). No plain version string.
 - Pad contact was unreliable when held by hand: some shorted-pad runs booted the firmware. Solder a jumper next time.
 - For writing (not done, needs the user's go): the MiniMon install has an AM29F200B driver (A29F200B.hex).
+
+## Second module 86945298 HW02 SW12 (diag index 05), bench 2026-12-10, reads only
+
+- Ident: `ED 0F 3F A0 86 94 52 98 02 02 05 13 27 04 09 12` (week 27/2004, supplier 09, SW 12).
+- Job 06 modes 2 and 5 reply `ED (n+3) 3F n data...`: the status byte is the count n, not 0xA0. Mode 3 (EEPROM) replies `A0`.
+- Max count 0x1B (27); 0x1C and above give status B0.
+- Mode 2 address is a full 24-bit physical address (no `& 0x7FFFF`).
+- Flash: 1 MB at 0x000000-0x0FFFFF (segments 0x00-0x0F distinct, 0x10 and up read FF). 0x80xxxx shows the flash shifted by 0x20000 (0x80 = segment 2 ... 0x8D = 0x0F). 0x8F and 0xC0 show other data. No mirror at 0x40000.
+- Segment 0 at 0xE000-0xFFFF reads RAM/IRAM/SFRs, not flash; no alias found for those flash bytes.
+- ADDRSEL1-4 = 0, BUSCON0 = 0x15B7, SYSCON = 0x844C.
+- The EEPROM layout differs from SW11: ids 0-0xF = `1f 00 0c 1b 00 00 86 20 9a 19 00 ff 18 00 00 51`, id 0x110 onward = FF x11 then `26 26 17 1e 25`. The SW11 coding (id 3 mode byte, check at 0x118) does not apply.
+- Probes were sent with small job 06 scripts (reads only).
+- EEPROM (mode 3): start ids 0x000-0x1F9 accepted, 0x1FA and up reply B0 (checked up to 0x1000). The check is on the start id only: bytes from id 0x1FA on in a longer read are stale reply-buffer bytes from the previous reply. Readable EEPROM = 0x1FA bytes; 0x100-0x1F9 is distinct from 0x000-0x0FF.
+- Mode 2 reads keep the segment and wrap the 16-bit offset: a request crossing a 64 KB boundary returns bytes from the start of the same segment. Readers must stop each request at the boundary. Dump and first analysis: `86945298/`.
