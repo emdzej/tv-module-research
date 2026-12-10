@@ -10,6 +10,9 @@ Working document for the second module's firmware (`../flash.bin`, see `../READM
 
 ## 2. Output files
 
+Handler notes (`handlers/`): `boot_memory_interrupts.md` (memory mapping, boot and image scan, vectors and RTOS interrupt entry, I2C buses, expander outputs, the camera state in EEPROM id 0x62).
+
+
 | File | Contents |
 |---|---|
 | `full.asm` | Complete listing: 247 252 instructions, 2 039 functions, 723 206 bytes decoded (about 706 KB of code). Diagnostic job entry points are marked `; diag_job_XX`. |
@@ -106,7 +109,7 @@ Request `3F LEN ED job data XOR`, as on SW11. The dispatcher at 0x0860A6 first a
 | 0x07 | 0x086228 | (write memory on SW11; not checked here) |
 | 0x0B, 0x0E, 0x0F, 0x11, 0x14, 0x1B, 0x1C, 0x30 | 0x086256, 0x086266, 0x08626E, 0x08627E, 0x086310, 0x086320, 0x08732C, 0x088A16 | not traced. The numbers match SW11's job set, but nothing says they do the same; do not send 0x1B, 0x1C, 0x11 or 0x07 to this module before they are traced |
 | 0x9B | 0x088BA2 | not traced |
-| 0x9C | 0x088CD2 | **camera on / off**: `3F 04 ED 9C xx`; xx = 0 calls `camera_off` (0x06D55A), 1, 2 or 4 call `camera_on` (0x06D612) after a check through `0x085462(0x62)`; only when RAM 0xC13938 > 1. Replies A0, or A1 when the check refuses. Not run on the module |
+| 0x9C | 0x088CD2 | **camera / AV picture on or off, persistent**: `3F 04 ED 9C xx`; xx = 0: EEPROM id 0x62 := 0, then `camera_off` (0x06D55A); 1, 2 or 4: id 0x62 := 1, then `camera_on` (0x06D612); only when RAM 0xC13938 > 1. Replies A0, or A1 when the EEPROM write fails. **Writes the EEPROM**; the state is restored at every start (`handlers/boot_memory_interrupts.md` section 7). Not run on the module |
 | 0x9D | 0x088DFC | not traced |
 | 0x9F | 0x088E52 | not traced |
 
@@ -152,15 +155,15 @@ Whether ids 0-3 have a check byte and a mirror as on SW11 is **not known** (open
 
 - `camera_on` (0x06D612): RAM 0xC13951 = 1, `0x097650`, `video_input_1_camera`, then a message to another task.
 - `camera_off` (0x06D55A): 0xC13951 = 0, `0x0976B2`, restores the previous input.
-- The only callers found are diagnostic job 0x9C (section 6). The original trigger is believed to be an expander pin, as on SW11; the code that reads it and reaches `camera_on` is not found yet (open item 1).
+- Callers: diagnostic job 0x9C (section 7), which also stores the state in EEPROM id 0x62, and the start-up restore of id 0x62 (0x06F824). The original trigger is believed to be an expander pin, as on SW11. No interrupt serves it (the only pin interrupt, EX4, is `diag_int`), so it is polled; the I/O expander module is at 0x093F00-0x094F00, its input side is not traced yet (open item 1).
 
 ## 11. Open items
 
 1. The camera trigger input (expander pin or port) and its path to `camera_on`.
-2. The CPU's view of 0x80xxxx and the vector stubs `JMPS 80:1xxx`; why the diagnosis read of 0x80xxxx shows flash + 0x20000.
-3. The RTOS task record layout (entry points, stacks, priorities).
+2. ~~The 0x80xxxx view~~: SDRAM; the vectors land in its copy of the stub table (`handlers/boot_memory_interrupts.md`). Still open: who copies the rest of the code there.
+3. The RTOS task record layout (entry points, stacks, priorities). The interrupt side is decoded (ids 1-9, control blocks from 0x8EB2, `handlers/boot_memory_interrupts.md` section 3); the tasks are not.
 4. The EEPROM write path and whether ids 0-3 are checksummed and mirrored; needed before any coding write.
-5. The flash-programming path (loader, flash chip type and sector layout), needed before any patch.
+5. The flash-programming path: the driver and the boot image scan are found (`handlers/boot_memory_interrupts.md` section 2); still open: how programming is entered over diagnosis, and the physical sector map (flash offset = CPU address - 0x10000 above 0x18000).
 6. ~~The display chip~~: the SDA 6000's own display generator (section 3). Still open: where the frame buffer and the GAI lists live in SDRAM, and how the OSD is mixed over external video.
 7. The I-Bus receive and command dispatch (`ibus_receive`, `MenuRxIbusProcess`), including the radio source request (CMD 0x4E) for the audio-source patch.
 8. The meaning of 0x8A and 0x8E, the jobs not yet traced, and segment 1's copy of segment 2.
