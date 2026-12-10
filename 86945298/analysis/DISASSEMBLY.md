@@ -10,7 +10,7 @@ Working document for the second module's firmware (`../flash.bin`, see `../READM
 
 ## 2. Output files
 
-Handler notes (`handlers/`): `boot_memory_interrupts.md` (memory mapping, boot and image scan, vectors and RTOS interrupt entry, I2C buses, the camera state in EEPROM id 0x62), `io_chip.md` (the I/O chip at I2C 0xE0 / 0xE2, board variant detection, hardware configuration ids 0x157-0x169; table `io_chip_table.txt`).
+Handler notes (`handlers/`): `boot_memory_interrupts.md` (memory mapping, boot and image scan, vectors and RTOS interrupt entry, I2C buses, the camera state in EEPROM id 0x62), `eeprom.md` (1 KB with mirror at +0x200, six blocks with XOR check bytes at 0x1F4-0x1F9, the cached write path and flush), `io_chip.md` (the I/O chip at I2C 0xE0 / 0xE2, board variant detection, hardware configuration ids 0x157-0x169; table `io_chip_table.txt`).
 
 
 | File | Contents |
@@ -149,7 +149,7 @@ Standard select, `video_standard_set` (0x095CB2, R8 = code): codes map to FP 0x2
 | 0x171-0x174 | 0xC08288-0xC0828B | | picture settings, clamped to 100 (`video_setup`) |
 | 0x54-0x5E | 0xC13F66... | ident | identification, as on SW11 |
 
-Whether ids 0-3 have a check byte and a mirror as on SW11 is **not known** (open item 4).
+The EEPROM has a mirror and per-block check bytes (`handlers/eeprom.md`).
 
 ## 10. Camera
 
@@ -162,7 +162,7 @@ Whether ids 0-3 have a check byte and a mirror as on SW11 is **not known** (open
 1. The camera trigger input (expander pin or port) and its path to `camera_on`.
 2. ~~The 0x80xxxx view~~: SDRAM; the vectors land in its copy of the stub table (`handlers/boot_memory_interrupts.md`). Still open: who copies the rest of the code there.
 3. The RTOS task record layout (entry points, stacks, priorities). The interrupt side is decoded (ids 1-9, control blocks from 0x8EB2, `handlers/boot_memory_interrupts.md` section 3); the tasks are not.
-4. The EEPROM write path and whether ids 0-3 are checksummed and mirrored; needed before any coding write.
+4. ~~The EEPROM write path~~ (`handlers/eeprom.md`). Still open: when the task flushes after a job-07 write, and why block 1's check byte differs on this module.
 5. The flash-programming path: the driver and the boot image scan are found (`handlers/boot_memory_interrupts.md` section 2); still open: how programming is entered over diagnosis, and the physical sector map (flash offset = CPU address - 0x10000 above 0x18000).
 6. ~~The display chip~~: the SDA 6000's own display generator (section 3). Still open: where the frame buffer and the GAI lists live in SDRAM, and how the OSD is mixed over external video.
 7. The I-Bus receive and command dispatch (`ibus_receive`, `MenuRxIbusProcess`), including the radio source request (CMD 0x4E) for the audio-source patch.
