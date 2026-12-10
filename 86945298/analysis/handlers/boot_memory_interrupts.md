@@ -24,6 +24,8 @@ Consequences for the dump (`../../flash.bin` is the CPU view, read with job 06 m
 - File 0x100000-0x10FFFF (flash 0x0F0000-0x0FFFFF, the top 64 KB sector) read FF over diagnosis.
 - 0x80xxxx over diagnosis shows the flash + 0x20000: the SDRAM copy of the image made by the boot code (section 2, step 8), which the CPU executes through REDIR = 0x4004.
 
+Bench reads 2026-12-10 (job 06 mode 2, reads only): CPU 0x410000 shows the image header (file 0x020000) and 0x420000 shows file 0x030000, so the XBUS view is `static address = CPU address - 0x400000` and confirms `static = file - 0x10000` above 0x18000. CPU 0x400000, 0x500000, 0x510000 and 0x110000 read FF: no static memory answers at static 0x100000 and up, and nothing wraps. REDIR reads 0x4004, which only the boot fallback writes (0x001108; every other access saves and restores it). Open contradiction: that fallback copies from CPU 0x110000, which reads FF over diagnosis, yet SDRAM 0x800000 holds a valid image (file 0x020000 and up). Either the boot code sees a different mapping at that point, or the diagnostic read handles that segment differently.
+
 ## 2. Boot
 
 1. **Reset** (vector 0 = `JMPS 00:6000`): watchdog off, PSW = 0, XPERCON = 3, XADRS1/2 = 0x0E03 / 0x0E83 (on-chip XRAM windows 0xE000-0xE7FF / 0xE800-0xEFFF), XBCON1/2 = 0x05BF, BUSCON0 = 0x15B7, SYSCON = 0x844C, P7 = 0x100 (ESFR), stack 0xFA0C-0xFC00.
