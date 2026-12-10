@@ -55,3 +55,11 @@ The owner confirms that on this module the reverse camera is switched by the sto
 The I/O chip is handled by the RTOS task `kongo` (entry 0x094EF2, `rtos_tasks.md`). Its request 0x83 reads the registers in 0xC13FE7 and 0xC13FCF (0x15 in variant 0) and answers 1 when bit 1 of the second is set or the first's high nibble is 0xA or more: a status query (**(guess)**: signal present / reverse active).
 
 **Hypothesis (unverified):** the trigger wire goes to the I/O chip, which switches the video itself (and may be a microcontroller with its own firmware); the main firmware only reads its status. Needs the board: the chip's marking and where the trigger pin's trace goes.
+
+Candidates checked and ruled out as the trigger input (2026-12-10):
+
+- `0x0945B4` is not an input: it **sets the source mode** in the I/O chip (R8 = mode code from RAM 0xC14012; sets or clears bit 7 of register 0x11, rewrites the two configuration registers via `0x09457A`, and on variant 1 sets bit 5 of register (0xC13FC6) for modes 0x10-0x14). So the I/O chip is more likely an **AV / video switch** than a trigger input.
+- The ADC: its result registers (ADDAT1/2 at 0xFEA0/0xFEA2) are never read; the `ADD R4, #0xFEA2` hits at 0x0AEC62 etc. are 32-bit address arithmetic.
+- P2.12 (EX4, `diag_int`): its only user, the edge test `0x0854D4`, is called 19 times from one function, `0x085690`, which toggles the I/O chip outputs between the tests (a loopback self-test **(guess)**, reached through a jump table, probably a diagnostic test job). Not the trigger.
+
+The bench module's stock firmware (SW11) read the trigger wire from a PCF8574A pin over I2C. In SW12 nothing equivalent was found, which is why the I/O chip (or analog hardware around it) switching the video by itself remains the working hypothesis.
