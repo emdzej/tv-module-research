@@ -26,4 +26,10 @@ Ident: `ED 0F 3F A0 86 94 52 98 02 02 05 13 27 04 09 12`: part 8 694 529 8, hard
 - Other EEPROM layout. Ids loaded at start-up (function at 0x06D1xx): 0x00, 0x01, 0x03, 0x04, 0x05, 0x06, 0x07, 0x27, 0x61, 0x63, 0xFF; identification at 0x54-0x5E as on SW11. Id 0x03 bit 5 selects between two video set-ups in 0x095D7E (0x8E register 0x22 = 0x44 or 0x28, plus three 0x8A registers).
 - The NCS coding file is the same (TV2.C02, ids 0x00, 0x01, 0x05), but the meaning of the bits in this firmware is not yet traced.
 
-The camera path (what switches the module to the camera input, and how the standard is chosen) is not yet found.
+## Camera path (from the disassembly)
+
+- `0x06D612` turns the camera on: RAM `0xC13951` = 1, decoder input 1 (register 0x21 = 0x0401 through `0x0955B0`). `0x06D55A` turns it off.
+- Both are called only from diagnostic job **0x9C** (handler 0x088CD2, reached from the job chain at 0x0860C0): `3F 04 ED 9C xx`, xx = 0 off, 1, 2 or 4 on, accepted only when RAM `0xC13938` > 1 (probably the ignition state). Not tested on the module. No expander or port-pin path to `0x06D612` was found yet, although the original trigger is believed to be an expander pin.
+- The video standard in camera mode is set by `0x095CB2`: while `0xC13951` (camera) or `0xC13953` is set, **EEPROM id 0x01 bit 3** chooses it. Set: decoder FP 0x20 = 0 (PAL) and 0x8A register 0x67 = 0x131 (50 Hz). Clear: FP 0x20 = 1 (NTSC M) and 0x67 = 0xFF (60 Hz). Same bit as on SW11. NCS country coding of id 0x01 never sets bit 3, so the default is NTSC. This module has id 0x01 = 0x00.
+- Decoder: Micronas VPC/VPX-style FP registers (0x20 standard, 0x21 input; register table at 0x036F22), I2C chip 0x8A for the display side (init table 0x036F52). Register meanings are from the chip family, not checked against a datasheet.
+- Bench note: stripes over a black picture on the camera input were caused by a missing video ground in the wiring, not by the coding.
