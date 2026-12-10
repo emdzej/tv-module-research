@@ -36,7 +36,7 @@ Special case: count 2 with bytes 6, 7 and 9 zero sets the base 0xC080D5 = byte 1
 | `0x09D7A6` | the end of the programming write (`0x09D8C8`) |
 | `0x09D6C2` | `0x09CDB4`, called from the start-up timer set-up (0x022FA8): an erase-related step at every start, condition not traced |
 
-**Open:** where the target area really is. On this 1 MB board CPU 0x110000 and up reads FF over diagnosis, and the SDA 6000 mapping (CPU 0x018000+ = static memory 0x008000+, `boot_memory_interrupts.md` section 1) puts CPU 0x110000 at static address 0x100000, past the end of a 1 MB flash. Either the design expects a second 1 MB (a larger flash or a second device, the "S2" chip select of the SDA 6000), or the segment arithmetic in section 3 is mis-read. Until that is settled, an update through this path cannot be predicted to land anywhere useful, or harmless.
+**Settled since (`patching.md` section 1):** the write target is `tester address + 0x0F0000`, an update slot from CPU 0x110000 in a second megabyte that this board does not have. Earlier note: where the target area really is. On this 1 MB board CPU 0x110000 and up reads FF over diagnosis, and the SDA 6000 mapping (CPU 0x018000+ = static memory 0x008000+, `boot_memory_interrupts.md` section 1) puts CPU 0x110000 at static address 0x100000, past the end of a 1 MB flash. Either the design expects a second 1 MB (a larger flash or a second device, the "S2" chip select of the SDA 6000), or the segment arithmetic in section 3 is mis-read. Until that is settled, an update through this path cannot be predicted to land anywhere useful, or harmless.
 
 ## 5. Flash chip identification (0x098BEA)
 

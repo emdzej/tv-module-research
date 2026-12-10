@@ -1,0 +1,46 @@
+# 86945298 SW12: how this module can be patched
+
+Summary of the routes, the free space, the known hook points and the recovery. Built on `flash_programming.md`, `boot_memory_interrupts.md`, `eeprom.md` and `ibus.md`. **Nothing here has been run on the module.**
+
+## 1. The stock programming path cannot patch the live image
+
+Job 0x11 opens a programming session; in it job 07 writes words at `CPU address = tester address + 0x0F0000` (bank base 0xC080D5 + request byte 5, address bytes 6-7; tester addresses above 0x10FFFF are refused) through the RAM-resident AMD / SST driver, which maps the CPU address to the flash like the chip does (minus 0x10000 above 0x18000, segment through REDIR1). So an image laid out at its CPU addresses (application from 0x020000) is written to **CPU 0x110000 and up**, the same area the boot fallback copies into SDRAM when the primary image's marker is missing (`boot_memory_interrupts.md` section 2): an **update slot in a second megabyte of flash**. On this 1 MB board that area does not exist (it reads FF). **Conclusion:** the stock path writes nowhere useful here, and it can never reach the live application at CPU 0x020000-0x0EFFFF. Only CPU 0x0F0000-0x0FFFFF (segment F, tester addresses 0x000000-0x00FFFF with the base set to 0 by the bank-select request) falls inside the live image, and that is unverified.
+
+## 2. The bootstrap loader (recommended)
+
+The SDA 6000 has the C16x bootstrap loader in on-chip ROM (manual section 6.8): **P4.0 low at the end of reset** (pin 22, which is also address line A16, so it is probably pulled through a resistor on the board, like the boot pad of the SW11 module), then over **ASC0 (P3.10 TxD0, P3.11 RxD0)**: the host sends a zero byte (sets the baud rate), the chip answers **0xD5**, the host sends 32 bytes of code that run from internal RAM and load the rest. The same approach as the SW11 BSL work (`../../../bsl/`, MiniMon), with SDA 6000 values: BSL sets SYSCON 0x0C00, CP 0xFA00, SP and STKUN 0xFA40, STKOV 0xFA0C, S0CON 0x8001. A second-stage loader then needs the external bus and SDRAM set-up of the reset code (`boot_memory_interrupts.md` section 2) before it can reach the flash, and the flash commands of `flash_programming.md` section 5 (AMD or SST, through REDIR1).
+
+Why this route: it does not depend on the firmware, it can read, erase and write every sector, and **the module cannot be bricked through it** (the loader is in the chip). Needs the board opened once to reach P4.0 and the ASC0 lines (where ASC0 goes on the connector, I-Bus transceiver or a test pad, is not known yet).
+
+## 3. Free flash for patch code
+
+| CPU range | Physical | Size | Note |
+|---|---|---|---|
+| 0x018000-0x01FFFF | 0x008000-0x00FFFF | 32 KB | **the whole Am29F800BB sector SA3, blank**: can be erased and written on its own without touching code |
+| 0x001200-0x003FFF, 0x004100-0x005FFF, 0x006200-0x007FFF | same | 11.5 + 7.75 + 7.5 KB | blank parts of the boot sectors SA0-SA2: avoid (the boot code and its flash driver live there) |
+| 0x02018D-0x020FFF, 0x023048-0x023FFF, 0x024808-0x024FFF | 0x01018D-... | 3.6, 3.9, 2.0 KB | blank gaps in the first 64 KB application sector (shares it with the boot stubs, the RTOS tables and the copy tables) |
+| 0x0FF5D6-0x0FFFFF | 0x0EF5D6-0x0EFFFF | 2.5 KB | end of the last application sector |
+
+External SDRAM (0x800000+) has room for code that the patch copies there at start-up, as the firmware itself does for the interrupt stubs.
+
+## 4. Hook points known so far
+
+| Purpose | Where | Note |
+|---|---|---|
+| Keep the audio source (P4) | the `sound` task's `CALLS 0x09:0x79DC` at 0x09BEBC, or the requested source in RAM 0xC14037 | one call site (`ibus.md` section 3) |
+| Camera on / off from the I-Bus (P2-style trigger, on demand) | add a case to `ibus_control`'s command switch at 0x06F956 (for example 0x13 reverse gear, or our own 0x4E codes), calling `camera_on` 0x06D612 / `camera_off` 0x06D55A **without** the EEPROM write that job 0x9C does | whether `camera_on` alone gives the same picture as the stock trigger wire is open (`io_chip.md`) |
+| Camera input / standard | `video_input_1_camera` 0x096174 (decoder input register 0x21 = 0x0401), `video_standard_set` 0x095CB2 (EEPROM id 0x01 bit 3) | |
+| PDC overlay | the `osd` / `TVosd` tasks and the SDA 6000 display generator | not mapped yet (frame buffer, graphic accelerator lists) |
+| Options | EEPROM block 0x157-0x18F or 0x190-0x1F3 have free ids? not checked; any option byte must be written through the firmware's path (cache + flush) or with its block check byte recomputed (`eeprom.md`) | |
+
+## 5. Patch method once a loader runs
+
+1. Read the whole flash twice through the loader and compare with `../../flash.bin` (also gives the bytes of 0xE000-0xFFFF that diagnosis cannot read).
+2. Put new code into sector SA3 (CPU 0x018000-0x01FFFF): erase SA3, program.
+3. Hooks inside existing code: either (a) clear-only word changes (a `CALLS ss:off` can be turned into `CALLS 01:off` when `ss & 1` and `off` is 0x8000 or above, with the cave at CPU 0x01:off, the SW11 v4 trick), or (b) read, erase and rewrite the 64 KB sector that holds the hook.
+4. The boot code checks the image marker `03 30 32 31` (at 0xFF:FFFC through REDIR1, `boot_memory_interrupts.md` section 2); keep it intact. Whether the application or boot code checksums the image is not known yet: check before the first write.
+
+## 6. Recovery
+
+- Through the BSL: always (on-chip ROM).
+- Without it: if the marker is lost the boot code falls back to the (absent) second image and does not start the application.
