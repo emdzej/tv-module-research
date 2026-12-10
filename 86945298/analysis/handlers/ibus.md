@@ -31,8 +31,8 @@ Message 0x10 goes to 0x06F918, which switches on the command byte:
 | 0x13 | 0x06EA9E | IKE sensor status (handbrake, gear) | **driving lock**: only if EEPROM id 0x01 bit 4 is set (RAM 0xC1392A; the same bit as on SW11, "use the IKE sensor frame"): 0xC13946 = 1, and the picture is allowed (0xC13947 = 1) when data byte 0 bit 0 (handbrake) is set or the gear nibble of byte 1 is 0xB, then `0x06ED30` re-evaluates. Reverse gear is not used |
 | 0x15 | 0x06EB12 | country / unit coding | |
 | 0x18 | 0x06EDE4 | speed and RPM | (driving lock) |
-| 0x47 | 0x06EE80 | BMBT soft key | |
-| 0x48 | 0x06EF3A | BMBT button | |
+| 0x47 | 0x06EE80 | BMBT soft key | sends message 0x21B to the display side (mailbox 0x302:0x2E17, which also gets the radio texts and the day / night state); some values call `0x06DD60` / `0x06DE32` |
+| 0x48 | 0x06EF3A | BMBT button | button **0x34 (MENU)** sends message 0x208 to `video_switch` (mailbox 0x302:0x3747): menu / picture switching |
 | 0x4A | 0x06EFC2 | monitor / cassette control | |
 | 0x4B | 0x06F11A | | |
 | 0x4D | 0x06F1F2 | (from 0xBB) | |
@@ -81,4 +81,4 @@ Stock SW12 does not react to reverse on the I-Bus: the 0x13 handler only uses th
 
 - The handlers marked without a description, and the per-source filter at 0x09A67E in full.
 - The rest of the transmit side (`IBUS_tx`, `MenuTxIbusProcess`); the 0x4E request is in section 3.
-- `MenuRxIbusProcess` (0x0C8B84): the BMBT key path into the menus.
+- `MenuRxIbusProcess` (0x0C8B84) and the display side behind mailbox 0x302:0x2E17: how soft keys move through the menus (the I-Bus side of the key path is in section 2).
