@@ -10,7 +10,7 @@ Working document for the second module's firmware (`../flash.bin`, see `../READM
 
 ## 2. Output files
 
-Handler notes (`handlers/`): `boot_memory_interrupts.md` (memory mapping, boot and image scan, vectors and RTOS interrupt entry, I2C buses, the camera state in EEPROM id 0x62), `eeprom.md` (1 KB with mirror at +0x200, six blocks with XOR check bytes at 0x1F4-0x1F9, the cached write path and flush), `io_chip.md` (the I/O chip at I2C 0xE0 / 0xE2, board variant detection, hardware configuration ids 0x157-0x169; table `io_chip_table.txt`).
+Handler notes (`handlers/`): `boot_memory_interrupts.md` (memory mapping, boot and image scan, vectors and RTOS interrupt entry, I2C buses, the camera state in EEPROM id 0x62), `flash_programming.md` (in-application programming: job 0x11 session, job 07 writes, job 0x1C erase, AMD/SST chip detection; target area unsettled), `eeprom.md` (1 KB with mirror at +0x200, six blocks with XOR check bytes at 0x1F4-0x1F9, the cached write path and flush), `io_chip.md` (the I/O chip at I2C 0xE0 / 0xE2, board variant detection, hardware configuration ids 0x157-0x169; table `io_chip_table.txt`).
 
 
 | File | Contents |
@@ -107,7 +107,12 @@ Request `3F LEN ED job data XOR`, as on SW11. The dispatcher at 0x0860A6 first a
 | 0x05 | 0x0861B0 | |
 | 0x06 | 0x086218 | read memory. Modes 2 and 5 reply with the count n as the status byte, then n bytes; at most 27; mode 2 takes a full 24-bit address and wraps inside a 64 KB segment. Mode 3 (EEPROM) replies `A0`, start ids 0x000-0x1F9 only (bench 2026-12-10) |
 | 0x07 | 0x086228 | (write memory on SW11; not checked here) |
-| 0x0B, 0x0E, 0x0F, 0x11, 0x14, 0x1B, 0x1C, 0x30 | 0x086256, 0x086266, 0x08626E, 0x08627E, 0x086310, 0x086320, 0x08732C, 0x088A16 | not traced. The numbers match SW11's job set, but nothing says they do the same; do not send 0x1B, 0x1C, 0x11 or 0x07 to this module before they are traced |
+| 0x0B, 0x0E, 0x0F, 0x14 | 0x086256, 0x086266, 0x08626E, 0x086310 | call 0x0852FC, 0x085212, 0x085286, 0x0850D4; not traced |
+| 0x11 | 0x08627E | **enter the programming session** (`handlers/flash_programming.md`); afterwards job 07 programs the flash |
+| 0x1B, 0x1C | 0x086320, 0x08732C | not traced; job 0x1C drives the I/O chip outputs and, in the programming session, erases flash (`handlers/flash_programming.md`) |
+| 0x30 | 0x088A16 | jump table, not traced |
+
+**Do not send 0x07, 0x11, 0x1B, 0x1C or 0x9C to this module** without a reason traced to the end: 0x07 writes the EEPROM (or the flash, after 0x11), 0x11 starts flash programming, 0x1C can erase, 0x9C writes EEPROM id 0x62.
 | 0x9B | 0x088BA2 | not traced |
 | 0x9C | 0x088CD2 | **camera / AV picture on or off, persistent**: `3F 04 ED 9C xx`; xx = 0: EEPROM id 0x62 := 0, then `camera_off` (0x06D55A); 1, 2 or 4: id 0x62 := 1, then `camera_on` (0x06D612); only when RAM 0xC13938 > 1. Replies A0, or A1 when the EEPROM write fails. **Writes the EEPROM**; the state is restored at every start (`handlers/boot_memory_interrupts.md` section 7). Not run on the module |
 | 0x9D | 0x088DFC | not traced |
@@ -163,7 +168,7 @@ The EEPROM has a mirror and per-block check bytes (`handlers/eeprom.md`).
 2. ~~The 0x80xxxx view~~: SDRAM; the vectors land in its copy of the stub table (`handlers/boot_memory_interrupts.md`). Still open: who copies the rest of the code there.
 3. The RTOS task record layout (entry points, stacks, priorities). The interrupt side is decoded (ids 1-9, control blocks from 0x8EB2, `handlers/boot_memory_interrupts.md` section 3); the tasks are not.
 4. ~~The EEPROM write path~~ (`handlers/eeprom.md`). Still open: when the task flushes after a job-07 write, and why block 1's check byte differs on this module.
-5. The flash-programming path: the driver and the boot image scan are found (`handlers/boot_memory_interrupts.md` section 2); still open: how programming is entered over diagnosis, and the physical sector map (flash offset = CPU address - 0x10000 above 0x18000).
+5. The flash-programming path: entered with job 0x11, then job 07 writes and a job 0x1C sub-job erases (`handlers/flash_programming.md`). Still open: where the target area really is (CPU 0x110000+ reads FF on this board), and the erase step at start-up.
 6. ~~The display chip~~: the SDA 6000's own display generator (section 3). Still open: where the frame buffer and the GAI lists live in SDRAM, and how the OSD is mixed over external video.
 7. The I-Bus receive and command dispatch (`ibus_receive`, `MenuRxIbusProcess`), including the radio source request (CMD 0x4E) for the audio-source patch.
 8. The meaning of 0x8A and 0x8E, the jobs not yet traced, and segment 1's copy of segment 2.
