@@ -67,6 +67,20 @@ Every entry point below is a function start in `../full.asm` (`hw_i2c`'s 0x09AC7
 | `video_switch` | video source switching (0x097C92): message types 0x212 and 0x208, sets the source in 0xC13956 and informs other tasks (messages 0x199, 0x98, 0x7E, through `0x097A92`) |
 | `tv_control` | TV state machine (0x04E4E4), not traced |
 
+## Message API
+
+Thin wrappers in segment 2 (each saves R12 / R13 and calls the kernel); meanings from the call sites **(guess for the exact semantics)**:
+
+| Wrapper (call sites) | Kernel | Use |
+|---|---|---|
+| `0x02120E` (299) | 0x0215D6 | allocate a message: R8 = pool (0x4, 0x6, 0xC, 0x26, 0x28 seen), R9 = message type; returns the message pointer in R4:R5. Word +0 of a message is its type, the payload starts at +2 |
+| `0x021238` (305) | 0x0217AA | send: R8:R9 = address of the message pointer, R10 = mailbox id (read from a table at page 0x302, for example 0x19DD for `eeprom`, 0x1741 for `ibus_control`, 0x15C1 for `IBUS_tx`) |
+| `0x021254` (97) | 0x02197E | receive (blocks): R8:R9 = the task's mailbox in RAM (for example 0xC126A2, 0xC08210); returns the message pointer |
+| `0x02122A` (141) | 0x021706 | free a message |
+| `0x021270` (41) | 0x02193C | returns a byte of the message (**(guess)**: the reply mailbox) |
+| `0x0212E0` (64) | 0x021BA6 | delay: R8 = ticks |
+| `0x02121C` (2) | 0x021700 | allocate, variant |
+
 ## For an emulator
 
 The kernel pieces needed are: the interrupt entry (`ADD CP, #0x20`, save, set 0xBC7A / 0xBC7C, switch to the control block's stack, call the body, exit through 0x02266A), TRAP 7 (context save into the control block), the message primitives (`0x02120E` allocate, `0x021238` send, `0x021254` wait / receive, `0x02122A` free, `0x021270`, `0x0212E0` delay) and the T3 tick (0x022486). Those are short and live in segment 2 (0x0212xx-0x0230xx); they have not been traced instruction by instruction yet.
