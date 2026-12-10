@@ -67,11 +67,11 @@ RTOS interrupt entry (all handlers with an id): `ADD CP, #0x20` (new register ba
 | hardware I2C (on chip) | P3.0 SCL, P3.1 SDA | set-up 0x09AA7C (XBUS registers 0xE810-0xE816, CC14IC), interrupt 0x46 | task `hw_i2c`, interrupt handler `i2c_int` |
 | software I2C | P6.3 SCL, P6.4 SDA | bit routines at 0x09CF7E-0x09CFC0 | task `sw_i2c_1` |
 
-Which devices sit on which bus is not yet mapped. Known devices: 0x8A, 0x8E and the decoder (`../DISASSEMBLY.md` section 8), the EEPROM (task `eeprom`), and I/O expanders (section 5).
+Which devices sit on which bus is not yet mapped. Known devices: 0x8A, 0x8E and the decoder (`../DISASSEMBLY.md` section 8), the EEPROM (task `eeprom`), and the I/O chip at 0xE0 / 0xE2 (`io_chip.md`).
 
-## 5. I/O expanders (outputs)
+## 5. Outputs and inputs through the I/O chip
 
-`0x094BAA (R8 = port 1, 2 or 3, R9 = mask, R10 = value)` updates a shadow byte (port 1: 0xC13FE8, port 2: 0xC13FE9, port 3: 0xC13FEA) and writes it to the device whose address is in 0xC13FBE / 0xC13FBF / 0xC13FC1 with `0x093F2C (device, buffer, 1)`. 64 callers, most in diagnostic job 0x1C (0x08732C) and in 0x085690. The address variables are filled at run time (not yet traced); the I/O module around 0x093F00-0x094F00 uses further bytes 0xC13FBC-0xC13FC8. The input side (where a reverse or camera trigger would be read) is **not yet found**.
+The output routine `0x094BAA` and the input poll are not separate expanders: they are registers of one I/O chip at I2C 0xE0 / 0xE2, reached through messages to the I2C task. See `io_chip.md`.
 
 ## 6. Pins read directly
 
