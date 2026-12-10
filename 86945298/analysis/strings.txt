@@ -1,0 +1,2341 @@
+000820   F0W|
+0008A5  [ F0W
+000D61  _(@8Q
+000E19  _(@8Q
+001069  u(@8R
+0010A9  NpO-)
+0119B9  4p5=<
+014020  i2c_int
+014044  IBUS_rx_int
+01406C  IBUS_tx_int
+014094  IBUS_T4_int_process
+0140C4  GdiAcceleratorReadyInterrupt
+0140FE  VBIAcquisition
+01412A  GdiVerticalSyncInterrupt
+014160  GdiHorizontalSyncInterrupt
+014198  diag_int
+0141E0  lifecount
+014226  ibus_receive
+014250  IBUS_tx
+014274  ibus_control
+01429E  i2c_intp
+0142C4  eeprom
+0142E8  hw_i2c
+01430C  sw_i2c_1
+014352  TVosd
+014374  ttx_control
+01439C  MenuTxIbusProcess
+0143CA  MenuRxIbusProcess
+0143F8  ibus_diagnose
+014422  tuner_driver
+01444C  tune_fg1v
+014472  tune_fg1a
+014498  kongo
+0144BA  sound
+0144FE  video_switch
+014528  tv_control
+014537  @(@P@x@
+014543  ADA|A
+01454F  B4BXB
+01455D  C6CXC
+014569  D0DVD|D
+014657  ,z%n&
+01555E  This is a dummy message
+0155D8  UUUUUUUU
+0155E6  UUUUUUUU
+0219B9  4p5=<
+024020  i2c_int
+024044  IBUS_rx_int
+02406C  IBUS_tx_int
+024094  IBUS_T4_int_process
+0240C4  GdiAcceleratorReadyInterrupt
+0240FE  VBIAcquisition
+02412A  GdiVerticalSyncInterrupt
+024160  GdiHorizontalSyncInterrupt
+024198  diag_int
+0241E0  lifecount
+024226  ibus_receive
+024250  IBUS_tx
+024274  ibus_control
+02429E  i2c_intp
+0242C4  eeprom
+0242E8  hw_i2c
+02430C  sw_i2c_1
+024352  TVosd
+024374  ttx_control
+02439C  MenuTxIbusProcess
+0243CA  MenuRxIbusProcess
+0243F8  ibus_diagnose
+024422  tuner_driver
+02444C  tune_fg1v
+024472  tune_fg1a
+024498  kongo
+0244BA  sound
+0244FE  video_switch
+024528  tv_control
+024537  @(@P@x@
+024543  ADA|A
+02454F  B4BXB
+02455D  C6CXC
+024569  D0DVD|D
+024657  ,z%n&
+02555E  This is a dummy message
+0255D8  UUUUUUUU
+0255E6  UUUUUUUU
+028604  Videotext
+028632  Maintenir appuy
+028642   pour m
+02864E  BORDMONITOR
+02865A  No. Programme
+028668  Teletexto
+028672  Einstellungen
+028692  Autostore
+02869C  Codier-Index:
+0286AC  DULO DE VIDEO
+0286C4  Funciones
+0286EA  Fonctions
+0286F4  retorno
+028706  TV-Norm
+02870E  Farbton
+028716  Display
+02871E  Autostore
+028728  Indice codif:
+028736  Farbe
+02873C  Hold key to store channel
+028756  Autostore
+028760  Index codage:
+028778  Fernsehen
+028782  Program Nr.
+02878E  Programme
+028798  retorno
+02896C  Pour votre s
+028979  curit
+028981  utiliser VT
+02898E  seulement a l'arr
+0289A2  DIAG-Index:
+0289AE  Pour votre s
+0289BB  curit
+0289C3  utiliser TV
+0289D0  seulement a l'arr
+0289E4  Matiz
+0289EA  Display
+028A10  HW-Stand:
+028A1A  Radio-Inkrementgeber:
+028A30  Display
+028A38  Color
+028A3E  SW-Stand:
+028A48  Couleur
+028A50  BMW Teile Nummer:
+028A62  Contraste
+028A6C  BORDMONITOR VERSION
+028A80  Indice BUS:
+028A8C  Contraste
+028A96  Tenere premuto per memo
+028AAE  Indice BUS:
+028ABA  No. Programma
+028AC8  ADJUSTAGE LUMINOSIT
+028ADC   MONITEUR
+028AEA  Televideo
+028B06  Bordmonitor
+028B12  Version
+028B1A  Supplier:
+028B24  Vers. mat.:
+028B30  Bouton radio:
+028B3E  Autostore
+028B48  Coding index:
+028B56  Vers. Log.:
+028B62  Touche:
+028B6A  VERSI
+028B70  N MONITOR
+028B7A  Programme
+028B86  dulo de video
+028BBC  For your own safety
+028BD1  VT permissible only
+028BE6  in stationary vehicle
+028BFC  TV-Format
+028C06  For your own safety
+028C1B  TV permissible only
+028C30  in stationary vehicle
+028C46  Fonction touche
+028C56  Version
+028C5E  Display
+028C66  Version
+028C82  ritorno
+028C8A  Regolatione
+028C96  Autostore
+028CA0  Indice codif:
+028E86  Ricerca auto.
+028E94  DIAG index:
+028EA0  Programma
+028EBC  HW level:
+028EC6  Radio-increment sensor:
+028EDE  ritorno
+028EE6  SW level:
+028EF0  OBM-increment sensor:
+028F06  Sfumatura
+028F10  Display
+02902C  Contrasto
+029036  Version
+02903E  Indice BUS:
+02905C  Indice DIAGN:
+02906A  ADDAT. LUMINOSIT
+02907B   MONITOR
+029414  Tasto/manopola radio:
+029434  England
+02944E  Tasto/manopola monitor:
+029466  Deutschland
+029472  VERSIONE MONITOR DI BORDO
+029498  Navigazione
+029562  England
+02956A  Germany
+0296F2  21-30
+0296FA  --:--
+029700               
+02971C  Seitenwahl
+029727  Prg. speichern: lang dr
+029744  Programm-Nr.
+029766  Pagina
+029773  Mantener presionado para mem
+029791  No. Programa
+02979E  VIDEOMODUL
+0297AD  otexte
+0297B4  Funktionen
+0297C6  Lieferant:
+0297D1  MONITOR DE A BORDO
+0297E4  Suchlauf
+0297ED  MONITEUR DE BORD
+0297FE  Programm
+029807  MODULE VID
+02981B  Zu Ihrer Sicherheit
+029830  VT nur im Stand
+029846  Zu Ihrer Sicherheit
+02985B  TV nur im Stand
+029870  Ajuste
+029878  retour
+02987F  Proveedor:
+02988F  Recalage
+029898  Fournisseur:
+0298AC  squeda
+0298B3  Helligkeit
+0298BE  Rech. autom.
+0298CB  Programa
+0298D5  Kontrast
+0298DE  Teletext
+0298E7  Para su seguridad
+0298FA  la VT s
+029902  lo funciona
+02990F  con el vehiculo parado
+029926  BUS-Index:
+029931  Regler
+029938  retour
+02993F  Norma TV
+029948  Para su seguridad
+02995B  la TV s
+029963  lo funciona
+029970  con el vehiculo parado
+029987  BORDMONITOR HELLIGKEIT
+02999E  Norme TV
+0299A7  Nuance
+0299B8  BM-Inkrementgeber:
+0299D5  Claridad
+0299E1  Taste:
+0299E8  ON BOARD MONITOR
+0299FA  Luminosit
+029A08  Pagina
+029A0F  BORDMONITOR TASTEN
+029A22  VIDEO MODULE
+029A2F  Regulad.
+029A38  Videomodul
+029A43  Helligkeit
+029A4E  Function
+029A57  Regulat.
+029A60  Indice DIAG:
+029A6D  CONTROL CLARIDAD MONITOR
+029A86  Navigation
+029A91  Tastenfunktion
+029AA0  return
+029AA7  Indice DIAG:
+029AB4  Estado HW:
+029ABF  Mando radio:
+029ACC  Estado SW:
+029AD7  Mando monitor:
+029AE6  SERVICE MODE
+029AF3  Bouton moniteur:
+029B04  Numero de pieza:
+029B15  Tecla:
+029B1C  Search
+029B23  No de reference:
+029B34  FUNCI
+029B3A  N TECLAS MONITOR
+029B4B  VERSION MONITEUR DE BORD
+029B64  FONCTION TOUCHE MONITEUR
+029B7D  Claridad
+029B86  return
+029B8D  Module vid
+029B9A  Luminosite
+029BA5  MONITOR DI BORDO
+029BB6  Navegaci
+029BC1  Funcion teclas
+029BD0  Navigation
+029BDB  MODULO VIDEO
+029BE8  Monitor de a bordo
+029C00  Moniteur de bord
+029C11  Funzioni
+029C1A  SERVICE MODE
+029C27  Colour
+029C33  MODE SERVICE
+029C40  Brightness
+029C4F  Fornitore:
+029C5A  Contrast
+029C63  BUS index:
+029C6E  Slider
+029C75  MONITOR BRIGHTNESS CONTROL
+029C90  Per la vostra sicurezza
+029CA9  VT solo a vettura ferma
+029CC1  Norma TV
+029CCA  Per la vostra sicurezza
+029CE3  TV solo a vettura ferma
+029CFB  BMW-part number:
+029D11  ON-BOARD MONITOR VERSION
+029D2A  MONITOR KEY FUNCTION
+029D3F  Colore
+029D4B  Video module
+029D58  Brightness
+029D63  Luminosit
+029D71  Navigation
+029D7C  Key function
+029D89  On board monitor
+029D9A  Regolat.
+029DA3  SERVICE MODE
+029DB0  Agg. hardware:
+029DBF  Agg. software:
+029DCE  Numero articulo:
+029DDF  Tasto:
+029DE6  FUNZIONE TASTI MONITOR
+029DFD  Modulo video
+029E0A  Luminosita
+029E15  Funzione tasti
+029E24  Monitor di bordo
+029E35  Versione
+029E3E  MODO SERVICE
+029E5A  6 92 22 17
+029E68  12:59 PM
+029E90            
+02B3C4   ein 
+02B3D2   stellen 
+02B3DC  DATUM
+02B3E6   mm/tt 
+02B3F2   tt.mm 
+02B3FE   stellen 
+02B408  BC-Anz.
+02B414    - Tag
+02B424  FECHA
+02B432   mm/tt 
+02B43E   mm/tt 
+02B446  HEURE
+02B44C   tt.mm 
+02B454   tt.mm 
+02B460  retorno
+02B46C   aus 
+02B472   ein 
+02B478  Farben:
+02B496    - Nacht
+02B4A0  Datum
+02B4A6   MPG 
+02B4B4   off 
+02B4BE   l/100km 
+02B4D0   set 
+02B4D6   out 
+02B4DC  Temp.
+02B4E2   miles 
+02B4EA   Ankunft 
+02B4F4   mph 
+02B4FE   mm/tt 
+02B506  Verbrauch
+02B510   A-Temp. 
+02B51A   tt.mm 
+02B522   non 
+02B528  Distanz
+02B530   aus 
+02B53A   set 
+02B540   oui 
+02B54A    - Noche
+02B554  Sprache
+02B568  Fecha
+02B56E   MPG 
+02B578  EINSTELLUNGEN
+02B586    - Day
+02B58E   MPG 
+02B598  Reloj
+02B59E   l/100km 
+02B5AC   l/100km 
+02B5BA  Temp.
+02B5C0   miles 
+02B5C8   Llegada 
+02B5D2   mph 
+02B5E2  Temp.
+02B5E8   miles 
+02B5F0   Arriv
+02B5FA   mph 
+02B604  Consumo
+02B60C   Temp. 
+02B632  Consom.
+02B63A   Temp. 
+02B646   set 
+02B64C  Distancia
+02B656   off 
+02B65C   out 
+02B666   mm/tt 
+02B676   tt.mm 
+02B67E  CONFIGURACION
+02B68C   off 
+02B692  CONFIGURATION
+02B6A4   set 
+02B6AA  ritorno
+02B6B2  Colour:
+02B6BA  Aud+OBC
+02B6C2   yes 
+02B6DE    - Night
+02B6E8   MPG 
+02B6F2  Clock
+02B6F8   l/100km 
+02B706  Temp.
+02B70C   miles 
+02B714   Arrival 
+02B71E   mph 
+02B724   Temp. 
+02B72C   off 
+02B732   off 
+02B744    - Notte
+02B74E   MPG 
+02B758   l/100km 
+02B766  Temp.
+02B76C   miles 
+02B774   mph 
+02B77A  Consumo
+02B782   Temp. 
+02B78A   off 
+02B98C  REGOLAZIONI
+02BBFE   . -- .
+02BC06  -- / 
+02BC14  -- . -- .
+02BC1E  -- : 
+02BC28  12 : 
+02BC2E  -- : --
+02BC38   unit 
+02BC45       >>>
+02BC55   unit 
+02BC5C   12 h 
+02BC63   unit 
+02BC74   anotar 
+02BC80  gler 
+02BC95       >>>
+02BCA3       >>>
+02BCAC   anotar 
+02BCB9  gler 
+02BCBF  retour
+02BCC9   12 h 
+02BCD3   12 h 
+02BCDA    - Diario
+02BCE5    - Jour
+02BCEE   24 h 
+02BCFA   nein 
+02BD01  Audio+BC
+02BD19   km/l 
+02BD20   unit 
+02BD38   24 h 
+02BD49   24 h 
+02BD55  Color:
+02BD6B   km/h 
+02BD77       >>>
+02BD80  Couleur:
+02BD8E  Audio+CB
+02BDA6  return
+02BDAD  Audio+BC
+02BDC0   km/l 
+02BDC7   12 h 
+02BDD3   km/l 
+02BDDA    - Nuit
+02BDF1  Montre
+02BDFB   unit 
+02BE0C   km/h 
+02BE18   km/h 
+02BE29  Distance
+02BE37  OROLOGIO
+02BE40  Idioma
+02BE47  Langue
+02BE53       >>>
+02BE5C   24 h 
+02BE68  Computer
+02BE71   12 h 
+02BE82    - Giorno
+02BE97   km/l 
+02BEA9  Consump.
+02BEB7   km/h 
+02BEBE  Distance
+02BECC   24 h 
+02BED8  Language
+02BEE1  Color:
+02BEF2  Aud.+Co.
+02BF0A   km/l 
+02BF19  Orologio
+02BF25   Arrivo 
+02BF33   km/h 
+02BF3A  Distanza
+02BF48  Lingua
+02BFD8  Der Monitor wird wegen
+02BFF0  hoher Temperatur
+02C002  vorbeugend abgeschaltet
+02C02C  TV                           
+02C054  Coupure ventilation auxiliaire?
+02C077  Maintenir touche horloge appuy
+02C096  Conectada caleffaccion aux.?
+02C0B6  Para desconectar pulsar tecla
+02C210  Coupure chauffage auxiliaire?
+02C231  Maintenir touche horloge appuy
+02C250  Moniteur deconnect pour cause
+02C26F  de temp
+02C277  rature excessive
+02C288  Televisi
+02C291  n                   
+02C2AA  vision                   
+02C2C4  Standl
+02C2CB  ftung                 
+02C2E2  Standheizung                 
+02C300  DSP                          
+02C31E  Standheiz/lft.               
+02C73C  Display aus                  
+02C89A  Einstellungen                
+02C8B8  Vent. aux.                   
+02C8D6  Code                         
+02C8F4  Auxiliary ventilation switch off?
+02C919  Hold clock key to switch off
+02C936  Ventilation                  
+02C954  Calef. aux.                  
+02C972  Telefon                      
+02C990  Auxiliary heating switch off?
+02C9B1  Hold clock key to switch off
+02C9CE  Chauffage                    
+02C9EC  DSP                          
+02CA0A  Navigation                   
+02CA28  The monitor has switched off
+02CA46  due to high temperature
+02CA5E  DSP                          
+02CA7C  Calef./Vent.                 
+02CBC6  Bordcomputer                 
+02CBE4  Television                   
+02CC02  Chauf./Ventil.               
+02CC20  Monitor desact.              
+02CC3F  cran 
+02CC45  teint                 
+02CC5C  Configuracion                
+02CC7A  Set                          
+02CC9A  digo                       
+02CCD4  Code                         
+02CCF6  fono                     
+02CD14  phone                    
+02CD2E  Navegaci
+02CD37  n                   
+02CD4C  Navigation                   
+02CD6A  Spegnere ventilazione?
+02CD84  Tenere "Orologio" premuto
+02CD9E  Ordenator                    
+02CDBC  Ordn. de bord                
+02CDE4  Aux. venti.                  
+02CE02  Televisore                   
+02CE20  Aux. heating                 
+02CE3E  DSP                          
+02CE66  Aux heat/vent.               
+02CE84  Monitor off                  
+02CEA2  Set                          
+02D1DC  Code                         
+02D24A  Telephone                    
+02D268  Navigation                   
+02D286  Ventil. auto.                
+02D2A4  On-board comp                
+02D2C2  Risc. auto.                  
+02D2E0  DSP                          
+02D310  Risc./ventil.                
+02D32E  Schermo spento               
+02D34C  Regolazioni                  
+02D36A  Codice                       
+02D388  Telefono                     
+02D3A6  Navigazione                  
+02D3C4  Computer                     
+02D949  Standl
+02D950  ftung ausschalten?
+02D966  Uhrtaste lang dr
+02D97C  Standheizung ausschalten?
+02D999  Uhrtaste lang dr
+02D9AF  Conectada ventilacion aux.?
+02D9CE  Para desconectar pulsar tecla
+02D9ED  Desconexion aut. del monitor
+02DA0B  por alta temperatura
+02DA21  Spegnere riscaldamento?
+02DA3C  Tenere "Orologio" premuto
+02DA56  Schermo spento per evitare
+02DA72  possibile surriscaldamento
+02DCBC  Balance
+02DCD0  Fader
+02DD0A  Balance
+02DD14  Balance
+02DD1E  Fader
+02DF70  Musiksuchlauf
+02DF88  front
+02DF8E  manuelle Senderwahl
+02DFA2  Track anspielen
+02DFB4  schneller Vor-/R
+02DFC5  cklauf
+02DFD0  Aigus
+02DFDA  links
+02DFE0  Balance
+02DFEA  Rech. aut. insensible
+02E002  Fader
+02E008  Rech. aut. sensible
+02E01C  Recherche musique
+02E02E  Selecci
+02E036  n emisora
+02E040  Selecci
+02E048  n aleatoria
+02E056  lection poste
+02E066  lec. manuelle poste
+02E07C  lection musique
+02E08E  Avance/rebobinado
+02E154  links
+02E236  links
+02E244  Balance
+02E24E  Fader
+02E25E  Manual station choice
+02E276  right
+02E28A  Bassi
+02E50E  Ricerca auto. normale
+02E740  Ricerca auto. sensibile
+02E758  Ricerca brano
+02E766  Selezione emittenti
+02E78E  links
+02EEE2  TP-Volume
+02EEF4  Serial number
+02EF02  ANTENNE
+02EF12  SERVICE
+02EF1C  12345678901
+02EF28  XXXXX
+02EF36  hinten
+02EF47  hinten
+02EF4E  hinten
+02EF56  Fading
+02EF67  Tiefen
+02EF6E  <<  >>
+02EF75  Suchlauf
+02EF83  Suchlauf empfindlich
+02EF98  Sender anspielen
+02EFA9  Zufallsgenerator
+02EFCA  Agudos
+02EFDB  Graves
+02EFE2  <<  >>
+02EFEC  rechts
+02EFF3  Graves
+02EFFA  <<  >>
+02F001  Selec. aut. insensible
+02F027  Selec. aut. sensible
+02F03C  Inicio canci
+02F04F  rateur al
+02F059  atoire
+02F060  Selecci
+02F068  n manual
+02F073  squeda aut. canci.
+02F08B  Avance/retour rapide
+02F0A3  rechts
+02F0AA  hinten
+02F0B4  rechts
+02F0CA  Treble
+02F0DB  <<  >>
+02F0E2  Search non sensitive
+02F0FC  Search sensitive
+02F10D  Music search
+02F11A  Station sample
+02F129  Random generator
+02F13A  Track sample
+02F147  Fast forward/reverse
+02F178  <<  >>
+02F184  Selezione brani casu
+02F199  Ricerca man. emittenti
+02F1B0  Ascolto inizio brani
+02F1C5  Avvolgi./riavvolgime
+02F1DD  rechts
+02F1EE   PTY  auto/off
+02F20A  Software version
+02F21B  FM 102.7
+02F22D   mwhjk ygpq
+02F239  12345678901234567890
+02F724  Zum Sch
+02F72C  rfen Z
+02F733  ndschl
+02F740  auf Stellung 0!
+02F750  entsch
+02F75C  Girar llave a "0" para activar!
+02F77E  sact. d'urgence attendez:
+02F7B6  desactivado
+02F7C2  cambiar
+02F7CA  changer
+02F7E4  To activate,
+02F7F2  turn ignition key to "0"!
+02F9C8  Deatt. d'emergenza attendere:
+02F9E6  Per attivare-chiave accens.
+02FA03  su Pos. "0"!
+02FA10  disattivare
+02FC97  Notentsch
+02FCA1  rfung Wartezeit:
+02FCB3  ndern
+02FCBE  Descon. Emergencia espere:
+02FCD9  Pour activer mettre cl
+02FCF2  sur position 0!
+02FD04  sactiver
+02FD19  Emergency deact. wait:
+02FD30  deactivate
+02FD3B  change
+02FD47  cambiare
+02FD50  CODICE
+02FD5C  -:-- min
+02FFCF  ..\..\..\..\Source\Osd.c
+02FFE8  M2-OSD Version 1.12.00
+030000  avviare
+030008  Tempo parz.
+030014  Timer
+03001A  ritorno
+030B0C  TIMER
+030B12  einschalten
+030B1E  DISTANZ
+030B26  ausschalten
+030B32  stellen
+030B3A  D-GESCHWINDIGKEIT
+030B4C  Tacho
+030B52  Ein/aus
+030B5A  ALCANCE
+030B62  TIMER
+030B68  AUTONOMIE
+030B72  activar
+030B7A  DISTANCIA
+030B96  VELOCIDAD MEDIA
+030C6E  VITESSE MOYENNE
+030C7E  LLEGADA
+030C86  ARRIV
+030C8E  LIMIT
+030C94  Distanz
+030C9C  VERBRAUCH 2
+030CA8  VERBRAUCH 1
+030CB4  stoppen
+030CBC  TIMER
+030CC2  RANGE
+030CC8  Ankunft
+030CD0  starten
+030CD8  switch on
+030CF8  Verbr 2
+030D04  Alcance
+030D0D  Calcular de nuevo?
+030D20  Verbr 1
+030D2C  AVERAGE SPEED
+030D3A  Autonom
+030D42  Nouveau calcul?
+030D52  Distancia
+030D5C  CONSUMO 2
+030D66  Timer
+030D6C  Speed
+030D72  ARRIVAL
+030D7A  CONSUMO 1
+030D84  Limit
+030D8A  Velocid
+030D92  Vitesse
+030D9A  arreter
+030DA2  Llegada
+030DAA  activar
+030DB2  Arriv
+030DD8  TIMER
+030DDE  AUTONOMIA
+030DE8  Temps interm.
+030DFC  retorno
+030E04  Timer
+030E0E  Tach.
+030E1E  LIMIT
+030E28  Range
+030E38  CONSUMPTION 2
+030E46  CONSUMPTION 1
+030E5E  Speed
+030E64  Arrival
+030E6C  start
+030E72  Timer
+030E78  Limit
+030E7E  Autonom
+031416  CONSUMO 2
+031420  CONSUMO 1
+031436  value
+03143C  XXXXX
+031446  Velocit
+031454  Arrivo
+03145B  Cons 2
+031462  Start/Stop
+03146D  Cons 1
+031474  Limite
+03147E  REICHWEITE
+031489  AUSSENTEMPERATUR
+03149A  ANKUNFTSZEIT
+0314A7  CRONO.
+0314AE  allum
+0314B5  DISTANCE
+0314BE  descativar
+0314C9  TEMPERATURA EXT.
+0314DB  teint
+0314E3  MPERATURE EXT.
+0314F2  anotar
+031501  Veloc.
+031508  Compt.
+03150F  On/off
+031516  On/off
+031525  Reichw
+03152C  Neu berechnen?
+03153B  A-Temp
+031542  Geschw
+03154D  DISTANCE
+031556  LIMITE
+031560  Start/Stop
+03156B  switch off
+031576  OUT. TEMPERATURE
+031587  LIMITE
+03158E  Zwischenzeit
+0315A2  Distance
+0315AB  CONSOMMATION 2
+0315BF  on/off
+0315CB  CONSOMMATION 1
+0315DF  demarrer
+0315E8  Cons 2
+0315EF  Start/Stop
+0315FA  Cons 2
+031601  Start/Stop
+03160C  Cons 1
+031613  Tiempo parc.
+031620  Cons 1
+031627  acceso
+03162E  DISTANZA
+031637  retour
+03163E  spento
+031645  TEMPERATURA EST.
+03165D  Limite
+031664  VELOCIT
+03166C   MEDIA
+031676  ARRIVO
+03167D  On/off
+031684  Recalculate?
+031691  Distance
+0316A4  Cons 2
+0316AB  start/stop
+0316B6  Cons 1
+0316BD  Interim time
+0316CD  return
+0316D4  LIMITE
+0316DE  Ricalcolare?
+0316EB  Distanza
+031806  NOTRUF 112!
+031812  Gespr
+031818  chsdauer:
+031822  gesamt:
+03182E  hren aktuell:
+03183C  S.O.S. 112!
+031848  DETRESSE 112!
+031856  Memoria
+031860  moire
+031866  DISCO
+03186C  Duracion llmanda:
+031890  CLAVIER
+031898  Duroe de l'appel:
+0318AA  Disco
+0318B0  Clavier
+0318B8  Coste Actual:
+0318C6  Montant Actuel:
+0318D6  TOP-8
+0318DC  TELEFON
+0318E4  Top-8
+0318EA  ANRUF VON
+0318F6  schen
+0318FC  Redialing
+031906  SMS-Nachrichten
+031916  Redialing
+031920  TOP-8
+03192E  TOP-8
+031934  Top-8
+03193A  CALL FROM
+031944  Top-8
+03194A  CALL FROM
+031954  FUNCIONES
+03195E  DIRECTORY
+031968  FONCTIONS
+031972  Funciones
+03197C  Telefon
+031984  Directory
+03198E  Fonctions
+031998  retorno
+0319A0  LEYENDO TARJETA
+0319B0  LECTURE CARTE
+0319E4  Intensidad senal:
+0319F6  VOTRE CODE SECRET
+031A08  Puissance du Signale:
+031A1E  Memoria
+031A26  Totale:
+031A2E  Redialing
+031A38  RUBRICA
+031A40  TOP-8
+031A46  TELEPHONE
+031A50  Rubrica
+031A58  Top-8
+031A5E  CALL FROM
+031A80  CARD BEING READ
+031A94  Redialing
+031A9E  TOP-8
+031AA4  Telephone
+031AAE  Top-8
+031AB4  CALL FROM
+0322EA  Allarme
+0322F2  ritorno
+0322FA  LETTURA CARTA
+032308  SMS Messagi
+032314  PIN ACCETTATO
+032326  CODICE?
+032508   > > 
+03250E   < < 
+03251C  Speicher
+03252A  TASTATUR
+032533  Tastatur
+03253C  REGISTER
+032545  Register
+032562  Total:
+03256A  Total:
+032571  AGENDA
+032578  REGISTRE
+032581  Agenda
+032588  Registre
+032591  Letzte Nummern
+0325A0  FUNKTIONEN
+0325AB  SMS vom T.M.JJ SS:MM Uhr
+0325C4  Funktionen
+0325CF  Notruf
+0325E2  SOS 112!
+0325EC  KARTE WIRD GELESEN
+0325FF  Memory
+032614  PIN AKZEPTIERT
+032623  Call Time:
+032637  PIN CODE EINGEBEN!
+03264A  Pegel:
+032656  Total:
+03265D  SMS T.M.JJ SS:MM
+03266E  PIN CODE
+03267C  Call cost Current:
+03268F  SMS T.M.JJ SS:MM
+0326A0  cancel
+0326A7  efface
+0326AE  S.O.S.
+0326B5  Detresse
+0326BE  retour
+0326C5  SMS Mensajes
+0326D2  SMS Messages
+0326DF  PIN ACEPTADO
+0326EC  CODE PIN ACCEPTE
+032702  ALLARME 112!
+032710  CODIGO?
+03271D  PIN CODE
+03272B  PIN CODE
+032739  TASTIERA
+032742  Durata chiamata:
+032765  Tastiera
+03276E  Costo Attuale:
+03277D  FUNCTION
+032786  SMS T.M.JJ SS:MM
+032797  Function
+0327A0  delete
+0327A7  return
+0327AE  SMS Messages
+0327BB  PIN ACCEPTED
+0327C8  ENTER PIN CODE
+0327D7  Signal Strength:
+0327E8  PIN CODE
+0327F6  TELEFONO
+0327FF  FUNZIONI
+032808  SMS T.M.JJ SS:MM
+032819  Funzioni
+032822  cancel
+032829  Intensita Segnale:
+03283C  PIN CODE
+03284A  Telefono
+03302C  Yemen
+033032  Virgin Isl.
+03303E  Vietnam
+033046  Venezuela
+033050  Vanuatu
+03305C  Uruguay
+033064  United States
+033072  Ukraine
+03307A  Tunisia
+033082  Trinidad Tobago
+033092  Tonga
+033098  Syria
+03309E  Switzerland
+0330AA  Swaziland
+0330B4  Surinam
+0330BC  Sudan
+0330C2  Sri Lanka
+0330CC  Spanien
+0330D4  Spain
+0330DA  Somalia
+0330E2  Solomon Islands
+0330F2  Singapore
+0330FC  Senegal
+033104  Schweiz
+03310C  Samoa
+033112  Saint Vincent
+033120  Saint Lucia
+03312C  Saint Helen
+033138  Romania
+033140  Philippines
+03314C  Nigeria
+033154  Niger
+03315A  Nicaragua
+033164  New Zealand
+033170  Netherlands
+03317C  Nepal
+033182  Nederland
+03318C  Namibia
+033194  N. Antilles
+0331A0  Morocco SECAM
+0331AE  Morocco PAL
+0331BA  Mauritius
+0331C4  Malta
+0331CA  Maldive Isl
+0331D6  Madeira
+0331DE  Macedonia
+0331E8  Macau
+0331EE  Lituava
+0331F6  Libya
+0331FC  Liberia
+033204  Lebanon
+03320C  Korea,South
+033218  Korea,North
+033224  Kenya
+03322A  Japan
+033230  Jamaica
+033238  Ivory Coast
+033244  Italien
+03324C  Ireland
+033254  India
+03325A  Iceland
+033262  Hungary
+03326A  Hong Kong
+033274  Holland
+03327C  Haiti
+033282  Guayana
+03328A  Guatemala
+033294  Grenada
+03329C  Greenland
+0332A6  Great Britain
+0332B4  Gibraltar
+0332BE  Ghana
+0332C4  Germany
+0332CC  Georgia
+0332D4  Gabon
+0332DA  Finland
+0332E2  Estonia SECAM
+0332F0  Estonia PAL
+0332FC  England
+033304  El Salvador
+033310  Egypt
+033316  Ecuador
+03331E  Dom. Rep.
+033328  Deutschland
+033334  Denmark
+03333C  Croatia
+033344  Congo
+03334A  China
+033350  Chile
+033356  Canary Isl.
+033362  Burundi
+03336A  Burma
+033370  Bolivia
+033378  Bermuda
+033380  Benin
+033386  Belgium
+03338E  Belgien
+033396  Bahrain
+03339E  Bahamas
+0333A6  Austria
+0333AE  Australia
+0333B8  Armenia
+0333C0  Argentina
+0333CA  Andorra
+0333D2  Algeria
+0333DA  Albania
+0333E2  Afghanistan
+0333EE  SECAM WEST  23
+0333FD  SECAM OST   22
+03340C  SECAM MAR   21
+03341B  SECAM FR-K1 20
+03342A  SECAM FR-L  19
+033439  SECAM EAST  18
+033448  SECAM BG    17
+033457  PAL-N       16
+033466  PAL-MAR     15
+033475  PAL-M       14
+033484  PAL-ITALIA  13
+033493  PAL-I       12
+0334A2  PAL-DK      11
+0334B1  PAL-CHI     10
+0334C0  PAL-BG       9
+0334CF  PAL-AUST     8
+0334DE  PAL-EURO     7
+0334ED  PAL-BG OIRT  6
+0334FC  PAL-DK OIRT  5
+03350B  NTSC-N       4
+03351A  NTSC-MJAP    3
+033529  NTSC-MAME    2
+033538  NTSC EURO    1
+033547  Zimbabwe
+033550  Zambia
+033557  Yugoslavia
+033562  Uzbekistan
+03356D  United Kingdom
+03357C  Ungarn
+033583  Uganda
+03358A  U.A.Emirates
+033597  Turkey
+0335A3  Thailand
+0335AC  Tanzania
+0335B5  Tajikistan
+0335C0  Taiwan
+0335C7  Tahiti
+0335CE  Sweden
+0335D5  South Africa
+0335E2  Sloven. Rep.
+0335EF  Slovakia
+0335F8  Sierra Leone
+033605  Seychelles
+033610  Saudi Arabia
+03361D  SanTome Principe
+03362E  San Marino
+033639  Saint Pierre
+033646  St.Kitts Nevis
+033655  Rwanda
+03365C  Russia
+033663  Quatar
+03366A  PuertoRico
+033675  Portugal
+03367E  Poland SECAM
+03368B  Poland PAL
+03369B  Paraguay
+0336A4  Papua N.Gui.
+0336B1  Panama
+0336B8  Pakistan
+0336C7  sterreich
+0336D1  Norway
+0336D8  Mozambique
+0336E3  Mongolia
+0336EC  Monaco SECAM
+0336F9  Monaco PAL
+033704  Micronesia
+03370F  Mexiko
+033716  Mauritania
+033726  Malaysia
+03372F  Malawi
+033736  Luxemb SECAM
+033743  Luxemb PAL
+03374E  Lichtenstein
+03375B  Lativa
+033762  La Reunion
+03376D  Kuwait
+033774  Kroatien
+03377D  Kazakhstan
+033788  Jordan
+03378F  Italia
+033796  Israel
+0337A7  Idonesia
+0337B0  Honduras
+0337B9  Holy See
+0337C2  Hawaii
+0337C9  Guinea
+0337D0  Guadeloupe
+0337DB  Greece
+0337E2  Gambia
+0337E9  Frankreich
+0337F4  France
+0337FB  Faroe Isl.
+033806  Falkland
+03380F  Ethiopia
+033818  Espana
+03381F  Djibouti
+033828  Czech Rep.
+033833  Cyprus
+03383F  Costa Rica
+03384A  Colombia
+033858  Cen. African
+033865  Cape Verde
+033870  Canada
+033877  Cameroon
+033880  Cambodia
+033889  Burkina Faso
+033896  Bulgaria
+03389F  Brunei
+0338A6  Brazil
+0338AD  Botswana
+0338B6  Bosnia Herzegow.
+0338C7  Belorussia
+0338D2  Belize
+0338D9  Barbados
+0338E2  Bangladesh
+0338ED  Azores
+0338F4  Azerbaijan
+0338FF  Angola
+033906  American Samoa
+033BA0  5 KHZ
+033BA6  Konzertsaal
+033BB2  HALLPEGEL
+033BC0  5 KHZ
+033BC6  Jazz Club
+033BD0  5 KHZ
+033BD6  Auditorio
+033BE0  Concert
+033BE8  <<<   retorno
+033BFE  DIMENS. PI
+033C0C  Ampl.
+033C20  KONZERTSAAL
+033C34  Jazz Club
+033C3E  5 KHZ
+033C44  AUDITORIO
+033C4E  SALLE CONCERT
+033C5C  ausschalten
+033C68  JAZZ CLUB
+033C72  einschalten
+033C7E  ROOM SIZE
+033C88  MEMORIA 3
+033C94  MOIRE 3
+033CA0  MEMORIA 2
+033CB4  MOIRE 2
+033CC0  MEMORIA 1
+033CD0  MOIRE 1
+033CD8  Memoria 3
+033D02  connecter
+033D0E  moire 3
+033D16  Jazz Club
+033D20  5 KHZ
+033D26  activar
+033D2E  Memoria 2
+033D38  connecter
+033D44  moire 2
+033D4C  Memoria 1
+033D58  moire 1
+033D60  <<<   ritorno
+033D72  Memoria
+033D7C  moire
+033D86  DIMEN. SALA
+033DA4  JAZZ CLUB
+033DB2  CATHEDRAL
+033DD6  Cathedral
+033DE0  switch on
+033DEA  SALA CONCERTO
+033DF8  JAZZ CLUB
+033E02  MEMORIA 3
+033E10  MEMORIA 2
+033E1E  MEMORIA 1
+033E28  Memoria 3
+033E32  Memoria 2
+033E3C  Memoria 1
+033E46  Memoria
+0346AE   -10 
+0346B4    10 
+0346BA    0  
+0346C3  Jazzclub
+0346CC  200 HZ
+0346D3  <<<   zur
+0346E5  RAUMGR
+0346FA  Club de Jazz
+034707  200 HZ
+03470E  200 HZ
+034715  <<<   retour
+034722  INTENS. ECHO
+03472F  AMPLITUD
+03474B  JAZZCLUB
+034757  KATHEDRALE
+034765  SPEICHER 3
+034770  SPEICHER 2
+03477B  SPEICHER 1
+03478A  Kathedrale
+034795  Concert Hall
+0347A2  200 HZ
+0347AC  CLUB DE JAZZ
+0347B9  Speicher 3
+0347C4  <<<   return
+0347DC  CATEDRAL
+0347E5  Speicher 2
+0347FD  DRALE
+03480B  Speicher 1
+034823  Speicher
+03482F  Catedral
+034840  drale
+034846  desactivar
+034851  Concerto
+03485A  200 HZ
+03486B  CONCERT HALL
+03488B  MEMO 3
+034892  MEMO 2
+034899  MEMO 1
+0348A3  switch off
+0348AE  Memo 3
+0348B5  Memo 2
+0348C1  Memo 1
+0348D3  CATTEDRALE
+0348E4  Cattedrale
+0348EF  spento
+0348F6  acceso
+034A78  speichern
+034A82  alles l
+034A8A  schen
+034A90  Alcance
+034A98  Autonomie
+034AA2  memorizar
+034AC0  moriser
+034AC8  borrar todo
+034AD4  effunancer tout
+034AE4  Timer 2
+034AEC  Timer 1
+034AF4  Geschw.
+034AFC  Verbrauch 2
+034B08  Verbrauch 1
+034B14  Timer
+034B1E  Datum
+034B24  Range
+034B2A  Velocidad
+034B34  Vitesse
+034B3C  Consumo 2
+034B46  Distanz
+034B4E  Consom. 2
+034B58  Consumo 1
+034B62  Limit
+034B68  Timer 2
+034B70  Consom. 1
+034B7A  FERNBEDIENUNG
+034B88  Timer 1
+034B90  Timer
+034B96  Reloj
+034B9C  Fecha
+034BA2  Llegada
+034BC8  Arriv
+034BD0  Distancia
+034BDA  Autonomia
+034BE4  memorizzare
+034BF0  MANDO A DISTANCIA
+034C02  Timer 2
+034C0A  Speed
+034C10  Timer 1
+034C18  Consumption 2
+034C38  Consumption 1
+034C46  Timer
+034C4C  Clock
+034C52  Limit
+034C58  Consumo 2
+034ED2  Consumo 1
+034EDC  Timer
+034EE2  TELECOMANDO
+03507E  Reichweite
+035089  Zeit 2
+035090  Zeit 1
+03509A  Tiempo 2
+0350A3  Tiempo 1
+0350AE  Ankunftszeit
+0350BB  memorise
+0350C4  delete all
+0350CF  Crono.
+0350D6  Montre
+0350E3  Distance
+0350F3  Limite
+0350FA  cancellare
+035105  COMM. 
+03510C   DISTANCE
+03511B  Arrival time
+035128  Distance
+035131  Velocit
+03513A  REMOTE CONTROL
+035149  Orologio
+035157  Arrivo
+03515E  Distanza
+035167  Limite
+035950  FUNZ. IMMEDIATO
+035A70  stellen
+035A7C  desact.
+035A84  DIREKTBETRIEB
+035A92  Calef. indep.
+035AA0  EINSCHALTZEITEN
+035AB0  Chauf. aux.
+035ABC  activar
+035AE2  Heure 2
+035AEA  Heure 1
+035AF2  ESTABLECER HORA
+035B0A  Timer 2
+035B12  Timer 1
+035B1A  DIRECT MODE
+035EDA  Ventil. auto.
+035EE8  Risc. auto.
+035EF8  Timer 2
+035F00  Timer 1
+035F08  PRESELEZ. TEMPO.
+035F1D  Standl
+035F24  ftung
+035F2A  Standheizung
+035F38  Zeit 2
+035F3F  Zeit 1
+035F47  teint
+035F4D  Vent. indep.
+035F5A  Ventil. aux.
+035F67  anotar
+035F75  allum
+035F7C  Tiempo 2
+035F85  Tiempo 1
+035F8E  MODO DIRECTO
+035F9B  FONCTION DIRECTE
+035FAC  PROG. CHAUF./VENT.
+035FBF  Aux. Venti
+035FCA  Aux. Heating
+035FDA  TIMER PRESET
+035FE7  spento
+035FEE  acceso
+035FF6  PANIC: %s in module %s at line %d
+036019  GDI_ERR_WINDOW_LOCKED
+03602F  GDI_ERR_WINDOW_ALREADY_INSERTED
+03604F  GDI_ERR_WINDOW_NOT_INSERTED
+03606B  GDI_ERR_NO_FONT
+03607B  GDI_ERR_INCOMPATIBLE_FONT
+036095  GDI_ERR_NOT_SUPPORTED
+0360AB  GDI_ERR_INCOMPATIBLE_BITMAP
+0360C7  GDI_ERR_KEY_ALREADY_DEFINED
+0360E3  GDI_ERR_KEY_NOT_DEFINED
+0360FB  GDI_ERR_HASH_TABLE_FULL
+036113  GDI_ERR_UNREGISTERED_RESOURCE
+036131  GDI_ERR_CONDITION_FALSE
+036149  GDI_ERR_OUT_OF_MEMORY
+03615F  GDI_ERR_MEMORY_LOCKED
+036175  GDI_ERR_ILLEGAL_ARGUMENTS
+03618F  GDI_ERR_NOT_FOUND
+0361A1  GDI_ERR_INVALID_INDEX
+0361B7  GDI_ERR_INVALID_MEMORY_AREA
+0361D3  GDI_ERR_ALREADY_INITIALIZED
+0361EF  GDI_ERR_NOT_INITIALIZED
+036208  PANIC: error code 0x%04X in module %s at line %d
+03623A  GDI_ERR_LAYER_WINDOW
+03624F  GDI_ERR_INVALID_ESCAPE_CHARACTER
+036270  GDI_ERR_ACCESS_VIOLATION
+036289  GDI_ERR_NO_VIEW_ATTACHED
+0362A2  GDI_ERR_CORRUPTED_REGION
+0362BB  GDI_ERR_CACHE_FULL
+0362CE  GDI_ERR_INVALID_FONTITEM
+0362E7  GDI_ERR_INVALID_ITEM
+0362FC  GDI_ERR_INCOMPATIBLE_PALETTE
+036319  GDI_ERR_LANGUAGE_NOT_DEFINED
+036336  GDI_ERR_FAILED
+036345  GDI_ERR_CORRUPTED_RESOURCE
+036360  GDI_ERR_COUNTER_OVERFLOW
+036379  GDI_ERR_NOT_LOCKED
+03638C  GDI_ERR_INVALID_HANDLE
+0363A3  GDI_ERR_SIMULATOR_IN_USE
+0363BC  GDI_ERR_CORRUPTED_HEAP
+0363D3  GDI_ERR_ACCELERATOR_BUSY
+0365F2  Samstag
+0365FA  Freitag
+036602  Sonntag
+03660A  Viernes
+036612  Jeudi
+03661B  rcoles
+036640  Mardi
+036646  Lunes
+03664C  Lundi
+036652  Domingo
+036664  Wednesday
+03666E  Tuesday
+036680  Venerd
+036688  Gioved
+036690  Mercoled
+03669A  Marted
+0366B2  --:--
+0366BE  Donnerstag
+0366C9  Mittwoch
+0366D2  Dienstag
+0366DC  Montag
+0366EB  Samedi
+0366F2  Vendredi
+0366FB  Jueves
+036702  Mercredi
+03670B  Martes
+036712  Dimanche
+03671C  Saturday
+036725  Friday
+03672C  Thursday
+036735  Monday
+03673C  Sunday
+036744  Sabato
+03674B  Luned
+036752  Domenica
+03675B  --.--.--
+03676A  --/--/--
+036AC8     -6
+036ACE     -5
+036AD4     -4
+036ADA     -3
+036AE0     -2
+036AE6     -1
+036AEC       
+0371F2  ..\..\..\..\Source\GdiGE.c
+037276  UUUUUUUU
+037336     +    
+03733F     -    
+03734B    HOLD  
+0373AC  S12/IC7
+0373B4  SECAM
+0373BE  %01X %02X %02X %02X
+037418  ..\..\..\..\Source\gdiresmg.c
+037436  ..\..\..\..\Source\GdiFont.c
+037453  ..\..\..\..\Source\GdiWnd.c
+03746F  ..\..\..\..\Source\Gdictx.c
+03748B  ..\..\..\..\Source\gdireg.c
+0374A7  M2-GDI Version 1.26.00
+0374EA  8|8|8|8<8<8<
+037F15  ```flxxlfc
+037F3F  <f08l6
+037F55  >~~~~>
+03803F  `````````
+038065  fffffff
+0381AB  f<<<f
+0381E5  8l``0|00`~
+038246  <nlxxv<`
+03834C  ccc66
+03893F  x08p\`
+038CC6  <0888
+038DEB  <fffn>
+038ECB  800`a
+038F1E  >8880```
+038F37  000```
+0390D7  <fff<ffff<
+0392EB  8000```
+0393B5  ```0008
+0394BD  <f``|vfff<
+0394F2  >c```c>
+0395D0  08888x?
+039662  <0888
+0396AF  ~```|f
+039E24  <~~x<
+039F89  20`````00
+03A0BF  <ffffffff<
+03A0EE  ffffffffff
+03A16D  dffbf6af
+03A1C4   @`@`@
+03A232  x<h,h,l,dLdLdLf
+03A3A0  <0888
+03A3E7  @pxxx
+03A4E9  dffbf6af
+03A784  0p080
+03A790  000`?
+03A79A  0p0p0p08080
+03A81E  080p?
+03A826  0p000
+03A832  080p?
+03AA79  20`````00
+03ACCC  ccc66
+03ACE2  ccc66
+03AD46  0`ff<
+03B16C  ffffffff`
+03B17F  ffffff`
+03B29C  ffff`
+03B40E  off`f
+03B530  ffffl
+03B53A  ff`fff
+03B916  `ffff
+03B96F  `0088
+03C9CE  `p00888
+03CD4E  fff``
+03E4CF  x`` 0
+03E5C4  @f`3 
+03E6B3  `ppppp0
+03E955  `fff`
+03E9D7  `fff`
+040FFD  ff`fc
+04117F  <fff~ffff<
+041921  ffffff
+041989  fff|f
+0419FF  `ffff
+0420DD  cfflc
+042107  0f>fffc
+0424CA  ffffc
+0425E4  `ffff
+042701  `ffff
+04281E  `ffff
+043190  ff`fc
+04329B  0f>fffc
+0432D7  0f>fffc
+0433AC  ffffc
+043501  fffffc
+043523  ffffc
+0436A8  ffff?
+043721  ffffff
+043C72  ffffffffc
+043D27  `ffff
+04409C  0f>fffc
+044234  ffffff
+0444B6  `ffff
+044699  ~f6cg
+0446B6  fffffg
+044929  ffffffffg
+04494A  fffffg
+044BF9  ffffffffg
+044C0C  cfflg
+04507D  `ffff
+0454F4  cfflg
+04592C  ffffc
+045BCC  >4sG4s>0
+045C26  fffffffc
+046835  #332!"
+046843  #332%"
+04690D  3"""#2
+046922  #2""3
+04696B  23"""#2
+046979  #2"""32"""#
+04698B  2"""#
+046AB9  #"2""
+046ACD  #23!"
+046AE1  2#2 "
+046B11  332""#3"#2"332""#
+046B25  2""#33"#2"32""#33
+046B3D  ""3""
+046B4D  ""3""
+046B68  2"#2 "
+046BA1  #3""#
+046BA9  2"""#
+046BB1  2"""#
+046BB9  2""32
+046BC1  #3""#332""
+046BD6  ""#332""32
+046BE3  #3332
+046BED  2"""#
+046BF5  2"""#
+046BFF  #3332
+046C55  2"""#
+046DD7  ACQ_V02.08.00
+046DE5  TDC_V1.05.00
+046E36  (B--(A
+04ACBC  -1(C-G
+04BAFA  -A(A-
+04DE45  :HF-.
+04DEB3  :@E=&
+04E37D  F\$ F\
+04E7E1  E\$ E\
+04EE0B  E\$ E\
+04EEDF  E\$ E\
+04F0AD  E\$ E\
+04F19B  E\$ E\
+04F49D  E\$ E\
+04F7BE  (A-%(A-G
+04F8A4  (A-"(A-B
+05013F   n)(B
+05F9BB  [\% [\%
+05F9F5  K\$ K\$
+06001C  (D-,(A
+0618AD  E\F e\6
+061F1B   l8(C
+06D82D  E\$ E\$
+06D87B  E\$ E\$
+06D8D7  x F0W&
+06D8ED  8-_(C-(
+06D917  K\' {\'
+06D97D  E\% T\%
+06D9E7  E\% T\%
+06DA1D  G\& g\&
+06DA61  G\& g\&
+06DA7D  E\$ E\$
+06DCEA  09(A-
+06DE76  (B-"(B-1(D-
+06E471  E\$ E\$
+06E4DD  G\% W\%
+06E53D  E\$ E\$
+06E6DB  8HQ-0HS=
+06E9D5  EhAHA=
+06EA08  *9|DhAHA==
+06EA66  89HC=
+06EA72  *9|ThAHA=
+06EAAA  *9|DhAHA='
+06EB4E  .@@E-,
+06EE00  89HQ-
+06EE6A  89HC-
+06EF06  09HB=
+06EF61  :HC=+
+06F271  :HS-9
+06F518  -*(D-
+06F582  49HB-
+07003B   d@(B
+070061   .O(B
+07006B   bO(B
+070083  :(F-@
+07008D   ,2(A
+070093   l*(C
+070099   x8(A
+0700BB   F?(F
+0700DB   *>(A
+0700E9   jH(B
+075B13   &_(E
+07630F  e(D-=
+07670B   fj(A
+076711   |j(D
+076717   :j(A
+0788FD  E\& e
+07896F  E\& e
+079A98  (A-%(A
+07BF40  -<(A-
+07C2D1  D-O(B
+07C2D7  Y-d(B
+07C2DD  n-y(B
+07FE9B   |D)Q=
+07FFA5  i|x|y\
+083F71  e\& e\
+0843F7  e\& e\&
+0848BC  hPPFPW
+084AFC  hPPFPW
+0866EE  (9|thA
+087F61  :@E=/
+08FEEB  Y F0W
+09236B   6<(A
+0923A5   .;(A
+0923AB   F;(E
+0923B9   ~<(B
+094913  $@E- 
+094CCD  S H0Y=
+094F27  P(E-}
+095509  V\& eF
+095539  T\% T\
+095EF2  F[H@-
+0961E5   Ff(B
+096296  <@@Z-*
+096D19  H\% X\
+096D3D  M\$ M\
+096D57  M\% ]\
+096D7B  M\& m\
+096DB9  M\$ M\
+096DD3  M\% ]\
+096E41  _ H0Y
+096E55  _ H0Y
+096F31  M\% ]\
+096F53  ]\& m\
+096F7F  M\$ M\
+096F9B  M\% ]\
+096FBF  M\$ M\
+097017   |q(B
+09701F  r(B-,(B-q
+09721F  M\$ M\
+09725B  M\$ M\
+0973A5  M\$ M\
+0973E1  M\$ M\
+09781E  09HB=
+097EE8  09(B=8
+098022  09(A-
+0980B6  49(B-
+0980DC  09(A-
+09812C  09(A-
+09820E  09(A-
+0988FA   F0W|
+09897F  [ F0W
+098E3B  _(@8Q
+098EF3  _(@8Q
+09913D  E`FH@
+099173  DTs@H=
+099193  FVs@H=
+09919F  FXs@I=
+09939F  Gx7HA=
+0998BB  M\$ M\$
+0998C9  6HC=L
+09990B  M\$ M\$
+099AD5  M\$ M\$
+099AE3  6HE=L
+099B41  M\$ M\$
+099C73  M\$ M\$
+099C81  6HG=2
+099DA9  M\$ M\$
+09A4A2  D9HB-
+09A730  :9HA=
+09A74C  :9HA=
+09AD11  M(C-V(B
+09B0B1  H(E-,
+09B41C  (C-.(B
+09CA76  09(A-
+09D17B  D(C-A(B
+09D6E9  u(@8R
+09D6F9  HpI-M
+09D832   N0_|
+09E26B  V(A8P
+09E3E9  D(F-,
+09E765  W H0Y
+09E7CB  W H0Y
+09E96F  M\$ M\
+09E98B  M\$ M\
+09E997  D(;HA=IH
+09E9D9  M\$ M\
+09E9F5  M\$ M\
+09EA01  D(;HA=
+09EAEC   F0W=
+09EBDC   F0W=
+09F6CB  WHP-U@
+09F7AC  pvHp-
+09F808  pvHp-
+09FCB2  phH`-[
+09FDAA  phH`-0
+0A0337  Y(D8P
+0A0355  n\;\:|
+0A0363  n\Y\X|
+0A0396   N0_=
+0A043F  Y M0W
+0A1430  pXHP-
+0A17E5  ?8P=K
+0A1EB7  ?8P=]
+0A1FF9  HpI-W
+0A3245  ]A*= 
+0A3605  FpG-U
+0A5B7D  ?`]@[=
+0A5BA7  Z`]@[=
+0A6C13  `)AI@-
+0A7B8C  pvHp-
+0A8F24  H@=JH
+0A9059  E\$ E\
+0A907F  dI@=I
+0A93BF  E\$ E\
+0A9785  DI@-O
+0A979D  E\$ E\
+0A9A8F  $I`=#
+0A9A99  E\$ E\
+0A9AAB  _ F0W=
+0A9E18   H0Y-
+0AA126   H0Y-
+0AAE1B  E\$ E\$
+0AAE64  pX@Y=
+0AB5D1  ?8P-n
+0AB609  ?8P-R
+0ABB0F  S H0Y
+0AC085  W H0Y
+0AC4CB  E\$ E\$
+0AD928  pV@W=
+0ADB8F  tLHLX
+0ADE59  ?@F=)
+0AE63B  NpO-R
+0AE7A0  \fpFp
+0AE7E6  \fpFp
+0AEB2B  W(qHP-
+0AEB3B  V(aHP=
+0AEC1F  @HA=B
+0AEC59  d\e\d|
+0AEC83  h\e\d|
+0AED2B  @HA=B
+0AED65  d\e\d|
+0AED8F  h\e\d|
+0AEDD7  d\e\d|
+0AEED4  `X@X=
+0AF19D  DhAHA=
+0AFAB3  HhAHA=
+0B025D  m|L|M\
+0B02D1  m|L|M\
+0B187C  )!I =
+0B1A40  hAHA=
+0B1B44  hAHA=
+0B1F10  hAHA=
+0B1F66  hAHA=%I`-
+0B2028  hAHA=
+0B2294  n8I =
+0B2320  hAHA=
+0B237D  FI`-Q
+0B23F6  hAHA=
+0B242D  0<%I`-K
+0B322F  l\M\L|
+0B3371  l\M\L|
+0B422D  k|:|;\
+0B4249  k|j|k\
+0B42A9  [(A8P
+0B4F06  =fI -d
+0B5366  I#=8f
+0B575A   F0W-H
+0B5922   F0W-I
+0B664B  S K0\
+0B682B  E\$ E
+0B684F  E\$ E
+0B6885  E\$ E
+0B69A7  E\$ E
+0B69C9  E\$ E
+0B69FF  E\$ E
+0B6EBB  E\$ E\$
+0B6FDF  BpC=)
+0B70D5  BpC=)
+0B7747  xphpzv
+0B78BF  xphpzv
+0B7A39  xphpzv
+0B7C32  pdpuv
+0B7CB7  xphpzv
+0B7D99  xphpy
+0B7DDF  uphpyv
+0B7E1F  uphpyv
+0B7E8E  pdpuv
+0B7F61  xphpyv
+0B81A9  0@T=s(Q
+0B81EB  uphpy
+0B8265  uphpyv
+0B82D5  uphpy
+0B834D  uphpyv
+0B838D  uphpyv
+0B8404  pdpuv
+0B84B5  uphpy
+0B8537  xphpyv
+0B85DD  W(A8P
+0B8633  rphpy
+0B869D  uphpyv
+0B8723  xphpzv
+0B87BB  zpkpyv
+0B8832  pdpuv
+0B89EA  @1@d=
+0B8A06  B1@T=
+0B8A16  F1@T=
+0B8AB9  rphpy
+0B8B31  uphpyv
+0B8B8F  rphpy
+0B8C05  uphpyv
+0B8C75  uphpy
+0B8CFD  xphpzv
+0B8DA3  W(A8P
+0B8DF1  rphpy
+0B8E59  uphpyv
+0B8EE5  xphpzv
+0B920D  zpkpyv
+0B927E  pdpuv
+0B92C8  pdpuv
+0B93A3  rphpy
+0B941B  uphpyv
+0B9479  rphpy
+0B94EF  uphpyv
+0B955F  uphpy
+0B95E3  xphpzv
+0B9687  W(A8P
+0B96D5  rphpy
+0B973D  uphpyv
+0B97C5  xphpzv
+0B9959  W ]@T
+0B99CA  phptv
+0B9AC7  JpK-t
+0BA2F2  pdpuv
+0BA377  xphpzv
+0BAFFB  E\$ E\
+0BB33F  uphpyv
+0BB3AB  uphpyv
+0BB417  xphpyv
+0BB6E6  81@T=
+0BB6F6  <1@T=
+0BB706  :1@T=
+0BB716  >1@T=
+0BB7B7  uphpy
+0BB82F  uphpyv
+0BB872  hC(A-;(B
+0BBB8B  uphpyv
+0BBBFC  pdpuv
+0BBC75  uphpy
+0BBCB1  xphpyv
+0BBD9F  E\$ E\
+0BBDE5  E\% T
+0BBFE7  G-K(B
+0BBFED  O-S(B
+0BBFF3  U-Y(A-[
+0BC985  N(A-t(B
+0BCA41  uphpyv
+0BCABF  zpkpyv
+0BCB28  pdpuv
+0BCBA3  zpkpyv
+0BCBEC  phpyv
+0BCC76  pdpuv
+0BCD0D  *@$-6
+0BCD4D  uphpyv
+0BE3DB  @HP-"
+0BE8DF  NpO-)
+0BFC01  @H@-J
+0C02DA  *9|dhAHA=
+0C0762  :9HA=]
+0C1812  *PI@-
+0C3552  HC=9I
+0C4118  :9HA-
+0C775A  (D-*(D-(
+0C7A5C  (D-((D-&
+0C8702  (D-"(D-,
+0C89C8  (d-M(b-2
+0C8AF0  HW-+HP-)
+0C8BAF  9-vHa-
+0C8CA5  8-vHa-
+0C9272  -BHP= 
+0C985A  (A-M(A
+0CC5D2  HQ-uHS-s
+0CEBE9  T\$ E\4
+0CEC1B  T\$ E\4
+0CECE5  T\$ E\4
+0CED17  T\$ E\4
+0CFC4B  NpO--
+0CFDE3  NpO-=G
+0D0846  \6pFhChP
+0D0891  e|D|E\
+0D098F  L-_(B
+0D0CDF  VhPpE
+0D232B  --,(B
+0D25E7  VhPpE
+0D2703  F-V(B
+0D270B   |((B
+0D2715   J)(B
+0D271F   ,,(B
+0D2DB3  VhPpE
+0D3011  L EH@
+0D3093  L EH@
+0D4C50  ^N(THW
+0D4F3A  (A-X(A
+0D507A  (A-X(A
+0D52A3  S(A-~(C-h(B->(B-P(D
+0D55AD   .W(A
+0D55C1  V(C-i(B-?(B-Q(D
+0D58C9   6Z(A
+0D58D7  Z(A-w(C-a(B-7(B-I
+0D5BBD  \(D-m(B
+0D5BC6  <]-E(B-U(B
+0D5DEB  ^(D-n(B
+0D5DF4  l_-F(B-V(B
+0D5E03   @_(B
+0D6018  -{(D-g(B
+0D6022  va-?(B-O(B
+0D6031   Ja(A
+0D65E7  NpO-%
+0D6CCD  J(DHG
+0D713B  J(F-H(B
+0D7585  BpC-!
+0D773D  H F|4
+0D789D  .-A(B
+0D80DD  NHA=?
+0D8F2B  5-9(A-<
+0D9C17  5-9(A-<
+0DADA8  (A-"(A-,
+0DB06F  X-\(A-^
+0DB38C  (A-!(A-/
+0DBA25  P\.\-
+0DC770  43HP=
+0DC7F7  P\.\-
+0DCC39  FpG-Q
+0DCDF4  23HP=?
+0DD309  E H@I
+0DE2EA  HG=NB
+0DE8D3  @H@-e
+0DF152  (q-?(q-h
+0DF185  e|4|5\
+0DF1F7  e|2|3\
+0DF2AF  e|4|5\
+0DF712  (A->(A-e
+0DF908  (A-O(A
+0E05B1  %-.(B
+0E0830  HT-AHP-?
+0E2714  hAHA=K
+0E2BCC  hAHA=K
+0E40C0  (A-W(B
+0E43F9  E\$ E\
+0E4449  E\& e\
+0E4467  E\& e\
+0E448B  E\$ E\
+0E4A99  E\$ E\
+0E5586  (B-C(B
+0E5882  (9hAHA
+0E69EC  09(A-
+0E711C  (9|thAHA=
+0E92C3  k\e\d|
+0E9345  [ V@Z
+0E9357  k\e\d|
+0E93AF  d\e\d|
+0E93CB  l\e\d|
+0E9413  j\e\d|
+0E9455  k\e\d|
+0E9493  j\e\d|
+0E94BB  j\e\d|
+0E94FB  d\e\d|
+0E9527  m\e\d|
+0E955D  m\e\d|
+0E9583  m\e\d|
+0E95D7  d\e\d|
+0E9615  S L0]
+0E961F  ] B0S
+0E962D  ] B0S
+0E96A7  j\e\d|
+0E96DF  Y F0W
+0E983B  d\e\d|
+0E9897  d\e\d|
+0E98D3  d\e\d|
+0E9931  [ F0W-
+0E9941  [ F0W=
+0E995F  [ F0W-
+0E996F  [ F0W=
+0E99BF  m\e\d|
+0E99F7  i\e\d|
+0E9A6F  m\e\d|
+0E9A97  S F0W
+0E9BA5  d\e\d|
+0E9D3F  i|d|e\
+0E9D55  YhPpE-
+0E9E35  HpI-4
+0E9E45  Y F0W
+0E9E6B  d\l\k|
+0E9F37  o|d|e\
+0E9F4F  _hPpE-
+0E9F93  d\e\d|
+0E9FFB  d\e\d|
+0EA053  d\e\d|
+0EA177  HpI-1
+0EA285  d\e\d|
+0EA2DF  d\e\d|
+0EA357  d\e\d|
+0EA39F  d\e\d|
+0EA3DD  d\e\d|
+0EA41B  d\e\d|
+0EA43F  d\e\d|
+0EA471  d\e\d|
+0EA4A1  d\e\d|
+0EA4BF  d\e\d|
+0EA511  e|9|:\
+0EA773  LpM-.
+0EA84F  e|4|5\
+0EA959  e|4|5\
+0EAAF7  s h0y
+0EAC27  s h0y
+0EAD03  LpM-0
+0EADFD  e|4|5\
+0EB463  [(@8P
+0EB563  [(@8P
+0ED281  h\5\4|
+0ED579  J\tpF
+0ED5B3  J\tpF
+0ED6A9  UpHpY
+0ED8D3  E\$ E
+0EDEB7  E\& e
+0EE277  %XShS\
+0EE9EB  $QII = 
+0EEEB1  E@F-}
+0EEF49  E@F=!
+0EEF6B  E@F- 
+0EF215  E|ThAHA=w
+0EF21F  E|DhAHA=7
+0EF607  E|ThAHA
+0EF613  E|$hAHA=M
+0EF739  D|4hAHA=
+0EF775  F|ThAHA= 
+0EF7F9  F|DhAHA=
+0EF828  hAHA-
+0EF845  F|4hAHA=
+0EF854  hAHA-
+0EF8B6  hAHA=
+0EF8D1  HhAHA
+0EF8F6  hAHA=
+0EF901  EhAHA=
+0EF91D  AhAHA=h
+0EFA08  hAHA=
+0EFACD  E|thAHA=b
+0EFB38  hAHA=*
+0EFB52  hAHA=
+0F07AD  V\% V\
+0F07D5  V\% V\
+0F07FD  V\% V\
+0F0871  DhCHA
+0F089C  hChA(A\4
+0F0A71  DhCHB=
+0F0DAB  F\% V\
+0F0E89  E\$ E\
+0F0EB3  E\$ E\
+0F0ED7  E\$ E\
+0F0F6D  E\$ E\
+0F0F91  E\$ E\
+0F10D9  E\5 T\5
+0F1123  E\5 T\5
+0F1145  E\5 T\5
+0F11B0   F0W=
+0F11E1  FhAHA=a
+0F1330  hAHA=#
+0F15F1  E\$ E\
+0F1651  E\$ E\
+0F167F  E\$ E\
+0F16A7  E\$ E\
+0F16C7  E\6 e\6
+0F16D3  E\$ E\
+0F170F  E\$ E\
+0F1737  E\$ E\
+0F176B  V\% V\
+0F17B9  E\$ E\
+0F17D9  E\6 e\6
+0F17E5  E\$ E\
+0F196F  E\$ E\
+0F1ACC  hAHA=v
+0F1B21  E\$ E\
+0F1BC4  hAHA=7
+0F1BCF  E\$ E\
+0F1D0B  E\$ E\
+0F1E1C  hAHA=r
+0F1E2E  hAHA==
+0F1F0A  hAHA=
+0F1F8B  ThQpXhQ
+0F1FAE  hQpXhQ\
+0F1FCF  T|uhQpXhQ\u~
+0F1FF6  hQpXhQ\
+0F201A  hQpXhQ\
+0F203E  hQpXhQ\
+0F2062  hQpXhQ\
+0F2086  hQpXhQ\
+0F20AA  hQpXhQ\
+0F20CE  hQpXhQ\
+0F20F2  hQpXhQ\
+0F211D  ThQpXhQ
+0F214C  hQpXhQ\
+0F2179  T|UhQpXhQ\U^
+0F2197  D|ThAHA=e
+0F2301  E\$ E\
+0F232B  E\$ E\
+0F2355  E\$ E\
+0F2383  $(B-#(A-6
+0F23AD  E\$ E\
+0F23D7  E\$ E\
+0F2401  E\$ E\
+0F242F  D(B-#(A-6
+0F2459  E\$ E\
+0F2483  E\$ E\
+0F24AD  E\$ E\
+0F24DB  d(B-#(A-6
+0F2505  E\$ E\
+0F252F  E\$ E\
+0F2559  E\$ E\
+0F27C1  E\$ E\
+0F285B  E\$ E\
+0F2877  E\$ E\
+0F29C9  d\U\T|
+0F2A07  G\% W\
+0F2A8F  E\% T\
+0F2AB1  E\% T\
+0F2AD3  E\% T\
+0F2B4F  BhCHA
+0F2B68  hC(AhA\4
+0F2C95  DhCHB=
+0F2E1F  d\U\T|
+0F2E4D  d\U\T|
+0F2E73  d\U\T|
+0F2E9F  d\U\T|
+0F2EC7  d\U\T|
+0F2EF3  h\U\T|
+0F2F27  h\Y\X|
+0F2F5D  h\Y\X|
+0F3105  E\% T\
+0F31D3  E\% T\
+0F33C3  JhAHA=&
+0F3419  J|thAHA=
+0F3460  hAHA=
+0F34A4  hAHA=
+0F34FE  hQpYhQ\
+0F3554  hQpYhQ\
+0F3594  hAHA=
+0F35CB  D|ThAHA=n
+0F36C4  hQpXhQ\
+0F36E8  hQpXhQ\
+0F370C  hQpXhQ\
+0F3737  ThQpXhQ
+0F3766  hQpXhQ\
+0F379D  E\4 E\4
+0F3E7F  E\5 T\5
+0F3ECE  hAHA=u
+0F3EDA  hAHA-
+0F40EE  hAHA-
+0F41AA  hAHA=
+0F41B6  hAHA=%
+0F4220  hAHA=
+0F4255  E\5 T\5
+0F42A4  hAHA=
+0F4301  E\5 T\5
+0F4843  7hAHA-
+0F4851  7hAHA=
+0F4888  hAHA=H
+0F4AAF  E\5 T\5
+0F4ADC   h0y j0{
+0F4B23  E\5 T\5
+0F4B83  E\5 T\5
+0F4BDB  E\5 T\5
+0F59E8  hAHA-
+0F5ECA  pvHp=
+0F5F1B  tpvHp=
+0F60ED  W VHQ
+0F60FF  E\5 T\5
+0F6148  hAHA=N|
+0F6151  EhAHA-I
+0F62D7  7@E=S
+0F62F1  7@E=F
+0F62FE  hAHA=
+0F6307  EhAHA-
+0F6338  hAHA=
+0F642D  E\5 T\5
+0F66E3  E\5 T\5
+0F711C  =fI`=bI@=^
+0F7379  (i$I =d
+0F7EC7  E\$ E\
+0F7F0B  E\$ E\
+0F7F29  E\$ E\
+0F7F65  E\$ E\
+0F7FB9  E\$ E\
+0F7FD7  E\$ E\
+0F8013  E\$ E\
+0F8269  E\& e
+0F837B  E\& e
+0F83ED  7pE=_
+0F83FD  8pE=W
+0F85EB  E\% T\
+0F89BD  E\$ E
+0F8A43  E\$ E
+0F8D09  E\5 T\5
+0F8DE1  E\5 T\5
+0F8DFD  V\6 e\6
+0F8E91  E\% T\
+0F9129  E\% T\
+0F939A  %8pE(A-
+0F9BC1  E\5 T\5
+0F9BDD  E\5 T\5
+0F9DFB  (I =9
+0FA14D  V\% V
+0FB045  E\$ E\$
+0FB2FF  G\& g\
+0FB363  ]\% ]\
+0FB4B1  M\% ]\
+0FB4D3  V\% V\
+0FB82B  E\& e\
+0FB88F  E\& e\
+0FB8F9  G\& g\
+0FB9CD  E\& e\
+0FBA31  E\& e\
+0FBA9B  G\& g\
+0FBD6D  F\$ F\4
+0FC041  K\$ K\4 K
+0FC113  E\& e\
+0FC177  E\& e\
+0FC1E1  G\& g\
+0FC29D  E\& e\
+0FC301  E\& e\
+0FC36B  G\& g\
+0FC585  F\$ F\4\
+0FC647  G\& g\
+0FC757  E\$ E
+0FC763  E\$ E\4\
+0FCAA1  M\D M
+0FDB9F  G\& g\
+0FE057  G\% W\5\
+0FE0FF  G\% W\5\
+0FE30D  F\$ F\4\
+0FE4FF  F\$ F\4\
+0FE663  G\% W\5\
+0FE709  G\% W\5\
+0FE821  G\% W\5\
+0FE941  G\% W\5\
+0FEAC3  G\% W\5\
+0FEB69  G\% W\5\
+0FED03  G\% W\5\
+0FF47D  E\& e
+0FF4ED  G\% W\5
+0FF503  E\& e
+0FF581  F\$ F\4

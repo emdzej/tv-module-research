@@ -1,0 +1,50 @@
+undecoded non-blank runs of 32+ bytes: start end bytes class
+00024 001FF    476  unclassified data  walk from start: 1 insns, 801024 outside code area
+10000 1018C    397  unclassified data  walk from start: 2 insns, 010004 outside code area
+12DAE 12DF3     70  unclassified data  walk from start: 0 insns, 012DAE outside code area
+14000 14807   2056  unclassified data  walk from start: 3 insns, 014008 92 B1: cmpi Fn
+15000 1572B   1836  unclassified data  walk from start: 1 insns, 015004 outside code area
+15738 15F5D   2086  unclassified data  walk from start: 8 insns, 01574A 94 82: invalid; 015672 F8 01: invalid
+15F7E 15FB3     54  unclassified data  walk from start: 2 insns, 015F84 3B 06: invalid
+15FC0 16621   1634  unclassified data  walk from start: 3 insns, 015FCC outside code area
+16640 16837    504  unclassified data  walk from start: 0 insns, 016640 5B 9D: div nn
+16848 169FA    435  far-pointer table  walk from start: 4 insns, 016854 outside code area
+16A3E 16FFF   1474  unclassified data  walk from start: 1 insns, 016A42 outside code area
+1711E 17FFF   3810  far-pointer table  walk from start: 1 insns, 017122 outside code area
+20000 2018C    397  unclassified data  walk from start: 2 insns, 020004 outside code area
+22DAE 22DF3     70  unclassified data  walk from start: 0 insns, 022DAE outside code area
+24000 24807   2056  unclassified data  walk from start: 3 insns, 024008 92 B1: cmpi Fn
+25000 2572B   1836  unclassified data  walk from start: 1 insns, 025004 outside code area
+25738 25F5D   2086  unclassified data  walk from start: 8 insns, 02574A 94 82: invalid; 025672 F8 01: invalid
+25F7E 25FB3     54  unclassified data  walk from start: 2 insns, 025F84 3B 06: invalid
+25FC0 26621   1634  unclassified data  walk from start: 3 insns, 025FCC outside code area
+26640 26837    504  unclassified data  walk from start: 0 insns, 026640 5B 9D: div nn
+26848 269FA    435  far-pointer table  walk from start: 4 insns, 026854 outside code area
+26A3E 26FFF   1474  unclassified data  walk from start: 1 insns, 026A42 outside code area
+2711E 2FF31  36372  unclassified data  walk from start: 1 insns, 027122 outside code area
+2FF46 403A1  66652  unclassified data
+403B4 40989   1494  unclassified data  walk from start: 5 insns, 0403C4 D1 53: invalid
+4099E 41596   3065  unclassified data  walk from start: 11 insns, 0409BE A2 55: cmpi Fn
+415A6 4162C    135  unclassified data  walk from start: 2 insns, 0415AA outside code area
+41678 41730    185  unclassified data  walk from start: 1 insns, 04167A F8 7F: invalid
+4173B 4186B    305  unclassified data  walk from start: 5 insns, 041747 outside code area
+41876 418C0     75  bitmap or pattern  walk from start: 5 insns, 041884 outside code area
+418C9 41992    202  unclassified data  walk from start: 6 insns, 0418D7 outside code area
+4199E 41A2F    146  unclassified data  walk from start: 11 insns, 0419BE outside code area
+41A39 41AFA    194  unclassified data  walk from start: 5 insns, 041A43 F8 FF: invalid
+41B05 424E6   2530  unclassified data  walk from start: 1 insns, 041B07 outside code area
+424F1 42689    409  unclassified data  walk from start: 0 insns, 0424F1 outside code area
+426A4 42878    469  unclassified data  walk from start: 9 insns, 0426BC outside code area
+42884 428BF     60  unclassified data  walk from start: 14 insns, 0428A2 outside code area
+428CB 42AAE    484  unclassified data  walk from start: 0 insns, 0428CB F8 FC: invalid
+42AC9 42CAC    484  unclassified data  walk from start: 2 insns, 042ACD outside code area
+42CB7 45E5C  12710  unclassified data  walk from start: 4 insns, 042CC3 outside code area
+45EC9 47459   5521  unclassified data  walk from start: 1 insns, 045ECB outside code area
+50000 5016F    368  display-list / mixed text  walk from start: 3000 insns, 054850 overlaps insn at 054852; 050420 limit
+50186 54851  18124  unclassified data  walk from start: 3000 insns, 052348 limit
+63AD2 68187  18102  unclassified data  walk from start: 3000 insns, 0654F8 limit
+76ACC 76C11    326  unclassified data  walk from start: 725 insns, 077304 overlaps insn at 077306
+76C30 77305   1750  unclassified data  walk from start: 614 insns, 077304 overlaps insn at 077306
+80000 81B8F   7056  unclassified data  walk from start: 2454 insns, 081B8E overlaps insn at 081B90
+88EA6 8A0E9   4676  unclassified data  walk from start: 1523 insns, 08A0E8 overlaps insn at 08A0EA
+total 207272 bytes in 48 runs

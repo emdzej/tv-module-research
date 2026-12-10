@@ -1,0 +1,147 @@
+# TV module 86945298 HW02 SW12: disassembly and analysis
+
+Working document for the second module's firmware (`../flash.bin`, see `../README.md` for how it was read). Facts come from the listing; interpretations are marked **(guess)**. For the bench module (86911221 SW11) see `../../analysis/DISASSEMBLY.md`: this firmware is a different design, so very little of that document carries over.
+
+## 1. Inputs and tools
+
+- `../flash.bin`, 1 048 576 bytes, sha256 `7f5cf76a0f50a29fd6656106a74165fcd02928f9747eb56a063a439dff1e0384`. 0x00E000-0x00FFFF is FF in the file and was **not read** (RAM in running mode).
+- Disassembler: c166dis (pure Python), the same as for SW11. The CPU runs the C166 instruction set, so it decodes this image unchanged. Known limitation: under `EXTR` the listing prints the normal SFR name for what is really an ESFR (an access shown as `P5` after `EXTR` is the ESFR at 0xF1A2, not port 5).
+- Scripts: `../../tools/sw12/cov.py` (image map and seeds) and `../../tools/sw12/analyze.py` (a copy of `tools/analyze.py` adapted to the 1 MB image). Run: `python3 -I tools/sw12/analyze.py 86945298/analysis` (about 15 minutes).
+
+## 2. Output files
+
+| File | Contents |
+|---|---|
+| `full.asm` | Complete listing: 247 252 instructions, 2 039 functions, 723 206 bytes decoded (about 706 KB of code). Diagnostic job entry points are marked `; diag_job_XX`. |
+| `functions.txt` | One line per function: address, instruction count, bytes, callers, origin (call/seed 1 384, gapscan 637, follow 18), name. |
+| `handlers.md` | Generated profile of every named function. |
+| `regions.txt` | 256-byte block classification. Totals: code 723 712, data 194 048, text 15 616, blank 115 200 bytes. |
+| `gaps.txt` | Undecoded non-blank runs of 32+ bytes (48 runs, 207 272 bytes). |
+| `heuristic_review.txt` | Evidence for each function start found by a heuristic pass. |
+| `strings.txt`, `sfr_usage.txt`, `tables.txt`, `data_area_code_candidates.txt` | As for SW11. |
+
+Seeds: the reset vector (0x006000), the JMPS stubs in the vector table at 0, the diagnostic job labels (section 6) and every `CALLS` target in segments 0-F that starts after a return or with a push. The growth passes then add the indirect-jump tables (470) and the gap scan.
+
+## 3. Memory map
+
+```
+0x000000-0x0001FF  vector table: slot 0 = JMPS 00:6000 (reset), slot n = JMPS 80:(1000 + 4n) (section 3.1)
+0x000300-0x0010FF  boot code (called from reset: 0x000F16, 0x001126, 0x001156)
+0x006000-0x0061FF  reset / start-up (section 4)
+0x00E000-0x00FFFF  on-chip XRAM, internal RAM and SFRs while running; not readable as flash over diagnosis
+0x010000-0x017FFF  identical to 0x020000-0x027FFF (code at 0x11200-0x12FFF, data, RTOS tables)
+0x020000-0x027FFF  the same block; 0x024300-0x024540 = RTOS task table (section 5)
+0x028000-0x03FFFF  text and tables: five-language menus, TV standard and country lists, video-chip init tables
+                   (0x036F22 decoder FP registers, 0x036F52 chip 0x8A registers)
+0x040000-0x0FFFFF  application code (segments 4-F, almost fully used), with data runs at 0x40000-0x47459,
+                   0x50186-0x54851, 0x63AD2-0x68187
+0xC00000-0xC1FFFF  external RAM (stack and variables; most settings in 0xC139xx)
+```
+
+- File offset = CPU address for segments 0x0-0xF: 937 of 998 far-call targets land on function starts with that mapping, against at most 57 for any other segment offset.
+- Over diagnosis (job 06 mode 2), 0x80xxxx shows the flash shifted by 0x20000 (0x80 = segment 2 ... 0x8D = segment F). The vector table's `JMPS 80:1xxx` stubs and the start-up's `CMP CSP, #0x80` suggest the CPU also sees code there in some mode. **Not resolved** (open item 2).
+
+### 3.1 Vectors
+
+Slot 0 is `JMPS 00:6000`. Every other slot n jumps to `80:(1000 + 4n)` (`80:1004`, `80:1008`, ... `80:1100` at slot 0x40, file 0x100). By the 0x80 view the targets are file 0x21000-0x211FF, the same code as 0x11000-0x111FF (a second layer of stubs). At 0x11000 the stubs continue (`JMPS 02:7000` at 0x11000, `CALLS 02:2CAC` at 0x11014 and 0x11018, unused slots FF), so an interrupt passes two jumps before reaching its handler. Which handler serves which vector is not yet tabulated.
+
+## 4. Start-up (0x006000)
+
+Disables the watchdog, clears P3.0/P3.1, then programs the bus and the XBUS before anything else:
+
+| Register | Value | Note |
+|---|---|---|
+| ESFR 0xF024 (XPERCON) | 0x0003 | XBUS peripherals enabled (**guess**: CAN1/CAN2 bits on a C167CS) |
+| ESFR XADRS1 / XADRS2 | 0x0E03 / 0x0E83 | XBUS address windows |
+| ESFR XBCON1 / XBCON2 | 0x05BF / 0x05BF | XBUS bus modes |
+| BUSCON0 | 0x15B7 | external bus (flash and RAM) |
+| SYSCON | 0x844C | |
+| SP / STKOV / STKUN | 0xFC00 / 0xFA0C / 0xFC00 | |
+| DPP0-2, CP | 0, 1, 0x302, 0xFC00 | |
+
+If `CSP < 0x80` it runs a clock or chip set-up sequence through ESFR 0xF1BE/0xF1BC with timer T6 delays (not identified). Then `EINIT` and a table-driven RAM initialisation (table at 0x0061CC: clear, copy and bit-field records).
+
+The ESFR set (XPERCON, XADRS, XBCON) is that of a C167CS-class part, not the C165 of the SW11 module **(guess for the exact type)**.
+
+## 5. RTOS
+
+The firmware runs on a small RTOS. Task and interrupt names are stored as 16-byte strings followed by a record (priority word, then words not yet decoded) at 0x024300-0x024540:
+
+`i2c_int, IBUS_rx_int, IBUS_tx_int, IBUS_T4_int_process, GdiAcceleratorReadyInterrupt, VBIAcquisition, GdiVerticalSyncInterrupt, GdiHorizontalSyncInterrupt, diag_int, tosv, lifecount, ibus_receive, IBUS_tx, ibus_control, i2c_intp, eeprom, hw_i2c, sw_i2c_1, TVosd, ttx_control, MenuTxIbusProcess, MenuRxIbusProcess, ibus_diagnose, tuner_driver, tune_fg1v, tune_fg1a, kongo, sound, fdec, video_switch, tv_control`
+
+The words after each name (for example `video_switch`: `0400 e4e4 1200 68b8 3ab8 82b7 e8b7 24bd`) are not code addresses: read as `off, seg` or as `off, page` none of them land on function starts. **Open item 3.** Drivers talk to each other through messages: most I2C and EEPROM calls build a message (`0x02120E` allocate, `0x021238` / `0x021254` / `0x02122A` send and wait) instead of driving the bus directly.
+
+What the names say about the extra size against SW11 **(guess, from the names)**: teletext decoded in software (`VBIAcquisition`, `ttx_control`) instead of by a MEGATEXT chip, and a graphics display chip with an accelerator and sync interrupts (`Gdi*`, `TVosd`) instead of a character OSD.
+
+## 6. Diagnostic jobs
+
+Request `3F LEN ED job data XOR`, as on SW11. The dispatcher at 0x0860A6 first accepts DST 0xED (or a header word 0x0213), then picks the handler with a compare chain on the job byte (0x0860C0-0x086130):
+
+| Job | Handler | Known behaviour |
+|---|---|---|
+| 0x00 | 0x086134 | identification, `A0` + 12 bytes |
+| 0x01 | 0x086190 | |
+| 0x04 | 0x0861A0 | |
+| 0x05 | 0x0861B0 | |
+| 0x06 | 0x086218 | read memory. Modes 2 and 5 reply with the count n as the status byte, then n bytes; at most 27; mode 2 takes a full 24-bit address and wraps inside a 64 KB segment. Mode 3 (EEPROM) replies `A0`, start ids 0x000-0x1F9 only (bench 2026-12-10) |
+| 0x07 | 0x086228 | (write memory on SW11; not checked here) |
+| 0x0B, 0x0E, 0x0F, 0x11, 0x14, 0x1B, 0x1C, 0x30 | 0x086256, 0x086266, 0x08626E, 0x08627E, 0x086310, 0x086320, 0x08732C, 0x088A16 | not traced. The numbers match SW11's job set, but nothing says they do the same; do not send 0x1B, 0x1C, 0x11 or 0x07 to this module before they are traced |
+| 0x9B | 0x088BA2 | not traced |
+| 0x9C | 0x088CD2 | **camera on / off**: `3F 04 ED 9C xx`; xx = 0 calls `camera_off` (0x06D55A), 1, 2 or 4 call `camera_on` (0x06D612) after a check through `0x085462(0x62)`; only when RAM 0xC13938 > 1. Replies A0, or A1 when the check refuses. Not run on the module |
+| 0x9D | 0x088DFC | not traced |
+| 0x9F | 0x088E52 | not traced |
+
+Another job (handler around 0x0888C0, not yet tied to a number) writes `S0BG` with 0x6C, 0x35, 0x19 or 0x10 from request byte 7: a diagnosis baud-rate change.
+
+## 7. Video chips
+
+| Device | Access | Seen |
+|---|---|---|
+| 0x8A | `i2c_write_8A` (0x0959C0: R8 = 0x8A, R9 = register, R10 = value, R11 = 2 bytes) | 16-bit registers 0x14, 0x15, 0x32, 0x4B-0x7E; init table 0x036F52 (34 entries). Register 0x67 = 0x131 or 0xFF with the 50 / 60 Hz standard, 0x15 = 0xA244 / 0xA644, 0x4B = 0x81 / 0x01 **(guess: display or scaler side)** |
+| 0x8E | `i2c_write_8E` (0x095BBC) | register 0x22 = 0x44 or 0x28 (EEPROM id 0x03 bit 5), 0x29 = 0x0800 / 0 |
+| decoder FP registers | `vdec_fp_write` (0x0955B0: R8 = register, R9 = pointer, R11 = words), `vdec_reg_read` / `vdec_reg_write` (0x0B64C6 / 0x0B6520) | FP 0x20 = standard, FP 0x21 = input (0x0400 / 0x0401 / 0x0402), 0x13, 0x15, 0x130-0x13B, 0x148 (table 0x036F22); 0x0DC, 0x1DC, 0x2DC, 0x3DC, 0x440, 0x4A4 through the read/write pair |
+
+The register set (FP 0x20 standard select, 0x21 input select, 16-bit FP addresses) is that of the Micronas VPC/VPX video decoder family **(guess: from the chip family, not checked against a datasheet)**.
+
+Input select: `video_input_0` (0x096070, FP 0x21 = 0x0400), `video_input_2` (0x096022, 0x0402, skipped while the camera or 0xC13953 is on), `video_input_1_camera` (0x096174, 0x0401, called only from `camera_on`).
+
+Standard select, `video_standard_set` (0x095CB2, R8 = code): codes map to FP 0x20 values (code 2 -> 1 NTSC M, code 4 -> 0 PAL B/G, others in the chain). While the camera (0xC13951) or 0xC13953 is set, the code comes from **EEPROM id 0x01 bit 3** (RAM 0xC1392A): set -> 4 (PAL, 0x8A register 0x67 = 0x131), clear -> 2 (NTSC, 0x67 = 0xFF).
+
+## 8. EEPROM
+
+`eeprom_read` (0x09751E: R8 = id, R9 = count, R10:R11 = destination) and `eeprom_write` (0x09745C, same arguments) go through the `eeprom` task. `settings_load` (0x06D120) reads the settings at start-up:
+
+| Id | RAM | This module | Use found so far |
+|---|---|---|---|
+| 0x00 | 0xC13928 | 0x1F | bit 0 tested in `video_setup`'s neighbours (NCS MULTIFUNCTION_1) |
+| 0x01 | 0xC1392A | 0x00 | bit 3: camera standard (section 7); NCS MULTIFUNCTION_2 (country) |
+| 0x03 | 0xC1392D | 0x1B | bit 5: `video_setup` branch; bits 2-3 both set or 0xFF -> reset to 0x10 and saved; bit 1 tested at start-up |
+| 0x04 | 0xC1392C | 0x00 | |
+| 0x05 | 0xC1394E | 0x00 | NCS WIDESCREEN_MODI |
+| 0x06 | 0xC1392E | 0x86 | |
+| 0x07 | 0xC0805B | 0x20 | |
+| 0x27 | 0xC1395A | 0x01 | |
+| 0x61 | 0xC1394D | 0x06 | |
+| 0x63 | 0xC0805F | 0x00 | |
+| 0xFF | 0xC1394F | 0x08 | |
+| 0x171-0x174 | 0xC08288-0xC0828B | | picture settings, clamped to 100 (`video_setup`) |
+| 0x54-0x5E | 0xC13F66... | ident | identification, as on SW11 |
+
+Whether ids 0-3 have a check byte and a mirror as on SW11 is **not known** (open item 4).
+
+## 9. Camera
+
+- `camera_on` (0x06D612): RAM 0xC13951 = 1, `0x097650`, `video_input_1_camera`, then a message to another task.
+- `camera_off` (0x06D55A): 0xC13951 = 0, `0x0976B2`, restores the previous input.
+- The only callers found are diagnostic job 0x9C (section 6). The original trigger is believed to be an expander pin, as on SW11; the code that reads it and reaches `camera_on` is not found yet (open item 1).
+
+## 10. Open items
+
+1. The camera trigger input (expander pin or port) and its path to `camera_on`.
+2. The CPU's view of 0x80xxxx and the vector stubs `JMPS 80:1xxx`; why the diagnosis read of 0x80xxxx shows flash + 0x20000.
+3. The RTOS task record layout (entry points, stacks, priorities).
+4. The EEPROM write path and whether ids 0-3 are checksummed and mirrored; needed before any coding write.
+5. The flash-programming path (loader, flash chip type and sector layout), needed before any patch.
+6. The display chip behind the `Gdi*` / `TVosd` tasks and its bus.
+7. The I-Bus receive and command dispatch (`ibus_receive`, `MenuRxIbusProcess`), including the radio source request (CMD 0x4E) for the audio-source patch.
+8. The meaning of 0x8A and 0x8E, the jobs not yet traced, and segment 1's copy of segment 2.

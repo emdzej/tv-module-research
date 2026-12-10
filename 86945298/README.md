@@ -33,3 +33,5 @@ Ident: `ED 0F 3F A0 86 94 52 98 02 02 05 13 27 04 09 12`: part 8 694 529 8, hard
 - The video standard in camera mode is set by `0x095CB2`: while `0xC13951` (camera) or `0xC13953` is set, **EEPROM id 0x01 bit 3** chooses it. Set: decoder FP 0x20 = 0 (PAL) and 0x8A register 0x67 = 0x131 (50 Hz). Clear: FP 0x20 = 1 (NTSC M) and 0x67 = 0xFF (60 Hz). Same bit as on SW11. NCS country coding of id 0x01 never sets bit 3, so the default is NTSC. This module has id 0x01 = 0x00.
 - Decoder: Micronas VPC/VPX-style FP registers (0x20 standard, 0x21 input; register table at 0x036F22), I2C chip 0x8A for the display side (init table 0x036F52). Register meanings are from the chip family, not checked against a datasheet.
 - Bench note: stripes over a black picture on the camera input were caused by a missing video ground in the wiring, not by the coding.
+
+Disassembly and analysis: `analysis/DISASSEMBLY.md` (listing `analysis/full.asm`, made with `tools/sw12/`).

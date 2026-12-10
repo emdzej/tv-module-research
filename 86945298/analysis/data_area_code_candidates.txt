@@ -1,0 +1,1 @@
+runs in the data areas that look like code: 24+ clean instructions, 3+ branch/call targets, 95 %+ of them landing on instruction boundaries or known functions (not merged)
