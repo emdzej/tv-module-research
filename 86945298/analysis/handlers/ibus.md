@@ -55,11 +55,29 @@ Message 0x10 goes to 0x06F918, which switches on the command byte:
 
 For a "keep the current audio source" patch (P4 on SW11) the hook is the `sound` task's call at 0x09BEBC, or the value in 0xC14037.
 
-## 4. Reverse gear
+## 4. Sending
+
+`0x099DE2 (R8:R9 = frame: source, length, destination, command, data...; R10 = flags)` checks the length (at most 0x25), posts the frame to the task `IBUS_tx` (message 0x0B, mailbox at page 0x302 offset 0x15C1) and waits for completion (0xC08214). 204 call sites. Frames built from constants (the other sites take the header from RAM, for example diagnostic replies to the requester):
+
+| Frame | Where | Meaning |
+|---|---|---|
+| `3B 05 68 4E ss xx` | 0x0979DC | audio source request to the radio (section 3) |
+| `3B 04 F0 4F 00` (or to **0x46**) | 0x097650, called by `camera_on` and 2 others | monitor control to the BMBT, data 0; sent to 0x46 instead when EEPROM id 0x03 bit 5 is set |
+| `3B .. F0 4F ...` | 0x06D754, 0x06E40E, 0x06E434, 0x0976AA, 0x0977E2, 0x097944 | monitor control (source, power, format) |
+| `3B .. BB 4F ...` | 0x097944 | monitor control to 0xBB |
+| `3B .. 80 41 ...` | 0x0CDD62 | OBC request to the IKE |
+| `3B .. 6A 34 ...` | 0x0E7584, 0x0E75E0, 0x0E764E, 0x0E7C9C | DSP set-up |
+| `ED .. 3F A0 ...` and other `ED ..` replies | diagnosis handler (0x0847xx-0x0889xx) | diagnostic replies |
+
+So without a navigation computer the module talks to the BMBT, the radio, the IKE and the DSP **as 0x3B** (the GT's address), as SW11 does in its own-menu mode.
+
+**EEPROM id 0x03 bit 5 = monitor type** **(guess, strong)**: it selects the monitor's address (0xF0 BMBT or 0x46) for the 0x4F frames and the display timings in `video_setup` (0x8A registers 0x7E / 0x5B / 0x57, 0x8E register 0x22 = 0x44 or 0x28). This module: id 0x03 = 0x1B, bit 5 clear (BMBT).
+
+## 5. Reverse gear
 
 Stock SW12 does not react to reverse on the I-Bus: the 0x13 handler only uses the handbrake and park bits for the driving lock, and the 0x5B handler only the lighting bits. Consistent with the stock trigger being a wire (`io_chip.md`).
 
-## 5. Open
+## 6. Open
 
 - The handlers marked without a description, and the per-source filter at 0x09A67E in full.
 - The rest of the transmit side (`IBUS_tx`, `MenuTxIbusProcess`); the 0x4E request is in section 3.

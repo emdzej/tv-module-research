@@ -141,8 +141,8 @@ Standard select, `video_standard_set` (0x095CB2, R8 = code): codes map to FP 0x2
 | Id | RAM | This module | Use found so far |
 |---|---|---|---|
 | 0x00 | 0xC13928 | 0x1F | bit 0 tested in `video_setup`'s neighbours (NCS MULTIFUNCTION_1) |
-| 0x01 | 0xC1392A | 0x00 | bit 3: camera standard (section 7); NCS MULTIFUNCTION_2 (country) |
-| 0x03 | 0xC1392D | 0x1B | bit 5: `video_setup` branch; bits 2-3 both set or 0xFF -> reset to 0x10 and saved; bit 1 tested at start-up |
+| 0x01 | 0xC1392A | 0x00 | bit 3: camera standard (section 8); bit 4: driving lock uses the IKE sensor frame (`handlers/ibus.md` section 2); NCS MULTIFUNCTION_2 (country) |
+| 0x03 | 0xC1392D | 0x1B | bit 5: **monitor type** (0x4F frames to 0xF0 or 0x46, and the display timings in `video_setup`; `handlers/ibus.md` section 4); bits 2-3 both set or 0xFF -> reset to 0x10 and saved; bit 1 tested at start-up |
 | 0x04 | 0xC1392C | 0x00 | |
 | 0x05 | 0xC1394E | 0x00 | NCS WIDESCREEN_MODI |
 | 0x06 | 0xC1392E | 0x86 | |
