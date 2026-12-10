@@ -22,7 +22,7 @@ Consequences for the dump (`../../flash.bin` is the CPU view, read with job 06 m
 - File 0x10000-0x17FFF is identical to 0x20000-0x27FFF. CPU 0x020000 is flash 0x010000; a read of CPU 0x010000 lands in the unmapped range and shows the same bytes. So this block is an **alias, not extra flash (guess, consistent with the mapping)**.
 - File 0x18000-0x1FFFF (flash 0x008000-0x00FFFF) is blank.
 - File 0x100000-0x10FFFF (flash 0x0F0000-0x0FFFFF, the top 64 KB sector) read FF over diagnosis.
-- 0x80xxxx over diagnosis shows the flash + 0x20000: SDRAM holding a copy of the code (**fact** that it is SDRAM by the mapping; who copies it there is not found: the application never writes REDIR).
+- 0x80xxxx over diagnosis shows the flash + 0x20000: the SDRAM copy of the image made by the boot code (section 2, step 8), which the CPU executes through REDIR = 0x4004.
 
 ## 2. Boot
 
@@ -33,7 +33,7 @@ Consequences for the dump (`../../flash.bin` is the CPU view, read with job 06 m
 5. `PSW |= 0x800`, `JMPS 00:1052`.
 6. **0x001052**: REDIR = 0, then `0x000F16`, which copies 0x200 bytes of code from flash 0x000F72 into internal RAM at 0xF60E once (flag 0x840D = 3) and calls it there. That routine scans REDIR1 values 1-0x1F: for each it reads the word pair at 0xFF:FFFC and compares it with `0x3003, 0x3132` (bytes `03 30 32 31`, the marker that also sits in the image header at 0x010006 / 0x020006). It returns the address of the first bank with the marker.
 7. If the result is in 0x020000-0x110000: copy the interrupt stub table (0x200 bytes) from flash 0x021000 to SDRAM 0x801000, then jump to 0x021000 (`JMPS 02:7000`, the application entry). The vectors are `JMPS 80:(1000 + 4n)`, so they land in that SDRAM copy.
-8. Otherwise (no marker found): copy 0x3C blocks of 16 KB (960 KB) from CPU 0x110000 upward to SDRAM 0x800000, set REDIR = 0x4004 (CPU 0x10000-0xFFFFF fetched from SDRAM) and jump to 0x80:1000. **(guess)**: a second image slot above the first 1 MB, for a larger flash or for an update; on this module that area reads FF.
+8. Otherwise (no marker found): copy 0x3C blocks of 16 KB (960 KB) from CPU 0x110000 upward to SDRAM 0x800000, set REDIR = 0x4004 and jump to 0x80:1000. **This is the path this module actually takes** (bench 2026-12-10: REDIR reads 0x4004; it is written nowhere else), so the application runs from the SDRAM copy; SDRAM 0x800000 holds the bytes at file 0x020000, and instruction fetches in the redirected range come from SDRAM (consistent with file offset = CPU address for the code). Why the marker scan does not take the other branch, and why the diagnostic read of CPU 0x110000 returns FF while the boot copy reads the image there, is not worked out.
 
 The boot segment also holds the flash driver (0x0004A8-0x000C84; copy at 0x0985xx-0x098Dxx): AMD command set (`AA 55 A0` program, `AA 55 80 AA 55 30` sector erase, `AA 55 90` autoselect, `F0` reset) through segment 0xFF, ready/busy on P3.5, 19-sector loop (= Am29F800BB bottom boot, **probable**).
 

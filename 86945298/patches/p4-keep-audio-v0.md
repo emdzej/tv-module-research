@@ -38,6 +38,10 @@ Hook: `09BEBC  da010080  CALLS 0x01:0x8000`.
 - Untouched: the boot sectors, the image header and marker (0x020000-0x0200FF), the stub table (0x021000-0x0211FF), the version string (0x02FFF0) (`patching.md` section 5).
 - Back to stock: rewrite SA11 with the original word (the cave can stay).
 
+## Execution
+
+The module runs its application from an SDRAM copy that the boot code makes at every start (REDIR = 0x4004, `../analysis/handlers/boot_memory_interrupts.md` section 2). So a hook written to flash takes effect at the next start. The cave at CPU 0x018000 lies below the redirected range (which starts at CPU 0x020000) and is fetched from flash sector SA3 directly; check that on the bench, since it is the one part of the patch outside the copied image.
+
 ## Open before use
 
 - Confirm that CPU 0x018000 executes from flash SA3 (the mapping says CPU 0x018000-0x01FFFF = static 0x008000-0x00FFFF; not yet seen running).

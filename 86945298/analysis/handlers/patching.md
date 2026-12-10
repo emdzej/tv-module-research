@@ -2,9 +2,11 @@
 
 Summary of the routes, the free space, the known hook points and the recovery. Built on `flash_programming.md`, `boot_memory_interrupts.md`, `eeprom.md` and `ibus.md`. **Nothing here has been run on the module.**
 
-## 1. The stock programming path cannot patch the live image
+## 1. The stock programming path: target not settled, do not use
 
-Job 0x11 opens a programming session; in it job 07 writes words at `CPU address = tester address + 0x0F0000` (bank base 0xC080D5 + request byte 5, address bytes 6-7; tester addresses above 0x10FFFF are refused) through the RAM-resident AMD / SST driver, which maps the CPU address to the flash like the chip does (minus 0x10000 above 0x18000, segment through REDIR1). So an image laid out at its CPU addresses (application from 0x020000) is written to **CPU 0x110000 and up**, the same area the boot fallback copies into SDRAM when the primary image's marker is missing (`boot_memory_interrupts.md` section 2): an **update slot in a second megabyte of flash**. On this 1 MB board that area does not exist (it reads FF). **Conclusion:** the stock path writes nowhere useful here, and it can never reach the live application at CPU 0x020000-0x0EFFFF. Only CPU 0x0F0000-0x0FFFFF (segment F, tester addresses 0x000000-0x00FFFF with the base set to 0 by the bank-select request) falls inside the live image, and that is unverified.
+Job 0x11 opens a programming session; in it job 07 writes words at `CPU address = tester address + 0x0F0000` (bank base 0xC080D5 + request byte 5, address bytes 6-7) through the RAM-resident AMD / SST driver (`flash_programming.md`). So an image laid out at its CPU addresses (application from 0x020000) is sent to CPU 0x110000 and up.
+
+**Correction (bench read 2026-12-10, reads only):** the running module has **REDIR = 0x4004**, and the only code that writes that value is the boot path that copies 960 KB **from CPU 0x110000** into SDRAM and runs the application from the copy (`boot_memory_interrupts.md` section 2). SDRAM 0x800000 holds the bytes at file 0x020000. So on this board CPU 0x110000 (as the boot code's data reads see it) **is the live image in flash**, not an absent second megabyte, even though the diagnostic read of 0x110000 returns FF (the diagnosis read path and the boot copy apparently map that segment differently). The earlier conclusion "the stock path writes nowhere" is withdrawn. A programming-session write may land on the live image or, depending on how the driver maps segment 0x11 through REDIR1, elsewhere (the boot sectors cannot be ruled out). **Do not send jobs 0x11, 07 (after 0x11) or 0x1C to this module** until the mapping is proven on the bench with reads only.
 
 ## 2. The bootstrap loader (recommended)
 
@@ -44,4 +46,4 @@ External SDRAM (0x800000+) has room for code that the patch copies there at star
 ## 6. Recovery
 
 - Through the BSL: always (on-chip ROM).
-- Without it: if the marker is lost the boot code falls back to the (absent) second image and does not start the application.
+- Without it: the boot path that this module takes copies the image from flash into SDRAM; a damaged image or marker would leave a module that does not start. Keep a verified full read before any write.
