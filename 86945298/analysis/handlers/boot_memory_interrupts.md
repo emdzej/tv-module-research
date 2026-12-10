@@ -92,3 +92,10 @@ No interrupt is tied to a camera input (the only pin interrupt in use, EX4, is `
 - This module: id 0x62 = 0.
 
 So job 0x9C is a service function that switches the camera / AV picture on and **keeps it on across restarts until switched off**; it writes the EEPROM. It is not the reverse trigger.
+
+## 8. Serial interfaces (is there a second UART?)
+
+- **Hardware:** the SDA 6000 has one UART, ASC0 (P3.10 TxD0, P3.11 RxD0; also synchronous and IrDA modes), plus the high-speed synchronous SSC, the I2C master and the ADC (manual chapter 7). No second ASC.
+- **Firmware:** ASC0 is used by the I-Bus driver (0x05F8xx-0x05FExx, tasks `IBUS_rx_int` / `IBUS_tx_int`, timer 4 for frame timing) and by the diagnosis handler (0x0886xx-0x0889xx), which can change the baud rate on the same line: S0BG 0x6C / 0x35 / 0x19 / 0x10 = about 9600 / 19200 / 38400 / 62500 baud at 33.3 MHz **(guess for the clock)**. Single other accesses: 0x006000 (reset), 0x06FFAE (one S0RBUF read), 0x0C392A and 0x0ECB76 (S0CON writes).
+- **No software UART found:** no code samples a pin bit by bit on a timer. The SSC data registers are not used (the "SSC" hits in the listing are ESFR accesses under `EXTR`).
+- **P2.12 / external interrupt 4 (`diag_int`)** is not a serial input: its handler (0x085FF4) only sets RAM 0xC080C4 = 1 and disables itself. `0x0854D4` (19 callers) enables it (`0x0847B2`), waits (`0x0212E0`) and checks the flag: an edge / activity test on that pin. What is wired to P2.12 is not known (board needed).
