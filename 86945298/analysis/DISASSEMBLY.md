@@ -10,7 +10,7 @@ Working document for the second module's firmware (`../flash.bin`, see `../READM
 
 ## 2. Output files
 
-Handler notes (`handlers/`): `boot_memory_interrupts.md` (memory mapping, boot and image scan, vectors and RTOS interrupt entry, I2C buses, expander outputs, the camera state in EEPROM id 0x62).
+Handler notes (`handlers/`): `boot_memory_interrupts.md` (memory mapping, boot and image scan, vectors and RTOS interrupt entry, I2C buses, the camera state in EEPROM id 0x62), `io_chip.md` (the I/O chip at I2C 0xE0 / 0xE2, board variant detection, hardware configuration ids 0x157-0x169; table `io_chip_table.txt`).
 
 
 | File | Contents |
