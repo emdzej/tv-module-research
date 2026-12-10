@@ -42,12 +42,25 @@ Message 0x10 goes to 0x06F918, which switches on the command byte:
 
 `ibus_control` also handles its own message types besides 0x10 (0x211, 0x21C, 0x227, 0x228, 0x270 and others in the chain at 0x06F7F4), including the start-up restore of the camera state from EEPROM id 0x62 (`boot_memory_interrupts.md` section 7).
 
-## 3. Reverse gear
+## 3. The audio source (CMD 0x4E)
+
+**Received** (`0x06E59A`): the radio's `68 .. .. 4E ss ..`; `ss & 7` sets the audio source state in RAM **0xC13AA4**: 0 = radio (0), 1 = TV (1, or 2 when 0xC1394C = 0x1F), 4 = navigation announcement (3, and the flag 0xC1402C = 1). The state then goes to another task in message 0xAC (`camera_on` sends the same message). Same model as SW11 (`../../../analysis/handlers/camera_and_audio_source.md`).
+
+**Sent** (`0x0979DC (R8 = source)`): `3B 05 68 4E <source> <byte>` to the radio, posing as the navigation computer (0x3B), only when the source differs from the last one sent (RAM 0xC13950); byte 5 is 0, or for source 4 the bytes in 0xC08061 / 0xC08062. Not sent while 0xC13932 = 3 **(guess: a navigation computer is present and switches the radio itself)**. Callers:
+
+| Caller | When |
+|---|---|
+| task `sound` at 0x09BEBC | the normal request: source = RAM 0xC14037, skipped while the camera is on (0xC13951) or a navigation announcement runs (0xC1402C = 1) |
+| CMD 0x02 handler (0x06E454) | after a device status reply (re-sends the request) |
+
+For a "keep the current audio source" patch (P4 on SW11) the hook is the `sound` task's call at 0x09BEBC, or the value in 0xC14037.
+
+## 4. Reverse gear
 
 Stock SW12 does not react to reverse on the I-Bus: the 0x13 handler only uses the handbrake and park bits for the driving lock, and the 0x5B handler only the lighting bits. Consistent with the stock trigger being a wire (`io_chip.md`).
 
-## 4. Open
+## 5. Open
 
 - The handlers marked without a description, and the per-source filter at 0x09A67E in full.
-- The transmit side (`IBUS_tx`, `MenuTxIbusProcess`) and the frames the module sends.
+- The rest of the transmit side (`IBUS_tx`, `MenuTxIbusProcess`); the 0x4E request is in section 3.
 - `MenuRxIbusProcess` (0x0C8B84): the BMBT key path into the menus.
