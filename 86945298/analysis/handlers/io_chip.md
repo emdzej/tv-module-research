@@ -47,3 +47,11 @@ Tables at 0x036774 (variant 1) and 0x036884 (variant 0), 16-byte records: EEPROM
 
 - The chip type at 0xE0 / 0xE2 (board marking needed). With a datasheet, the register table above decodes at once.
 - Which of its pins is wired to the camera trigger and which task polls it.
+
+## The camera trigger wire (2026-12-10)
+
+The owner confirms that on this module the reverse camera is switched by the stock **trigger wire**. In the SDA 6000 firmware no code samples such an input and switches the picture: there is no interrupt for it (`boot_memory_interrupts.md` sections 3 and 8), no port poll, and no I-Bus reverse check; `camera_on` (0x06D612) is reached only from job 0x9C and the id 0x62 restore. The flag 0xC13953, read next to the camera flag in every video decision, is never written by name or through a pointer.
+
+The I/O chip is handled by the RTOS task `kongo` (entry 0x094EF2, `rtos_tasks.md`). Its request 0x83 reads the registers in 0xC13FE7 and 0xC13FCF (0x15 in variant 0) and answers 1 when bit 1 of the second is set or the first's high nibble is 0xA or more: a status query (**(guess)**: signal present / reverse active).
+
+**Hypothesis (unverified):** the trigger wire goes to the I/O chip, which switches the video itself (and may be a microcontroller with its own firmware); the main firmware only reads its status. Needs the board: the chip's marking and where the trigger pin's trace goes.
