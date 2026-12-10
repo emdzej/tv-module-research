@@ -22,12 +22,31 @@ Working document for the second module's firmware (`../flash.bin`, see `../READM
 
 Seeds: the reset vector (0x006000), the JMPS stubs in the vector table at 0, the diagnostic job labels (section 6) and every `CALLS` target in segments 0-F that starts after a return or with a push. The growth passes then add the indirect-jump tables (470) and the gap scan.
 
-## 3. Memory map
+## 3. The processor: Infineon SDA 6000 "M2"
+
+**Fact (bench 2026-12-10, reads only):** IDMANUF (0xF07E) = 0x1828, manufacturer field 0x0C1 = Infineon; IDCHIP (0xF07C) = 0x0002 (CHIPID 0x00, revision 0x02); IDMEM = IDMEM2 = 0 (no on-chip program memory). Every extended register the firmware uses has its SDA 6000 meaning in the Infineon *SDA 6000 Teletext Decoder with Embedded 16-bit Controller M2* user's manual (version 2.1, June 2000; public copy at https://www.keil.com/dd/docs/datashts/infineon/sda6000.pdf):
+
+| ESFR | SDA 6000 register | Used for |
+|---|---|---|
+| 0xF014 / 0xF016, 0xF114 / 0xF116, 0xF024 | XADRS1/2, XBCON1/2, XPERCON | start-up XBUS set-up |
+| 0xF172 | HSDISIC, display H-sync interrupt | task `GdiHorizontalSyncInterrupt` |
+| 0xF174 | VSDISIC, display V-sync interrupt | task `GdiVerticalSyncInterrupt` |
+| 0xF176 | ACQIC, acquisition interrupt | task `VBIAcquisition` |
+| 0xF1A0 / 0xF1A2 | STRVBI (VBI buffer start), ACQISN (acquisition interrupt sub-node) | teletext acquisition |
+| 0xF1A6 | GPRGCRH, graphic accelerator instruction start (high word) | task `GdiAcceleratorReadyInterrupt` |
+| 0xF1BA / 0xF1BC / 0xF1BE | REDIR (memory map redirection), EBICON / EBIDIR (external bus interface) | start-up sequence at 0x00604C |
+| 0xF07C | IDCHIP | |
+
+So there is **no separate display or teletext chip**: the SDA 6000 is the CPU, the teletext slicer and acquisition, the I2C master (`hw_i2c`) and a pixel display generator with a hardware graphic accelerator, all in one. Its frame buffer holds 1/2/4/8-bitplane bitmaps and 8- or 16-bit pixels (5:6:5 among the formats), and the accelerator runs instruction lists ("GAIs") from the external SDRAM. This explains most of the size against SW11, whose SDA5273 did teletext and a character OSD in hardware.
+
+Memory (from the manual, section 4.5.1): C16x addresses 0x018000-0x40FFFF are mapped to physical 0x008000-0x3FFFFF (the internal memories, SFRs and XBUS peripherals sit in 0x008000-0x017FFF), and segments 0x41-0xFF select the XBUS side, where the SDRAM is. So **the file is the CPU view**: above 0x18000 the physical flash offset is the CPU address minus 0x10000 (matters for flashing, not for the listing). 0xC0xxxx/0xC1xxxx is SDRAM. 0x80xxxx, which shows the flash + 0x20000 over diagnosis and which the vector stubs jump into, is probably SDRAM holding a copy of that code **(guess)**.
+
+## 4. Memory map
 
 ```
-0x000000-0x0001FF  vector table: slot 0 = JMPS 00:6000 (reset), slot n = JMPS 80:(1000 + 4n) (section 3.1)
+0x000000-0x0001FF  vector table: slot 0 = JMPS 00:6000 (reset), slot n = JMPS 80:(1000 + 4n) (section 4.1)
 0x000300-0x0010FF  boot code (called from reset: 0x000F16, 0x001126, 0x001156)
-0x006000-0x0061FF  reset / start-up (section 4)
+0x006000-0x0061FF  reset / start-up (section 5)
 0x00E000-0x00FFFF  on-chip XRAM, internal RAM and SFRs while running; not readable as flash over diagnosis
 0x010000-0x017FFF  identical to 0x020000-0x027FFF (code at 0x11200-0x12FFF, data, RTOS tables)
 0x020000-0x027FFF  the same block; 0x024300-0x024540 = RTOS task table (section 5)
@@ -39,13 +58,13 @@ Seeds: the reset vector (0x006000), the JMPS stubs in the vector table at 0, the
 ```
 
 - File offset = CPU address for segments 0x0-0xF: 937 of 998 far-call targets land on function starts with that mapping, against at most 57 for any other segment offset.
-- Over diagnosis (job 06 mode 2), 0x80xxxx shows the flash shifted by 0x20000 (0x80 = segment 2 ... 0x8D = segment F). The vector table's `JMPS 80:1xxx` stubs and the start-up's `CMP CSP, #0x80` suggest the CPU also sees code there in some mode. **Not resolved** (open item 2).
+- Over diagnosis (job 06 mode 2), 0x80xxxx shows the flash shifted by 0x20000 (0x80 = segment 2 ... 0x8D = segment F). The vector table's `JMPS 80:1xxx` stubs and the start-up's `CMP CSP, #0x80` suggest the CPU also sees code there in some mode. **Not resolved** (open item 2; see section 3).
 
-### 3.1 Vectors
+### 4.1 Vectors
 
 Slot 0 is `JMPS 00:6000`. Every other slot n jumps to `80:(1000 + 4n)` (`80:1004`, `80:1008`, ... `80:1100` at slot 0x40, file 0x100). By the 0x80 view the targets are file 0x21000-0x211FF, the same code as 0x11000-0x111FF (a second layer of stubs). At 0x11000 the stubs continue (`JMPS 02:7000` at 0x11000, `CALLS 02:2CAC` at 0x11014 and 0x11018, unused slots FF), so an interrupt passes two jumps before reaching its handler. Which handler serves which vector is not yet tabulated.
 
-## 4. Start-up (0x006000)
+## 5. Start-up (0x006000)
 
 Disables the watchdog, clears P3.0/P3.1, then programs the bus and the XBUS before anything else:
 
@@ -59,11 +78,11 @@ Disables the watchdog, clears P3.0/P3.1, then programs the bus and the XBUS befo
 | SP / STKOV / STKUN | 0xFC00 / 0xFA0C / 0xFC00 | |
 | DPP0-2, CP | 0, 1, 0x302, 0xFC00 | |
 
-If `CSP < 0x80` it runs a clock or chip set-up sequence through ESFR 0xF1BE/0xF1BC with timer T6 delays (not identified). Then `EINIT` and a table-driven RAM initialisation (table at 0x0061CC: clear, copy and bit-field records).
+If `CSP < 0x80` it runs the external-bus set-up through EBIDIR / EBICON (0xF1BE / 0xF1BC) with timer T6 delays. Then `EINIT` and a table-driven RAM initialisation (table at 0x0061CC: clear, copy and bit-field records).
 
-The ESFR set (XPERCON, XADRS, XBCON) is that of a C167CS-class part, not the C165 of the SW11 module **(guess for the exact type)**.
+The REDIR / EBICON / EBIDIR writes (the sequence at 0x00604C, waiting for EBICON to reach 7 or 0xF) set up the SDA 6000's external bus and SDRAM; it is skipped when the code already runs from segment 0x80 or above.
 
-## 5. RTOS
+## 6. RTOS
 
 The firmware runs on a small RTOS. Task and interrupt names are stored as 16-byte strings followed by a record (priority word, then words not yet decoded) at 0x024300-0x024540:
 
@@ -71,9 +90,9 @@ The firmware runs on a small RTOS. Task and interrupt names are stored as 16-byt
 
 The words after each name (for example `video_switch`: `0400 e4e4 1200 68b8 3ab8 82b7 e8b7 24bd`) are not code addresses: read as `off, seg` or as `off, page` none of them land on function starts. **Open item 3.** Drivers talk to each other through messages: most I2C and EEPROM calls build a message (`0x02120E` allocate, `0x021238` / `0x021254` / `0x02122A` send and wait) instead of driving the bus directly.
 
-What the names say about the extra size against SW11 **(guess, from the names)**: teletext decoded in software (`VBIAcquisition`, `ttx_control`) instead of by a MEGATEXT chip, and a graphics display chip with an accelerator and sync interrupts (`Gdi*`, `TVosd`) instead of a character OSD.
+The `Gdi*`, `VBIAcquisition` and `TVosd` tasks drive the SDA 6000's own display generator, graphic accelerator and acquisition unit (section 3).
 
-## 6. Diagnostic jobs
+## 7. Diagnostic jobs
 
 Request `3F LEN ED job data XOR`, as on SW11. The dispatcher at 0x0860A6 first accepts DST 0xED (or a header word 0x0213), then picks the handler with a compare chain on the job byte (0x0860C0-0x086130):
 
@@ -93,7 +112,7 @@ Request `3F LEN ED job data XOR`, as on SW11. The dispatcher at 0x0860A6 first a
 
 Another job (handler around 0x0888C0, not yet tied to a number) writes `S0BG` with 0x6C, 0x35, 0x19 or 0x10 from request byte 7: a diagnosis baud-rate change.
 
-## 7. Video chips
+## 8. Video chips (I2C)
 
 | Device | Access | Seen |
 |---|---|---|
@@ -107,7 +126,7 @@ Input select: `video_input_0` (0x096070, FP 0x21 = 0x0400), `video_input_2` (0x0
 
 Standard select, `video_standard_set` (0x095CB2, R8 = code): codes map to FP 0x20 values (code 2 -> 1 NTSC M, code 4 -> 0 PAL B/G, others in the chain). While the camera (0xC13951) or 0xC13953 is set, the code comes from **EEPROM id 0x01 bit 3** (RAM 0xC1392A): set -> 4 (PAL, 0x8A register 0x67 = 0x131), clear -> 2 (NTSC, 0x67 = 0xFF).
 
-## 8. EEPROM
+## 9. EEPROM
 
 `eeprom_read` (0x09751E: R8 = id, R9 = count, R10:R11 = destination) and `eeprom_write` (0x09745C, same arguments) go through the `eeprom` task. `settings_load` (0x06D120) reads the settings at start-up:
 
@@ -129,19 +148,19 @@ Standard select, `video_standard_set` (0x095CB2, R8 = code): codes map to FP 0x2
 
 Whether ids 0-3 have a check byte and a mirror as on SW11 is **not known** (open item 4).
 
-## 9. Camera
+## 10. Camera
 
 - `camera_on` (0x06D612): RAM 0xC13951 = 1, `0x097650`, `video_input_1_camera`, then a message to another task.
 - `camera_off` (0x06D55A): 0xC13951 = 0, `0x0976B2`, restores the previous input.
 - The only callers found are diagnostic job 0x9C (section 6). The original trigger is believed to be an expander pin, as on SW11; the code that reads it and reaches `camera_on` is not found yet (open item 1).
 
-## 10. Open items
+## 11. Open items
 
 1. The camera trigger input (expander pin or port) and its path to `camera_on`.
 2. The CPU's view of 0x80xxxx and the vector stubs `JMPS 80:1xxx`; why the diagnosis read of 0x80xxxx shows flash + 0x20000.
 3. The RTOS task record layout (entry points, stacks, priorities).
 4. The EEPROM write path and whether ids 0-3 are checksummed and mirrored; needed before any coding write.
 5. The flash-programming path (loader, flash chip type and sector layout), needed before any patch.
-6. The display chip behind the `Gdi*` / `TVosd` tasks and its bus.
+6. ~~The display chip~~: the SDA 6000's own display generator (section 3). Still open: where the frame buffer and the GAI lists live in SDRAM, and how the OSD is mixed over external video.
 7. The I-Bus receive and command dispatch (`ibus_receive`, `MenuRxIbusProcess`), including the radio source request (CMD 0x4E) for the audio-source patch.
 8. The meaning of 0x8A and 0x8E, the jobs not yet traced, and segment 1's copy of segment 2.

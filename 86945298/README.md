@@ -21,7 +21,7 @@ Ident: `ED 0F 3F A0 86 94 52 98 02 02 05 13 27 04 09 12`: part 8 694 529 8, hard
 
 - Job 06 modes 2 and 5 reply `ED (n+3) 3F n data`: the status byte is the count, not 0xA0. Mode 3 replies `A0`. At most 27 bytes per request. Mode 2 takes a full 24-bit address.
 - 1 MB of flash, not 256 KB, with no mirror at 0x40000. File offset = CPU address for segments 0x0-0xF (937 of 998 far-call targets land on function starts).
-- A different processor set-up (C167CS-class: XPERCON, XADRS, XBCON written at reset, code at 0x6000) and an RTOS with named tasks (`tuner_driver`, `video_switch`, `ibus_diagnose`, `MenuRxIbusProcess`...).
+- A different processor: an Infineon SDA 6000 "M2" (C166 core with teletext acquisition, a pixel display generator with a graphic accelerator and I2C on chip; IDMANUF 0x1828, IDCHIP 0x0002 read on the bench), and an RTOS with named tasks (`tuner_driver`, `video_switch`, `ibus_diagnose`, `MenuRxIbusProcess`...).
 - A different video chip set: I2C device 0x8A with 16-bit registers (init table at 0x036F52), device 0x8E, and 16-bit FP-style register access through 0x0B64C6 / 0x0B6520. The bench module's TDA8376 register map does not apply.
 - Other EEPROM layout. Ids loaded at start-up (function at 0x06D1xx): 0x00, 0x01, 0x03, 0x04, 0x05, 0x06, 0x07, 0x27, 0x61, 0x63, 0xFF; identification at 0x54-0x5E as on SW11. Id 0x03 bit 5 selects between two video set-ups in 0x095D7E (0x8E register 0x22 = 0x44 or 0x28, plus three 0x8A registers).
 - The NCS coding file is the same (TV2.C02, ids 0x00, 0x01, 0x05), but the meaning of the bits in this firmware is not yet traced.
