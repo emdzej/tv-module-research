@@ -14,7 +14,7 @@ Ident: `ED 0F 3F A0 86 94 52 98 02 02 05 13 27 04 09 12`: part 8 694 529 8, hard
 - `flash.bin` is one full read (navx TV module page, 27 bytes per request) with the first bytes of segments 0x2-0xF read again. On this firmware a mode 2 read keeps the segment and wraps the 16-bit offset, so the first read got wrong bytes wherever a request crossed a 64 KB boundary. Those 15 places were re-read with requests that stop at the boundary. Every direct read taken earlier the same day matches the file.
 - **0x00E000-0x00FFFF is FF in the file but was not read.** In segment 0 those addresses show the on-chip XRAM, internal RAM and SFRs, and no other address was found that shows the flash bytes there.
 - The 0x10000-0x17FFF block is identical to 0x20000-0x27FFF in the module, not a read error.
-- A second full read to compare has not been done yet.
+- **Verified:** a second full read on 2026-12-10 (job 06 mode 2 only, 38 544 requests of at most 27 bytes, none crossing a 64 KB boundary, 0xE000-0xFFFF skipped) is byte-identical to `flash.bin` (same sha256).
 - The EEPROM job refuses start ids 0x1FA and up, so the last six bytes of a 512-byte part (if that is what it is) could not be read.
 
 ## Differences from 86911221 SW11 (bench module)
