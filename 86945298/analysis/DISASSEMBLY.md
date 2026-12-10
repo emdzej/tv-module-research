@@ -10,7 +10,7 @@ Working document for the second module's firmware (`../flash.bin`, see `../READM
 
 ## 2. Output files
 
-Handler notes (`handlers/`): `boot_memory_interrupts.md` (memory mapping, boot and image scan, vectors and RTOS interrupt entry, I2C buses, the camera state in EEPROM id 0x62), `flash_programming.md` (in-application programming: job 0x11 session, job 07 writes, job 0x1C erase, AMD/SST chip detection; target area unsettled), `eeprom.md` (1 KB with mirror at +0x200, six blocks with XOR check bytes at 0x1F4-0x1F9, the cached write path and flush), `io_chip.md` (the I/O chip at I2C 0xE0 / 0xE2, board variant detection, hardware configuration ids 0x157-0x169; table `io_chip_table.txt`).
+Handler notes (`handlers/`): `boot_memory_interrupts.md` (memory mapping, boot and image scan, vectors and RTOS interrupt entry, I2C buses, the camera state in EEPROM id 0x62), `rtos_tasks.md` (all 33 interrupt and task records with entry points), `flash_programming.md` (in-application programming: job 0x11 session, job 07 writes, job 0x1C erase, AMD/SST chip detection; target area unsettled), `eeprom.md` (1 KB with mirror at +0x200, six blocks with XOR check bytes at 0x1F4-0x1F9, the cached write path and flush), `io_chip.md` (the I/O chip at I2C 0xE0 / 0xE2, board variant detection, hardware configuration ids 0x157-0x169; table `io_chip_table.txt`).
 
 
 | File | Contents |
@@ -166,7 +166,7 @@ The EEPROM has a mirror and per-block check bytes (`handlers/eeprom.md`).
 
 1. The camera trigger input (expander pin or port) and its path to `camera_on`.
 2. ~~The 0x80xxxx view~~: SDRAM; the vectors land in its copy of the stub table (`handlers/boot_memory_interrupts.md`). Still open: who copies the rest of the code there.
-3. The RTOS task record layout (entry points, stacks, priorities). The interrupt side is decoded (ids 1-9, control blocks from 0x8EB2, `handlers/boot_memory_interrupts.md` section 3); the tasks are not.
+3. ~~The RTOS task records~~ (`handlers/rtos_tasks.md`: every entry point). Still open: the kernel primitives in segment 2 instruction by instruction.
 4. ~~The EEPROM write path~~ (`handlers/eeprom.md`). Still open: when the task flushes after a job-07 write, and why block 1's check byte differs on this module.
 5. The flash-programming path: entered with job 0x11, then job 07 writes and a job 0x1C sub-job erases (`handlers/flash_programming.md`). Still open: where the target area really is (CPU 0x110000+ reads FF on this board), and the erase step at start-up.
 6. ~~The display chip~~: the SDA 6000's own display generator (section 3). Still open: where the frame buffer and the GAI lists live in SDRAM, and how the OSD is mixed over external video.
