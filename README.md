@@ -1,14 +1,18 @@
-# tv-module-research
+# tv-module-wiki
 
-Reverse-engineering notes, firmware dump and tooling for a BMW TV/video module
-(board 37137.010, Loewe firmware, Infineon SAF-C165-LM, AMD AM29F200BB flash).
+Source for **https://tv-module-wiki.bimmerz.app**, plus the reverse-engineering notes, firmware dumps and tooling
+behind it, for two BMW TV tuner modules:
 
-The repo is research and documentation first. The tooling is what was needed to read
-the flash and to turn the dump into a documented disassembly.
+- **6 911 221 SW 11** (board 37137, Infineon SAF-C165-LM, AMD AM29F200BB flash): the files at the top level.
+- **6 945 298 SW 12** (LEAR board 037253, Micronas SDA 6000, 1 MB flash): `86945298/`.
 
-> The firmware dump (`dump-1.bin`, `dump-2.bin`) and the vendor manuals and datasheets in
-> `ref/` remain the property of their respective owners and are included for research and
-> interoperability.
+```bash
+pnpm install
+pnpm docs:dev     # the wiki, from docs/
+```
+
+> The firmware dumps and the vendor manuals and datasheets in `ref/` remain the property of their respective
+> owners and are included for research and interoperability.
 
 ## Where to start
 

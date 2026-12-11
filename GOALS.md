@@ -2,7 +2,7 @@
 
 1. Full analysis and disassembly of the firmware dump, everything documented (`analysis/DISASSEMBLY.md` and `analysis/handlers/`). Status: code coverage complete; open items are listed in DISASSEMBLY.md section 13.
 2. **Prevent the module from switching the audio source from the current one to TV, when that is wanted** (so the car keeps playing the current source, for example radio or the navigation audio, while the module is on or in the background). Status: not started beyond locating the code (below).
-3. Keep the repository ([emdzej/tv-module-research](https://github.com/emdzej/tv-module-research)) and the [c166dis](https://github.com/emdzej/c166dis) tool up to date.
+3. Keep the repository ([emdzej/tv-module-wiki](https://github.com/emdzej/tv-module-wiki)) and the [c166dis](https://github.com/emdzej/c166dis) tool up to date.
 
 Further goals (added later; each is a documented deliverable of the analysis):
 

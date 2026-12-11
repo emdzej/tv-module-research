@@ -36,7 +36,22 @@ Special case: count 2 with bytes 6, 7 and 9 zero sets the base 0xC080D5 = byte 1
 | `0x09D7A6` | the end of the programming write (`0x09D8C8`) |
 | `0x09D6C2` | `0x09CDB4`, called from the start-up timer set-up (0x022FA8): an erase-related step at every start, condition not traced |
 
-**Settled since (`patching.md` section 1):** the write target is `tester address + 0x0F0000`, an update slot from CPU 0x110000 in a second megabyte that this board does not have. Earlier note: where the target area really is. On this 1 MB board CPU 0x110000 and up reads FF over diagnosis, and the SDA 6000 mapping (CPU 0x018000+ = static memory 0x008000+, `boot_memory_interrupts.md` section 1) puts CPU 0x110000 at static address 0x100000, past the end of a 1 MB flash. Either the design expects a second 1 MB (a larger flash or a second device, the "S2" chip select of the SDA 6000), or the segment arithmetic in section 3 is mis-read. Until that is settled, an update through this path cannot be predicted to land anywhere useful, or harmless.
+## 4b. Write target, traced (2026-12-11, static only)
+
+**Driver mapping = read mapping.** `0x0983DA (R8:R9 = source, R10:R11 = CPU target, R12 = words)` subtracts 0x10000 from a target at or above 0x018000 (the same PMBUS shift the reads go through), puts the resulting physical segment into REDIR1 and programs at `0xFF:offset`. In the AMI (manual 4.5.1 c) REDIR1 replaces segment 0xFF, then an address below 4 MB gets +0x400000, so the driver reaches EBI `0x400000 + (CPU - 0x10000)`: the same flash byte a job 06 read of that CPU address returns. The unlock cycles (`0xFF:0AAA` etc.) go through the same window, so they only reach the flash when the target segment is inside it.
+
+**Job 07 in the session (0x09D8C8):** `logical = (base + req[5]) << 16 | req[6] << 8 | req[7]`, base 0xC080D5 = 2 after job 0x11 (so logical = the image's own CPU address, 0x020000 up), error 4 when `logical + count > 0x110000`, then **target = logical + 0x0F0000**. The base can be changed with the special frame (count 2, bytes 6, 7, 9 zero: base = req[10]), down to 0.
+
+| | CPU target | Physical |
+|---|---|---|
+| normal update (base 2) | 0x110000-0x1FFFFF | 0x100000-0x1EFFFF: a second-megabyte **staging slot** |
+| lowest possible (base 0) | 0x0F0000-0x0FFFFF | 0x0E0000-0x0EFFFF: the last application sector of this flash |
+
+So job 07 **cannot reach the boot sectors** (CPU 0x000000-0x007FFF) or anything below CPU 0x0F0000. The erase (`0x09D56E`, 15 x 64 KB from segment 0x11) only covers the staging slot. On this board the slot reads FF over diagnosis and the same EBI addresses read FF through the XBUS view (0x500000, 0x510000), so it is either absent or erased; the 19-sector boot driver fits a 1 MB part. The design is: write the new image to the slot, then the installer `0x09D6C2` erases the primary and copies the slot over it.
+
+Consequence for patching: through the stock path the only reachable real flash is CPU 0x0F0000-0x0FFFFF, without erase (program only clears bits): the blank 2.5 KB at 0x0FF5D6-0x0FFFFF could take code, but no hook elsewhere can be changed. Not a patch route on its own.
+
+Still open: the boot copy loop (0x0010B2) copies 60 x 16 KB from CPU 0x110000 to SDRAM and sets REDIR 0x4004, yet SDRAM 0x800000 holds the primary image (CPU 0x020000+), which is what REDIR 0x4004 needs (REDIR compares physical addresses: physical 0x010000 = CPU 0x020000 -> SDRAM 0x800000). Where that copy really reads from is not explained.
 
 ## 5. Flash chip identification (0x098BEA)
 

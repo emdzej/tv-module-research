@@ -45,7 +45,7 @@ Tables at 0x036774 (variant 1) and 0x036884 (variant 0), 16-byte records: EEPROM
 
 ## Open
 
-- The chip type at 0xE0 / 0xE2 (board marking needed). With a datasheet, the register table above decodes at once.
+- The chip at 0xE0 / 0xE2 is the Atmel T8UG2022CBX "KONGO2 LEAR" (board photo, `../../hardware.md`), a Lear custom part with its own crystal; no public datasheet, so the register table has to be decoded from the firmware and the bench.
 - Which of its pins is wired to the camera trigger and which task polls it.
 
 ## The camera trigger wire (2026-12-10)

@@ -6,7 +6,7 @@ Summary of the routes, the free space, the known hook points and the recovery. B
 
 Job 0x11 opens a programming session; in it job 07 writes words at `CPU address = tester address + 0x0F0000` (bank base 0xC080D5 + request byte 5, address bytes 6-7) through the RAM-resident AMD / SST driver (`flash_programming.md`). So an image laid out at its CPU addresses (application from 0x020000) is sent to CPU 0x110000 and up.
 
-**Correction (bench read 2026-12-10, reads only):** the running module has **REDIR = 0x4004**, and the only code that writes that value is the boot path that copies 960 KB **from CPU 0x110000** into SDRAM and runs the application from the copy (`boot_memory_interrupts.md` section 2). SDRAM 0x800000 holds the bytes at file 0x020000. So on this board CPU 0x110000 (as the boot code's data reads see it) **is the live image in flash**, not an absent second megabyte, even though the diagnostic read of 0x110000 returns FF (the diagnosis read path and the boot copy apparently map that segment differently). The earlier conclusion "the stock path writes nowhere" is withdrawn. A programming-session write may land on the live image or, depending on how the driver maps segment 0x11 through REDIR1, elsewhere (the boot sectors cannot be ruled out). **Do not send jobs 0x11, 07 (after 0x11) or 0x1C to this module** until the mapping is proven on the bench with reads only.
+**Traced 2026-12-11 (`flash_programming.md` section 4b):** the driver maps CPU addresses exactly like the reads, and job 07 writes to `logical + 0x0F0000`: a normal update lands in a second-megabyte staging slot (physical 0x100000+, absent or empty here), and the lowest reachable target is CPU 0x0F0000-0x0FFFFF (program only, no erase). The boot sectors are out of reach, so a stock-path write cannot brick the module, but it cannot patch it either. Still do not send job 0x1C (erase / installer steps) until the installer path is traced.
 
 ## 2. The bootstrap loader (recommended)
 
@@ -40,10 +40,32 @@ External SDRAM (0x800000+) has room for code that the patch copies there at star
 1. Read the whole flash twice through the loader and compare with `../../flash.bin` (also gives the bytes of 0xE000-0xFFFF that diagnosis cannot read).
 2. Put new code into sector SA3 (CPU 0x018000-0x01FFFF): erase SA3, program.
 3. Hooks inside existing code: either (a) clear-only word changes (a `CALLS ss:off` can be turned into `CALLS 01:off` when `ss & 1` and `off` is 0x8000 or above, with the cave at CPU 0x01:off, the SW11 v4 trick), or (b) read, erase and rewrite the 64 KB sector that holds the hook.
-4. **Integrity checks found:** only the image marker `03 30 32 31`. It sits in the image header at CPU 0x020006 (`8E 55 01 00 00 00 03 30 32 31 03 30 32 31 0F 0F 0F 00`, aliased at 0x010006). The boot scan reads a word pair at 0xFF:FFFC through REDIR1 for bank values 1-0x1F; how that address maps onto this header was not worked out (the CPU segment ends at xxFFFC do not hold the marker; 0x02FFF0 holds the version string "...ersion 1.12.00"), but since the stock image boots, the scan finds it. **No whole-image checksum was found** in the boot code or the application: job 0x1C sub-jobs F0 / F2 / F4 / F6 / F8 are programming-session steps (F0 reaches the erase path through 0x09DA46 / 0x09D7A6), not checksums as on SW11. Rule for patches: leave the boot sectors (CPU 0x000000-0x007FFF), the header (0x020000-0x0200FF), the interrupt stub table (0x021000-0x0211FF) and the version string (0x02FFF0-0x02FFFF) unchanged.
+4. **Integrity checks found:** only the image marker `03 30 32 31`. It sits in the image header at CPU 0x020006 (`8E 55 01 00 00 00 03 30 32 31 03 30 32 31 0F 0F 0F 00`, aliased at 0x010006). The boot scan reads a word pair at 0xFF:FFFC through REDIR1 for bank values 1-0x1F; how that address maps onto this header was not worked out (the CPU segment ends at xxFFFC do not hold the marker; 0x02FFF0 holds the version string "...ersion 1.12.00"), and on the bench the module runs from the SDRAM copy with REDIR = 0x4004, the value the boot code sets only on its "no marker found" fallback (`boot_memory_interrupts.md`), so the scan probably does not find it. **No whole-image checksum was found** in the boot code or the application: job 0x1C sub-jobs F0 / F2 / F4 / F6 / F8 are programming-session steps (F0 reaches the erase path through 0x09DA46 / 0x09D7A6), not checksums as on SW11. Rule for patches: leave the boot sectors (CPU 0x000000-0x007FFF), the header (0x020000-0x0200FF), the interrupt stub table (0x021000-0x0211FF) and the version string (0x02FFF0-0x02FFFF) unchanged.
 5. **The update installer** (`0x09D6C2`, called from `0x09CDB4`, the shutdown / restart path, and at start-up through 0x022FA8): it rescans the banks (`0x098FF0`) and, when the image found lies outside CPU 0x020000-0x110000, erases 15 x 64 KB and copies that image over the primary. A patch must never create a second marker outside the primary range, or the module would try to install it.
 
 ## 6. Recovery
 
 - Through the BSL: always (on-chip ROM).
 - Without it: the boot path that this module takes copies the image from flash into SDRAM; a damaged image or marker would leave a module that does not start. Keep a verified full read before any write.
+
+## 7. Can the firmware be made to write RAM over the I-Bus? No (traced 2026-12-11)
+
+Every diagnostic job was read to the end, looking for an arbitrary memory / RAM write (which would let a tester load code into the SDRAM copy and call the resident flash drivers). None exists:
+
+| Job | What it writes | Arbitrary? |
+|---|---|---|
+| 0x06 | nothing (read) | — |
+| 0x07 (no session) | EEPROM, by id | no (id + value only) |
+| 0x07 (in session) | flash staging slot / last sector only (section 1) | no |
+| 0x0B, 0x0E, 0x0F, 0x14 | I/O-chip and decoder I2C registers (via 0x09751E) | no (device registers) |
+| 0x11 | sets flag 0xC08068, sends msg 0x197 | no |
+| 0x1B | I/O-chip output drivers; reads SFR 0xF07C; sub-calls 0x0853CA / 0x085E3C | no |
+| 0x1C | I/O-chip outputs; in session, flash erase (section 1) | no |
+| 0x30 | fixed test-mode bytes 0xC080CA, 0xC13F8D | no (fixed addresses, enum values 1/2/0xA/0xE) |
+| 0x9B | display/picture index (x5 table), sets 0xC13952, calls 0xE87C | no (fixed byte + index) |
+| 0x9C | EEPROM id 0x62 + camera on/off | no |
+| 0x9D | sets 0xC13952, calls 0xE87C | no (fixed byte) |
+| 0x9F | diagnostic replies only | no |
+| baud (0x0888C0) | S0CON / S0BG from a 1-4 code | no (fixed SFRs) |
+
+So **route 3 is closed**: the stock firmware exposes no primitive to write code into RAM, and the only flash it will write through diagnosis is the staging slot (absent/empty here) and the blank tail of the last sector, neither of which can carry a hook into running code. The bootstrap loader (section 2) remains the way to patch; an external programmer is the alternative.
